@@ -1526,32 +1526,33 @@ html[data-palette="green"] { --card-1: #0b2545; --card-ink-1: #0b2545; --card-2:
 html[data-palette="wirecode"] { --card-1: #2f7de1; --card-ink-1: #1d5fb3; --card-2: #e8742c; --card-ink-2: #a9501a; --card-3: #1f9d5c; --card-ink-3: #157043; --card-4: #d2434a; --card-ink-4: #9c2c32; }
 
 /* Compact excess whitespace consistently across page sections and content. */
-.section-space { padding-block: clamp(58px, 6.2vw, 88px); }
-.page-hero { min-height: 440px; }
-.page-hero-inner { padding-block: 58px 38px; }
-.page-hero-compact { min-height: 340px; }
-.page-hero-compact .page-hero-inner { padding-block: 44px 34px; }
+.section-space { padding-block: clamp(40px, 4vw, 60px); }
+.page-hero { min-height: 400px; align-items: flex-start; }
+.page-hero-inner { padding-block: 32px 26px; }
+.page-hero-compact { min-height: 310px; }
+.page-hero-compact .page-hero-inner { padding-block: 28px 22px; }
 .page-hero-split .page-hero-grid { padding-block: 36px; }
-.section-heading, .section-title { margin-bottom: 30px; }
-.intro-grid { gap: 38px; }
-.statement-grid { gap: 42px; }
+.section-heading, .section-title { margin-bottom: 24px; }
+.intro-grid { gap: 30px; }
+.statement-grid { gap: 34px; }
 .quality-band { padding-block: 66px; }
 .quality-feature .quality-band-inner { gap: 58px; }
 .customer-row { gap: 60px; }
 .factory-editorial-heading { margin-bottom: 27px; }
 .careers-teaser { padding-block: 68px; }
 .home-cta { padding-block: 72px; }
-.footer-main { gap: 38px; padding-block: 52px 44px; }
+.footer-main { gap: 30px; padding-block: 44px 36px; }
 .page-hero-inner > p, .section-title > p, .about-intro > div:nth-child(2) > p,
 .quality-intro-grid > div:nth-child(2) > p, .life-intro > div:nth-child(2) > p,
 .intro-copy > p, .heading-side > p, .timeline-item p, .roadmap p,
 .vision-card p, .csr-copy p, .csr-card p, .legal-content p:not(.legal-updated) {
   line-height: 1.65;
 }
-.about-intro { margin-bottom: 40px; }
-.timeline-item { padding-bottom: 28px; }
-.policy-grid, .csr-grid, .lab-grid { gap: 56px; }
-.vision-card { padding: 28px 24px; }
+.about-intro { margin-bottom: 24px; }
+.timeline-item { padding-bottom: 18px; }
+.policy-grid, .csr-grid, .lab-grid { gap: 36px; }
+.policy-grid, .timeline-inner { align-items: start; }
+.vision-card { padding: 24px 20px; }
 .policy-pillar { gap: 14px; padding: 18px 20px; }
 .strength-card { padding: 20px 17px; }
 .industry-card { padding: 27px 24px; }
@@ -1563,7 +1564,7 @@ html[data-palette="wirecode"] { --card-1: #2f7de1; --card-ink-1: #1d5fb3; --card
 .note-banner { margin-top: 28px; padding: 19px 22px; gap: 14px; }
 .category-detail-grid, .product-detail-grid, .about-intro, .quality-intro-grid,
 .facility-grid, .life-intro, .careers-intro, .contact-layout, .form-layout, .timeline-inner {
-  gap: 58px;
+  gap: 40px;
 }
 .category-detail-grid { margin-bottom: 36px; }
 .product-tiles-grid, .related-grid, .plant-grid, .facility-cards, .csr-cards, .aspect-grid,
@@ -1580,8 +1581,8 @@ html[data-palette="wirecode"] { --card-1: #2f7de1; --card-ink-1: #1d5fb3; --card
 .locations-preview { padding-block: 58px; }
 .locations-editorial { padding-block: 72px; }
 .careers-banner { padding-block: 54px; }
-.contact-layout, .form-layout { gap: 58px; }
-.enquiry-form { gap: 13px; padding: 26px; }
+.contact-layout, .form-layout { gap: 40px; }
+.enquiry-form { gap: 12px; padding: 23px; }
 .form-grid { gap: 11px 12px; }
 .form-privacy { margin-top: 16px; padding: 11px; }
 .legal-updated { margin-bottom: 24px; }
@@ -1614,33 +1615,33 @@ html[data-palette="wirecode"] { --card-1: #2f7de1; --card-ink-1: #1d5fb3; --card
 .breadcrumbs { letter-spacing: .05em; }
 
 @media (max-width: 1050px) {
-  .intro-grid { gap: 25px; }
-  .policy-grid, .csr-grid, .lab-grid, .oem-head { gap: 32px; }
+  .intro-grid { gap: 22px; }
+  .policy-grid, .csr-grid, .lab-grid, .oem-head { gap: 28px; }
   .category-detail-grid, .product-detail-grid, .about-intro, .quality-intro-grid,
   .facility-grid, .life-intro, .careers-intro, .contact-layout, .form-layout, .timeline-inner {
-    gap: 42px;
+    gap: 30px;
   }
-  .footer-main { gap: 27px; }
+  .footer-main { gap: 24px; }
 }
 
 @media (max-width: 780px) {
-  .section-space { padding-block: 52px; }
-  .page-hero { min-height: 380px; }
-  .page-hero-inner { padding-block: 48px 32px; }
-  .page-hero-compact { min-height: 305px; }
-  .page-hero-compact .page-hero-inner { padding-block: 39px 28px; }
-  .page-hero-grid { padding-block: 36px 20px; }
-  .section-heading, .section-title { margin-bottom: 23px; }
-  .intro-grid { gap: 16px 22px; }
+  .section-space { padding-block: 38px; }
+  .page-hero { min-height: 350px; }
+  .page-hero-inner { padding-block: 28px 20px; }
+  .page-hero-compact { min-height: 285px; }
+  .page-hero-compact .page-hero-inner { padding-block: 25px 18px; }
+  .page-hero-grid { padding-block: 30px 18px; }
+  .section-heading, .section-title { margin-bottom: 18px; }
+  .intro-grid { gap: 14px 20px; }
   .dark-statement, .quality-band, .careers-teaser, .home-cta,
-  .locations-preview, .locations-editorial, .cta-band { padding-block: 52px; }
-  .oem-section { padding-block: 54px 45px; }
-  .footer-main { gap: 24px 18px; padding-block: 40px 32px; }
+  .locations-preview, .locations-editorial, .cta-band { padding-block: 38px; }
+  .oem-section { padding-block: 42px 36px; }
+  .footer-main { gap: 20px 16px; padding-block: 34px 28px; }
   .page-hero-split .page-hero-grid { padding-block: 36px 20px; gap: 6px; }
-  .policy-grid, .csr-grid, .lab-grid, .oem-head { gap: 26px; }
+  .policy-grid, .csr-grid, .lab-grid, .oem-head { gap: 22px; }
   .category-detail-grid, .product-detail-grid, .about-intro, .quality-intro-grid,
   .facility-grid, .life-intro, .careers-intro, .contact-layout, .form-layout, .timeline-inner {
-    gap: 22px;
+    gap: 20px;
   }
   .quality-feature .quality-band-inner { gap: 22px; }
   .category-feature { min-height: 320px; }
@@ -1669,9 +1670,9 @@ html[data-palette="wirecode"] { --card-1: #2f7de1; --card-ink-1: #1d5fb3; --card
 }
 
 @media (max-width: 420px) {
-  .section-space { padding-block: 44px; }
-  .page-hero { min-height: 350px; }
-  .page-hero-compact { min-height: 280px; }
+  .section-space { padding-block: 32px; }
+  .page-hero { min-height: 320px; }
+  .page-hero-compact { min-height: 265px; }
   .category-feature { min-height: 290px; }
   .contact-layout, .form-layout { gap: 20px; }
   .footer-main { gap: 20px 12px; }
