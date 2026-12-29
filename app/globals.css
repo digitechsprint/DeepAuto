@@ -1552,6 +1552,17 @@ html[data-palette="wirecode"] { --card-1: #2f7de1; --card-ink-1: #1d5fb3; --card
 .timeline-item { padding-bottom: 18px; }
 .policy-grid, .csr-grid, .lab-grid { gap: 36px; }
 .policy-grid, .timeline-inner { align-items: start; }
+.policy-grid.leadership-message { display: block; }
+.leadership-message-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: end;
+  margin-bottom: 22px;
+}
+.leadership-message-head blockquote { margin: 0; }
+.leadership-message-copy { max-width: 1060px; }
+.leadership-message-copy p { line-height: 1.65; }
 .vision-card { padding: 24px 20px; }
 .policy-pillar { gap: 14px; padding: 18px 20px; }
 .strength-card { padding: 20px 17px; }
@@ -1633,6 +1644,7 @@ html[data-palette="wirecode"] { --card-1: #2f7de1; --card-ink-1: #1d5fb3; --card
   .page-hero-grid { padding-block: 30px 18px; }
   .section-heading, .section-title { margin-bottom: 18px; }
   .intro-grid { gap: 14px 20px; }
+  .leadership-message-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; }
   .dark-statement, .quality-band, .careers-teaser, .home-cta,
   .locations-preview, .locations-editorial, .cta-band { padding-block: 38px; }
   .oem-section { padding-block: 42px 36px; }

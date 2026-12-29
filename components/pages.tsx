@@ -269,10 +269,12 @@ export function AboutPage() {
       </section>
 
       <section className="section-space policy-section">
-        <div className="container policy-grid">
-          <div><Eyebrow>LEADERSHIP DESK</Eyebrow><h2>Managing Director&apos;s<br /><span>message.</span></h2></div>
-          <div>
+        <div className="container policy-grid leadership-message">
+          <div className="leadership-message-head">
+            <div><Eyebrow>LEADERSHIP DESK</Eyebrow><h2>Managing Director&apos;s<br /><span>message.</span></h2></div>
             <blockquote>“At DAEPL, quality is more than a benchmark—it is the foundation of the trust we build and the relationships we value.”</blockquote>
+          </div>
+          <div className="leadership-message-copy">
             <p>Dear Valued Partners, since its establishment in 1998, Deep Auto Electricals Pvt. Ltd. has steadily evolved through continuous technical upgradation, a strong focus on operational excellence and an enduring commitment to customer satisfaction. Our journey reflects the collective dedication of our engineering and shop-floor teams, whose efforts are evident in every wire harness, electrical terminal, sheet metal part and moulded component we manufacture.</p>
             <p>As the automotive industry continues to move towards smarter, safer and more advanced mobility solutions, including ADAS and two-wheeler technologies, we remain focused on strengthening our manufacturing capabilities. Through continued investments in automation, in-house tooling and robust quality systems across our Delhi and Haryana facilities, we strive to remain aligned with evolving industry requirements and customer expectations.</p>
             <p>We recognise that our progress is built on the trust and confidence of those we work with. I extend my sincere gratitude to our valued customers, suppliers and dedicated team members for their continued support and partnership. Your confidence inspires us to keep improving, embracing new opportunities and moving forward with purpose.</p>
