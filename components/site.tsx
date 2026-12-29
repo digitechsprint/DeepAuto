@@ -223,7 +223,6 @@ export function SiteFooter() {
         <div className="footer-column footer-contact">
           <span className="footer-label">Head office</span>
           <address>{company.address.map((line) => <span key={line}>{line}</span>)}</address>
-          <a href={company.landlineHref}>{company.landline}</a>
           <a href={company.phoneHref}>{company.phone}</a>
           <a href={`mailto:${company.email}`}>{company.email}</a>
         </div>

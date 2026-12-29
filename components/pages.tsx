@@ -253,15 +253,15 @@ export function AboutPage() {
   const heads = leadership.filter((l) => l.level === 3);
   return (
     <>
-      <PageHero eyebrow="ABOUT DAEPL" title={<>Trust on quality.<br /><em>Since 1998.</em></>} lead="One of the leading professional automotive parts manufacturers in Delhi NCR — growing through quality service and customer satisfaction." image={img.heroFactory} />
+      <PageHero eyebrow="ABOUT DAEPL" title={<>Trust on quality.<br /><em>Since 1998.</em></>} lead="One of Delhi NCR's leading professional automotive parts manufacturers, Deep Auto Electricals has grown through a consistent focus on quality service and customer satisfaction. Since 1998, we have continued to develop our manufacturing capabilities in line with customer needs." image={img.heroFactory} />
 
       <section className="section-space">
         <div className="container about-intro">
           <div><Eyebrow>OUR STORY</Eyebrow><h2>Built on quality<br />service since <span>1998.</span></h2></div>
           <div>
-            <p className="body-lead">Deep Auto Electricals Pvt. Ltd. was established in November 1998 with an objective of growing through quality service and customer satisfaction.</p>
-            <p>What began as a terminal manufacturing unit has grown into an integrated manufacturer of electrical wiring harnesses, electrical terminals in chain and loose, sheet metal and moulded components. Today we serve customers in the automobile, general engineering and electrical &amp; electronics industries.</p>
-            <p>We have well-equipped production facilities, quality systems, laboratory facilities and trained personnel to meet the specific requirements of every customer — and we assure our customers of consistency in quality, cost and delivery.</p>
+            <p className="body-lead">Deep Auto Electricals Pvt. Ltd. was established in November 1998 with a clear objective: to grow through quality service and customer satisfaction. What began as a terminal manufacturing unit has steadily developed into an integrated manufacturing operation serving the automotive and allied industries.</p>
+            <p>Today, our product range includes electrical wiring harnesses, electrical terminals in chain and loose forms, sheet metal components and plastic moulded parts. We serve customers across the automobile, general engineering, and electrical and electronics industries.</p>
+            <p>Our facilities are supported by production equipment, quality systems, laboratory facilities and trained personnel. This enables us to work to specific customer requirements and maintain a consistent focus on quality, cost and delivery.</p>
             <div className="about-facts">{[["Nov 1998", "Established"], ["3", "Plants (1 upcoming)"], ["100+", "Machines"], ["IATF · ISO", "Certified"]].map(([v, l]) => <div key={l}><strong>{v}</strong><span>{l}</span></div>)}</div>
           </div>
         </div>
@@ -273,8 +273,10 @@ export function AboutPage() {
           <div><Eyebrow>LEADERSHIP DESK</Eyebrow><h2>Managing Director&apos;s<br /><span>message.</span></h2></div>
           <div>
             <blockquote>“At DAEPL, quality is more than a benchmark—it is the foundation of the trust we build and the relationships we value.”</blockquote>
-            <p>Dear Valued Partners, since its establishment in 1998, Deep Auto Electricals Pvt. Ltd. has steadily evolved through continuous technical upgradation, operational excellence and an enduring commitment to customer satisfaction. As the automotive industry moves towards smarter, safer and more advanced mobility solutions, including ADAS and two-wheeler technologies, we remain focused on strengthening our manufacturing capabilities.</p>
-            <p>Through continued investments in automation, in-house tooling and robust quality systems across our Delhi and Haryana facilities, we strive to remain aligned with evolving industry requirements and customer expectations. Your confidence inspires us to keep improving, embracing new opportunities and moving forward with purpose.</p>
+            <p>Dear Valued Partners, since its establishment in 1998, Deep Auto Electricals Pvt. Ltd. has steadily evolved through continuous technical upgradation, a strong focus on operational excellence and an enduring commitment to customer satisfaction. Our journey reflects the collective dedication of our engineering and shop-floor teams, whose efforts are evident in every wire harness, electrical terminal, sheet metal part and moulded component we manufacture.</p>
+            <p>As the automotive industry continues to move towards smarter, safer and more advanced mobility solutions, including ADAS and two-wheeler technologies, we remain focused on strengthening our manufacturing capabilities. Through continued investments in automation, in-house tooling and robust quality systems across our Delhi and Haryana facilities, we strive to remain aligned with evolving industry requirements and customer expectations.</p>
+            <p>We recognise that our progress is built on the trust and confidence of those we work with. I extend my sincere gratitude to our valued customers, suppliers and dedicated team members for their continued support and partnership. Your confidence inspires us to keep improving, embracing new opportunities and moving forward with purpose.</p>
+            <p>As we look ahead to 2027, we remain committed to building stronger partnerships, encouraging innovation and creating sustainable growth together.</p>
             <p><strong>Warm regards,<br />Mr. Deepak Aggarwal<br />Managing Director &amp; Marketing Head</strong></p>
           </div>
         </div>
@@ -701,7 +703,7 @@ export function ContactPage() {
       <PageHero compact eyebrow="CONTACT US" title={<>Let&apos;s start<br /><em>a conversation.</em></>} lead="From a product question to a new project or a plant visit — we're here to help." />
       <section className="section-space">
         <div className="container contact-cards-grid">
-          <div className="contact-card contact-card-main"><span>HEAD OFFICE & PLANT</span><h3>{company.name}</h3><address>{company.address.map((l) => <span key={l}>{l}</span>)}</address><a href={company.landlineHref}>{company.landline}</a><a href={`mailto:${company.email}`}>{company.email}</a><p>{company.hours}</p></div>
+          <div className="contact-card contact-card-main"><span>HEAD OFFICE & PLANT</span><h3>{company.name}</h3><address>{company.address.map((l) => <span key={l}>{l}</span>)}</address><a href={company.phoneHref}>{company.phone}</a><a href={`mailto:${company.email}`}>{company.email}</a><p>{company.hours}</p></div>
           <div className="contact-card"><span>BRANCH OFFICE — UNIT-II</span><h3>{company.name}</h3><address><span>Building No./Flat No. Khewat No. 385, Khata No. 433</span><span>Firozpur Bhangar, Industrial Model Township</span><span>Kharkhoda, District Sonipat, Haryana – 131402</span></address><a href={company.phoneHref}>{company.phone}</a></div>
           {contacts.map((c) => <div className="contact-card" key={c.email}><span>{c.topic.toUpperCase()}</span><h3>{c.name}</h3><p>{c.role}</p><a href={c.phoneHref}>{c.phone}</a>{c.alt && <a href={`tel:+91${c.alt.replace(/\D/g, "").slice(-10)}`}>{c.alt}</a>}<a href={`mailto:${c.email}`}>{c.email}</a></div>)}
         </div>
