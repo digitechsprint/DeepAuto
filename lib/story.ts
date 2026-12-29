@@ -67,7 +67,7 @@ export const storyChapters: StoryChapter[] = [
     title: "And then, a headlamp switches on.",
     lead: "Our harnesses and parts go to lighting and component makers, and on into India's vehicles.",
     body: "Direct customers including FIEM, Napino and Neolite build our components into assemblies for Honda, Hero, Suzuki, TVS, Royal Enfield, Mahindra, Tata and other OEMs. That is the journey — from a coil of brass to a light on the road.",
-    facts: [{ value: "1998", label: "trusted since" }, { value: "15+", label: "OEM brands reached" }, { value: "3", label: "plants incl. upcoming IMT Manesar" }],
+    facts: [{ value: "1998", label: "trusted since" }, { value: "15+", label: "OEM brands reached" }, { value: "3", label: "operating locations across Delhi & Haryana" }],
     link: { href: "/customers", label: "Our customers" },
     poster: "/images/story/lamp.webp",
   },

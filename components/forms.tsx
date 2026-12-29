@@ -92,7 +92,7 @@ export function EnquiryForm({ kind = "rfq", product = "", role = "" }: { kind?: 
               <span>Preferred plant</span>
               <select name="plant" defaultValue="">
                 <option value="" disabled>Select a plant</option>
-                <option>Samaypur, Delhi</option><option>Bawana, Delhi</option><option>IMT Manesar, Haryana (upcoming)</option><option>Any</option>
+                <option>Samaypur, Delhi</option><option>Bawana, Delhi</option><option>Kharkhoda, Haryana</option><option>Any</option>
               </select>
             </label>
           </>

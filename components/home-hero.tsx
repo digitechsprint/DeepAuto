@@ -22,7 +22,7 @@ const slides = [
     image: "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=2200&q=85",
     eyebrow: "BUILT ON EXPERIENCE · BUILT TOGETHER",
     heading: [{ text: "A legacy of care." }, { text: "Ready for what’s next.", accent: true }],
-    description: "More than 25 years of automotive manufacturing across Samaypur and Bawana, with a new unit planned at IMT Manesar.",
+    description: "More than 25 years of automotive manufacturing across Samaypur and Bawana, Delhi, and Unit-II in Kharkhoda, Haryana.",
   },
   {
     image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=2200&q=85",

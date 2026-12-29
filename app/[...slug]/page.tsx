@@ -12,7 +12,7 @@ const pages: Record<string, { title: string; description: string }> = {
   infrastructure: { title: "Infrastructure & Machines", description: "100+ machines: 44 semi-automatic crimping machines, 15 power presses, 6 injection moulding machines (35-180 ton), heat sealing, welding, in-house tool room and internal laboratory." },
   quality: { title: "Quality & Certifications — IATF 16949 & ISO 9001", description: "IATF 16949:2016 and ISO 9001:2015 certified by Quality Austria. Quality policy, major quality aspects and internal laboratory at Deep Auto Electricals." },
   customers: { title: "Our Customers", description: "Direct customers and the OEM brands — Suzuki, Honda, Hero, TVS, Mahindra, Tata and more — that DAEPL components reach." },
-  locations: { title: "Plant Locations — Samaypur, Bawana & IMT Manesar", description: "DAEPL plants at Samaypur Industrial Area and Bawana Industrial Area, Delhi, and the upcoming Unit-2 at IMT Manesar, Haryana." },
+  locations: { title: "Plant Locations — Samaypur, Bawana & Kharkhoda", description: "DAEPL locations at Samaypur and Bawana Industrial Areas in Delhi, and Unit-II at Industrial Model Township, Kharkhoda, Sonipat, Haryana." },
   "life-at-daepl": { title: "CSR & Life at DAEPL", description: "Women empowerment, social responsibility, Dojo training and a safe, healthy workplace at Deep Auto Electricals." },
   careers: { title: "Careers", description: "Open positions at Deep Auto Electricals in production, quality and tool room. Apply online with your CV." },
   "careers/apply": { title: "General Application", description: "Send your CV to Deep Auto Electricals for future openings." },

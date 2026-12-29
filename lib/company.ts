@@ -21,7 +21,7 @@ export const company = {
   whatsappHref: "https://wa.me/919312430747?text=Hello%20DAEPL%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products.",
   email: "md@deepautoelectricals.com",
   website: "www.deepautoelectricals.com",
-  hours: "Monday – Saturday · 9:30 AM – 6:00 PM", // CONFIRM
+  hours: "Monday – Saturday · 9:00 AM – 5:30 PM",
   industries: ["Automobile", "General Engineering", "Electrical & Electronics"],
 };
 
@@ -226,6 +226,7 @@ export const qualityAspects = [
 export const certificates = [
   { code: "IATF 16949:2016", title: "Automotive Quality Management System", image: img.certIatf, details: [["Registration no.", "T-08040/0"], ["IATF registration no.", "0543561"], ["Issued", "09 September 2024"], ["Valid until", "08 September 2027"]] },
   { code: "ISO 9001:2015", title: "Quality Management System", image: img.certIso, details: [["Registration no.", "Q-20826/0"], ["First issued", "29 June 2016"], ["Issued", "09 September 2024"], ["Valid until", "08 September 2027"]] },
+  { code: "ISO 14001:2015", title: "Environmental Management System", image: img.certIqnet, details: [["Certificate no.", "1895/DEE14A"], ["Issued", "24 July 2026"], ["Valid until", "23 July 2029"]] },
 ];
 export const certScope = "Manufacture of wire harness and sheet metal components";
 export const certBody = "Quality Austria (IQNET member, IAF accredited)";
@@ -256,13 +257,13 @@ export const leadership = [
 ];
 
 // CONFIRM: display permission for customer names / logos.
-export const directCustomers = ["FIEM", "THRSL", "NAPINO", "NEOLITE", "JNS", "JAY", "NEOKRAFT GLOBAL", "KK", "INDIGRID TECHNOLOGY"];
+export const directCustomers = ["FIEM", "THESL", "NAPINO", "NEOLITE", "JNS", "JAY", "NEOKRAFT GLOBAL", "OJ", "INDIGRID TECHNOLOGY", "UM AUTO", "BEAM INFOTECH", "LUMAX"];
 export const oemBrands = ["Suzuki", "Honda", "Hero", "TVS", "Royal Enfield", "Mahindra", "Tata", "Eicher", "JCB", "Nissan", "Mercedes-Benz", "Volvo", "MAN", "Piaggio", "General Motors"];
 
 export const plants = [
   { slug: "samaypur", number: "01", name: "Deep Auto Electricals", city: "Samaypur", state: "Delhi", status: "Head office & plant", operational: true, scope: "Wire harness & sheet metal components", address: company.addressLine, query: "Samaypur Ext Industrial Area Badli Station Road Delhi 110042" },
   { slug: "bawana", number: "02", name: "Vinayak Industries", city: "Bawana", state: "Delhi", status: "Manufacturing plant", operational: true, scope: "Wire harness & plastic moulding parts", address: "Bawana Industrial Area, New Delhi", query: "Bawana Industrial Area New Delhi" },
-  { slug: "manesar", number: "03", name: "Deep Auto Electricals (Unit-2)", city: "IMT Manesar", state: "Haryana", status: "Upcoming", operational: false, scope: "Wire harness & sheet metal components", address: "IMT Manesar, Haryana", query: "IMT Manesar Haryana" },
+  { slug: "kharkhoda", number: "03", name: "Deep Auto Electricals (Unit-II)", city: "Kharkhoda", state: "Haryana", status: "Branch office & plant", operational: true, scope: "Wire harness & sheet metal components", address: "Building No./Flat No. Khewat No. 385, Khata No. 433, Firozpur Bhangar, Industrial Model Township, Kharkhoda, Sonipat, Haryana – 131402", query: "Industrial Model Township Kharkhoda Sonipat Haryana 131402" },
 ];
 
 export const facilities = [
@@ -290,5 +291,5 @@ export const jobs: Job[] = [
   { slug: "crimping-machine-operator", title: "Crimping Machine Operator", department: "Production", plant: "Samaypur", type: "Full time", experience: "0 – 3 years", qualification: "ITI / 10th / 12th", openings: 6, lastDate: "2026-12-31", summary: "Operate semi-automatic crimping machines on our wire harness lines, following work instructions and quality checks.", responsibilities: ["Set up and operate semi-automatic crimping machines", "Check crimp quality as per work instruction", "Maintain 5S at the workstation", "Record production and report deviations"] },
   { slug: "quality-inspector", title: "Quality Inspector", department: "Quality", plant: "Samaypur", type: "Full time", experience: "2 – 4 years", qualification: "Diploma (Electrical / Mechanical)", openings: 2, lastDate: "2026-12-31", summary: "Carry out incoming, in-process and final inspection and support IATF 16949 documentation and customer audits.", responsibilities: ["Perform incoming, in-process & final inspection", "Use profile projector, push-pull and crimp cross-section equipment", "Maintain IATF 16949 quality records", "Support customer audits & corrective actions"] },
   { slug: "tool-room-engineer", title: "Tool Room Engineer", department: "Tool Room", plant: "Samaypur", type: "Full time", experience: "3 – 6 years", qualification: "Diploma / B.Tech (Mechanical / Tool & Die)", openings: 1, lastDate: "2026-12-31", summary: "Design, build and maintain progressive tools, dies and moulds using EDM, milling and surface grinding.", responsibilities: ["Design progressive tools & moulds from CAD drawings", "Build and maintain dies with EDM, milling & grinding", "Improve tool life and changeover time", "Support new product development (NPD)"] },
-  { slug: "moulding-machine-operator", title: "Moulding Machine Operator", department: "Production", plant: "Bawana", type: "Full time", experience: "1 – 3 years", qualification: "ITI / 12th", openings: 3, lastDate: "2026-12-31", summary: "Operate injection moulding machines (35–180 ton) and ensure parts meet dimensional and visual standards.", responsibilities: ["Operate injection moulding machines", "Check parts against standards", "Handle material as per FIFO", "Maintain machine & area 5S"] },
+  { slug: "moulding-machine-operator", title: "Moulding Machine Operator", department: "Production", plant: "Kharkhoda", type: "Full time", experience: "1 – 3 years", qualification: "ITI / 12th", openings: 3, lastDate: "2026-12-31", summary: "Operate injection moulding machines (35–180 ton) and ensure parts meet dimensional and visual standards.", responsibilities: ["Operate injection moulding machines", "Check parts against standards", "Handle material as per FIFO", "Maintain machine & area 5S"] },
 ];

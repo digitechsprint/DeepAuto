@@ -227,14 +227,14 @@ export function HomePage() {
         </div>
         <div className="milestone-rail" tabIndex={0} aria-label="Company milestones">
           {milestones.map((m, i) => <article className="milestone-card" key={m.year}><span className="milestone-year">{m.year}</span><i style={{ background: ["#0A6CF1", "#F37A30", "#E52E36", "#00A651"][i % 4] }} /><h3>{m.title}</h3><p>{m.text}</p></article>)}
-          <article className="milestone-card milestone-next"><span className="milestone-year">2028</span><i /><h3>Vision 2027–28</h3><p>New unit at IMT Manesar, EMS certification and new domestic &amp; export customers.</p></article>
+          <article className="milestone-card milestone-next"><span className="milestone-year">2028</span><i /><h3>Vision 2027–28</h3><p>Plant expansion, strengthened domestic presence and exploration of export opportunities.</p></article>
         </div>
       </section>
 
       <section className="locations-editorial">
         <div className="locations-editorial-image" style={{ backgroundImage: `url("${img.heroFactory}")` }} />
         <div className="container locations-editorial-inner">
-          <ScrollReveal><Eyebrow light>THREE LOCATIONS · ONE COMMITMENT</Eyebrow><h2>Rooted in Delhi NCR.<br /><span>Growing to Manesar.</span></h2><p>Our plants in Samaypur and Bawana, Delhi, manufacture wire harnesses, sheet metal and moulded parts. Unit-2 at IMT Manesar, Haryana is being planned.</p><Link href="/locations" className="button button-lime">Find our plants <ArrowIcon /></Link></ScrollReveal>
+          <ScrollReveal><Eyebrow light>THREE LOCATIONS · ONE COMMITMENT</Eyebrow><h2>Rooted in Delhi NCR.<br /><span>Growing in Haryana.</span></h2><p>Our plants in Samaypur and Bawana, Delhi, manufacture wire harnesses, sheet metal and moulded parts. Deep Auto Electricals Unit-II is located at IMT Kharkhoda, Sonipat, Haryana.</p><Link href="/locations" className="button button-lime">Find our plants <ArrowIcon /></Link></ScrollReveal>
           <ScrollReveal className="location-pin-list" delay={150} direction="right">{plants.map((p) => <span key={p.slug}><i>{p.number}</i> {p.city.toUpperCase()} <small>{p.state.toUpperCase()}{p.operational ? "" : " · UPCOMING"}</small></span>)}</ScrollReveal>
         </div>
       </section>
@@ -266,6 +266,18 @@ export function AboutPage() {
           </div>
         </div>
         <div className="container"><ImagePanel src={img.shopFloor} alt="DAEPL wire harness shop floor" className="wide-image" /></div>
+      </section>
+
+      <section className="section-space policy-section">
+        <div className="container policy-grid">
+          <div><Eyebrow>LEADERSHIP DESK</Eyebrow><h2>Managing Director&apos;s<br /><span>message.</span></h2></div>
+          <div>
+            <blockquote>“At DAEPL, quality is more than a benchmark—it is the foundation of the trust we build and the relationships we value.”</blockquote>
+            <p>Dear Valued Partners, since its establishment in 1998, Deep Auto Electricals Pvt. Ltd. has steadily evolved through continuous technical upgradation, operational excellence and an enduring commitment to customer satisfaction. As the automotive industry moves towards smarter, safer and more advanced mobility solutions, including ADAS and two-wheeler technologies, we remain focused on strengthening our manufacturing capabilities.</p>
+            <p>Through continued investments in automation, in-house tooling and robust quality systems across our Delhi and Haryana facilities, we strive to remain aligned with evolving industry requirements and customer expectations. Your confidence inspires us to keep improving, embracing new opportunities and moving forward with purpose.</p>
+            <p><strong>Warm regards,<br />Mr. Deepak Aggarwal<br />Managing Director &amp; Marketing Head</strong></p>
+          </div>
+        </div>
       </section>
 
       <section className="vision-section section-space">
@@ -488,7 +500,7 @@ export function QualityPage() {
               </ScrollReveal>
             ))}
           </div>
-          <div className="cert-next"><span>NEXT</span><p><strong>Environmental Management System (EMS)</strong> certification is planned as part of our Vision 2027–28 road map.</p></div>
+          <div className="cert-next"><span>CURRENT</span><p><strong>ISO 14001:2015</strong> Environmental Management System certification is valid through 23 July 2029.</p></div>
         </div>
       </section>
 
@@ -543,7 +555,7 @@ export function CustomersPage() {
 export function LocationsPage() {
   return (
     <>
-      <PageHero eyebrow="PLANT LOCATIONS" title={<>Close to the<br /><em>industry.</em></>} lead="Two operational plants in Delhi and a new unit planned at IMT Manesar, Haryana — at the heart of North India's automotive cluster." image={img.heroFactory} />
+      <PageHero eyebrow="PLANT LOCATIONS" title={<>Close to the<br /><em>industry.</em></>} lead="Our operational locations in Samaypur and Bawana, Delhi, and Unit-II in Kharkhoda, Haryana — at the heart of North India's automotive cluster." image={img.heroFactory} />
       <section className="section-space">
         <div className="container">
           <SectionTitle eyebrow="OUR PLANTS" title={<>Three locations.<br /><span>One commitment.</span></>} />
@@ -627,7 +639,7 @@ export function CareersPage() {
           <div className="careers-value-cards">
             <div><span>01</span><h3>Learn through Dojo</h3><p>Structured, hands-on training that builds your skills from day one.</p></div>
             <div><span>02</span><h3>Safe workplace</h3><p>Clean 5S shop floors, PPE and clear work instructions in the local language.</p></div>
-            <div><span>03</span><h3>Grow with us</h3><p>A growing company with a new unit planned at IMT Manesar — and room to grow.</p></div>
+            <div><span>03</span><h3>Grow with us</h3><p>A growing organisation with Unit-II in Kharkhoda, Haryana — and room to grow.</p></div>
           </div>
         </div>
       </section>
@@ -690,6 +702,7 @@ export function ContactPage() {
       <section className="section-space">
         <div className="container contact-cards-grid">
           <div className="contact-card contact-card-main"><span>HEAD OFFICE & PLANT</span><h3>{company.name}</h3><address>{company.address.map((l) => <span key={l}>{l}</span>)}</address><a href={company.landlineHref}>{company.landline}</a><a href={`mailto:${company.email}`}>{company.email}</a><p>{company.hours}</p></div>
+          <div className="contact-card"><span>BRANCH OFFICE — UNIT-II</span><h3>{company.name}</h3><address><span>Building No./Flat No. Khewat No. 385, Khata No. 433</span><span>Firozpur Bhangar, Industrial Model Township</span><span>Kharkhoda, District Sonipat, Haryana – 131402</span></address><a href={company.phoneHref}>{company.phone}</a></div>
           {contacts.map((c) => <div className="contact-card" key={c.email}><span>{c.topic.toUpperCase()}</span><h3>{c.name}</h3><p>{c.role}</p><a href={c.phoneHref}>{c.phone}</a>{c.alt && <a href={`tel:+91${c.alt.replace(/\D/g, "").slice(-10)}`}>{c.alt}</a>}<a href={`mailto:${c.email}`}>{c.email}</a></div>)}
         </div>
         <div className="container contact-layout">
