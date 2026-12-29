@@ -1524,3 +1524,155 @@ html[data-palette="graphite"] { --card-1: #ff6a13; --card-ink-1: #b8470a; --card
 html[data-palette="electric"] { --card-1: #0a6cf1; --card-ink-1: #0855c0; --card-2: #00a651; --card-ink-2: #007a3c; --card-3: #0a4fc4; --card-ink-3: #073a94; --card-4: #13a3d8; --card-ink-4: #0b6f96; }
 html[data-palette="green"] { --card-1: #0b2545; --card-ink-1: #0b2545; --card-2: #00a651; --card-ink-2: #007a3c; --card-3: #0a6cf1; --card-ink-3: #0855c0; --card-4: #087a43; --card-ink-4: #055a31; }
 html[data-palette="wirecode"] { --card-1: #2f7de1; --card-ink-1: #1d5fb3; --card-2: #e8742c; --card-ink-2: #a9501a; --card-3: #1f9d5c; --card-ink-3: #157043; --card-4: #d2434a; --card-ink-4: #9c2c32; }
+
+/* Compact excess whitespace consistently across page sections and content. */
+.section-space { padding-block: clamp(58px, 6.2vw, 88px); }
+.page-hero { min-height: 440px; }
+.page-hero-inner { padding-block: 58px 38px; }
+.page-hero-compact { min-height: 340px; }
+.page-hero-compact .page-hero-inner { padding-block: 44px 34px; }
+.page-hero-split .page-hero-grid { padding-block: 36px; }
+.section-heading, .section-title { margin-bottom: 30px; }
+.intro-grid { gap: 38px; }
+.statement-grid { gap: 42px; }
+.quality-band { padding-block: 66px; }
+.quality-feature .quality-band-inner { gap: 58px; }
+.customer-row { gap: 60px; }
+.factory-editorial-heading { margin-bottom: 27px; }
+.careers-teaser { padding-block: 68px; }
+.home-cta { padding-block: 72px; }
+.footer-main { gap: 38px; padding-block: 52px 44px; }
+.page-hero-inner > p, .section-title > p, .about-intro > div:nth-child(2) > p,
+.quality-intro-grid > div:nth-child(2) > p, .life-intro > div:nth-child(2) > p,
+.intro-copy > p, .heading-side > p, .timeline-item p, .roadmap p,
+.vision-card p, .csr-copy p, .csr-card p, .legal-content p:not(.legal-updated) {
+  line-height: 1.65;
+}
+.about-intro { margin-bottom: 40px; }
+.timeline-item { padding-bottom: 28px; }
+.policy-grid, .csr-grid, .lab-grid { gap: 56px; }
+.vision-card { padding: 28px 24px; }
+.policy-pillar { gap: 14px; padding: 18px 20px; }
+.strength-card { padding: 20px 17px; }
+.industry-card { padding: 27px 24px; }
+.oem-section { padding-block: 72px 60px; }
+.oem-head { gap: 42px; margin-bottom: 36px; }
+.milestone-rail { gap: 14px; padding-bottom: 20px; }
+.milestone-card { padding: 22px 20px 23px; }
+.category-feature { min-height: 350px; }
+.note-banner { margin-top: 28px; padding: 19px 22px; gap: 14px; }
+.category-detail-grid, .product-detail-grid, .about-intro, .quality-intro-grid,
+.facility-grid, .life-intro, .careers-intro, .contact-layout, .form-layout, .timeline-inner {
+  gap: 58px;
+}
+.category-detail-grid { margin-bottom: 36px; }
+.product-tiles-grid, .related-grid, .plant-grid, .facility-cards, .csr-cards, .aspect-grid,
+.vision-grid, .industries-grid, .cert-showcase { gap: 15px; }
+.check-list { margin-block: 18px 22px; gap: 10px; }
+.wide-image { min-height: 390px; }
+.capability-stat { min-height: 160px; padding: 23px 18px; }
+.facility-card > div { padding: 18px 20px 21px; }
+.gallery-grid { grid-auto-rows: 180px; }
+.cert-image { padding: 16px; }
+.cert-copy { padding: 21px 23px 23px; }
+.aspect-card { padding: 27px 24px; }
+.logo-tile { min-height: 94px; padding: 15px; }
+.locations-preview { padding-block: 58px; }
+.locations-editorial { padding-block: 72px; }
+.careers-banner { padding-block: 54px; }
+.contact-layout, .form-layout { gap: 58px; }
+.enquiry-form { gap: 13px; padding: 26px; }
+.form-grid { gap: 11px 12px; }
+.form-privacy { margin-top: 16px; padding: 11px; }
+.legal-updated { margin-bottom: 24px; }
+.legal-content h2 { margin-top: 22px; }
+.thankyou-page { padding-block: 68px; }
+.cta-band { padding-block: 62px; }
+.product-main-photo { padding: 22px; }
+.spec-table { margin-block: 18px; }
+.spec-table th, .spec-table td { padding: 10px 12px; }
+.machine-list { gap: 17px; }
+.machine-copy { padding: 29px 31px; }
+.machine-copy h3 { margin-bottom: 15px; }
+.machine-table th, .machine-table td { padding: 9px 10px; }
+.lab-grid { gap: 48px; }
+.lab-list { margin-top: 18px; }
+.lab-list li { padding: 11px 13px; }
+.cert-next { margin-top: 16px; padding: 16px 19px; }
+.csr-card { padding: 25px 23px; }
+.job-board { gap: 14px; }
+.job-filters { gap: 16px 30px; padding: 18px 20px; }
+.job-list { gap: 9px; }
+.org-heads { margin-top: 44px; padding-top: 24px; }
+.org-top .org-card + .org-card { margin-top: 27px; }
+.org-top .org-card + .org-card::before { top: -28px; height: 27px; }
+.roadmap { gap: 11px; }
+.policy-pillars { gap: 11px; }
+.enquiry-form p, .form-side-note p, .contact-side p { line-height: 1.65; }
+.topbar-name { letter-spacing: .06em; }
+.eyebrow { letter-spacing: .12em; }
+.breadcrumbs { letter-spacing: .05em; }
+
+@media (max-width: 1050px) {
+  .intro-grid { gap: 25px; }
+  .policy-grid, .csr-grid, .lab-grid, .oem-head { gap: 32px; }
+  .category-detail-grid, .product-detail-grid, .about-intro, .quality-intro-grid,
+  .facility-grid, .life-intro, .careers-intro, .contact-layout, .form-layout, .timeline-inner {
+    gap: 42px;
+  }
+  .footer-main { gap: 27px; }
+}
+
+@media (max-width: 780px) {
+  .section-space { padding-block: 52px; }
+  .page-hero { min-height: 380px; }
+  .page-hero-inner { padding-block: 48px 32px; }
+  .page-hero-compact { min-height: 305px; }
+  .page-hero-compact .page-hero-inner { padding-block: 39px 28px; }
+  .page-hero-grid { padding-block: 36px 20px; }
+  .section-heading, .section-title { margin-bottom: 23px; }
+  .intro-grid { gap: 16px 22px; }
+  .dark-statement, .quality-band, .careers-teaser, .home-cta,
+  .locations-preview, .locations-editorial, .cta-band { padding-block: 52px; }
+  .oem-section { padding-block: 54px 45px; }
+  .footer-main { gap: 24px 18px; padding-block: 40px 32px; }
+  .page-hero-split .page-hero-grid { padding-block: 36px 20px; gap: 6px; }
+  .policy-grid, .csr-grid, .lab-grid, .oem-head { gap: 26px; }
+  .category-detail-grid, .product-detail-grid, .about-intro, .quality-intro-grid,
+  .facility-grid, .life-intro, .careers-intro, .contact-layout, .form-layout, .timeline-inner {
+    gap: 22px;
+  }
+  .quality-feature .quality-band-inner { gap: 22px; }
+  .category-feature { min-height: 320px; }
+  .category-detail-grid { margin-bottom: 22px; }
+  .note-banner { margin-top: 22px; padding: 16px; gap: 11px; }
+  .wide-image { min-height: 275px; }
+  .capability-stat { min-height: 135px; padding: 18px 13px; }
+  .facility-card > div { padding: 16px; }
+  .gallery-grid { grid-auto-rows: 135px; gap: 8px; }
+  .cert-copy { padding: 17px; }
+  .aspect-card, .csr-card { padding: 22px 18px; }
+  .logo-tile { min-height: 82px; padding: 12px; }
+  .enquiry-form { padding: 21px 17px; gap: 12px; }
+  .form-grid { gap: 10px; }
+  .legal-updated { margin-bottom: 18px; }
+  .thankyou-page { padding-block: 52px; }
+  .machine-copy { padding: 20px 16px; }
+  .lab-list li { padding: 10px 11px; }
+  .cert-next { align-items: flex-start; gap: 12px; padding: 13px 15px; }
+  .job-filters { gap: 14px 20px; padding: 15px; }
+  .org-heads { margin-top: 36px; padding-top: 20px; }
+  .org-card { padding: 17px 10px; }
+  .roadmap { row-gap: 24px; }
+  .milestone-card { padding: 19px 17px; }
+  .milestone-card i { margin-block: 11px 14px; }
+}
+
+@media (max-width: 420px) {
+  .section-space { padding-block: 44px; }
+  .page-hero { min-height: 350px; }
+  .page-hero-compact { min-height: 280px; }
+  .category-feature { min-height: 290px; }
+  .contact-layout, .form-layout { gap: 20px; }
+  .footer-main { gap: 20px 12px; }
+}
