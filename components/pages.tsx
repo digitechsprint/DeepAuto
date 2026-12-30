@@ -104,9 +104,9 @@ export function HowWeWorkPage() {
         <div className="container page-hero-grid">
         <div className="page-hero-inner">
           <Eyebrow light>HOW DEEP AUTO WORKS</Eyebrow>
-          <h1>From brass coil<br />to <span>headlamp.</span></h1>
-          <p>Follow one wire harness through our plants: tool room, power presses, crimping, moulding, assembly and testing, all under one roof. Scroll to begin, and drag the model to look around.</p>
-          <ul className="hero-chips"><li><strong>7</strong> steps</li><li><strong>100+</strong> machines</li><li><strong>1</strong> roof</li></ul>
+          <h1>From metal press<br />to <span>wire harness.</span></h1>
+          <p>See the work as it happens on our shop floor: power press, wire cutting, crimping and connector assembly. Each 3D model is based on video of our own machines and people at work. Scroll to begin, and drag a model to look around.</p>
+          <ul className="hero-chips"><li><strong>5</strong> steps</li><li><strong>100+</strong> machines</li><li><strong>1</strong> roof</li></ul>
           <div className="hero-actions">
             <a href="#story" className="button button-lime">Start the story <span aria-hidden="true">↓</span></a>
             <Link href="/rfq" className="button button-outline-light">Request a quote <ArrowIcon /></Link>
@@ -163,7 +163,7 @@ export function HomePage() {
 
       <section className="explore-section section-space">
         <div className="container">
-          <ScrollReveal className="section-heading heading-split"><div><Eyebrow light>INSIDE A DAEPL HARNESS</Eyebrow><h2>Take a harness apart.<br /><span>See how it&apos;s made.</span></h2></div><div className="heading-side"><p>A 3D model of a typical two-wheeler wire harness, built in Blender. Rotate it, tap the numbered points and run the circuit test, then follow the full journey from brass coil to headlamp.</p><Link href="/how-we-work" className="text-button">Scroll the full story <ArrowIcon /></Link></div></ScrollReveal>
+          <ScrollReveal className="section-heading heading-split"><div><Eyebrow light>INSIDE A DAEPL HARNESS</Eyebrow><h2>Take a harness apart.<br /><span>See how it&apos;s made.</span></h2></div><div className="heading-side"><p>A 3D model of a typical two-wheeler wire harness, built in Blender. Rotate it, tap the numbered points and run the circuit test, then follow the full journey from metal press to finished harness.</p><Link href="/how-we-work" className="text-button">Scroll the full story <ArrowIcon /></Link></div></ScrollReveal>
           <HarnessExplorer />
         </div>
       </section>

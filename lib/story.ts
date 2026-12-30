@@ -1,6 +1,6 @@
-/** "How Deep Auto works" — seven chapters, one per 3D scene in /models/daepl-story.glb. */
+/** "How Deep Auto works" — five chapters modelled on video from our own shop floor, one per 3D scene in /models/daepl-story.glb. */
 export type StoryChapter = {
-  key: "strip" | "machine" | "crimp" | "mould" | "harness" | "test" | "lamp";
+  key: "press" | "cut" | "machine" | "crimp" | "assemble";
   step: string;
   title: string;
   lead: string;
@@ -12,22 +12,32 @@ export type StoryChapter = {
 
 export const storyChapters: StoryChapter[] = [
   {
-    key: "strip",
-    step: "Tool room & press shop",
-    title: "It starts as a coil of brass.",
-    lead: "Every terminal we make begins on a progressive die designed in our own tool room.",
-    body: "We have built progressive tools from internal CAD drawings since 2003. Brass strip feeds through auto and semi-auto power presses that pierce, cut and form a row of terminals with every stroke — supplied in chain or loose.",
-    facts: [{ value: "15", label: "power presses, 5–30 ton" }, { value: "5", label: "tool room machines incl. EDM" }, { value: "2003", label: "progressive tooling in-house" }],
+    key: "press",
+    step: "Power press",
+    title: "Metal, pressed into shape.",
+    lead: "A flat blank goes under the die. One stroke later it is a formed part.",
+    body: "Operators feed metal blanks into the press by hand. The flywheel drives the ram down, the die forms the part, and finished pieces collect in the crate alongside. We build our dies in our own tool room.",
+    facts: [{ value: "15", label: "power presses, 5–30 ton" }, { value: "5", label: "tool room machines incl. EDM" }, { value: "2003", label: "tooling in-house since" }],
     link: { href: "/products/terminals", label: "Electrical terminals" },
-    poster: "/images/story/strip.webp",
+    poster: "/images/story/press.webp",
+  },
+  {
+    key: "cut",
+    step: "Wire cutting & stripping",
+    title: "Every wire cut to length.",
+    lead: "Two wires at a time, straightened, measured, cut and stripped.",
+    body: "Wire pulls off the coil and through a set of straightening rollers. Knurled rollers feed the set length, the blade cuts it and strips the ends, and the wires drop into a box marked with the machine number.",
+    facts: [{ value: "10", label: "cutting & stripping machines" }, { value: "2", label: "wires cut together" }, { value: "2", label: "jobs in one pass: cut and strip" }],
+    link: { href: "/infrastructure", label: "Machine list" },
+    poster: "/images/story/cut.webp",
   },
   {
     key: "machine",
-    step: "Cutting, stripping & crimping",
+    step: "Automatic cut, strip & crimp",
     title: "Wire in. Finished lead out.",
-    lead: "This model is built from video of a machine running on our own shop floor.",
+    lead: "One automatic machine cuts, strips and crimps without the wire being handled in between.",
     body: "Wire is straightened and fed in by rollers while a chain of terminals comes down from the reel above. In one cycle the machine cuts the wire to length, strips the end, crimps a terminal on to it and drops the finished lead in the tray.",
-    facts: [{ value: "10", label: "cutting & stripping machines" }, { value: "4", label: "of them also crimp the terminal" }, { value: "3", label: "operations in one machine" }],
+    facts: [{ value: "4", label: "machines that also crimp" }, { value: "1", label: "cycle per finished lead" }, { value: "3", label: "operations in one machine" }],
     link: { href: "/infrastructure", label: "Machine list" },
     poster: "/images/story/machine.webp",
   },
@@ -42,44 +52,14 @@ export const storyChapters: StoryChapter[] = [
     poster: "/images/story/crimp.webp",
   },
   {
-    key: "mould",
-    step: "Plastic injection moulding",
-    title: "Connector housings, moulded in-house.",
-    lead: "The mould opens, and a new housing is ready for its terminals.",
-    body: "Our injection moulding machines produce connector housings and plastic parts under our own roof. Crimped terminals are pushed into each cavity until they lock — so every circuit lands in the right position.",
-    facts: [{ value: "6", label: "injection moulding machines" }, { value: "35–180", label: "ton clamping range" }, { value: "1", label: "roof: tooling to finished part" }],
-    link: { href: "/products/plastic-moulding", label: "Plastic moulded parts" },
-    poster: "/images/story/mould.webp",
-  },
-  {
-    key: "harness",
-    step: "Harness assembly",
-    title: "Routed, taped and clipped — branch by branch.",
-    lead: "Circuits come together on full-scale layout boards, exactly to the customer's drawing.",
-    body: "Operators route each wire along the board, form the branches, then tape, clip and grommet the bundle. Head-lamp, tail-lamp, winker, meter and ADAS harnesses are all built this way. Drag the model to look around.",
-    facts: [{ value: "5", label: "harness families" }, { value: "19", label: "heat sealing machines" }, { value: "2023", label: "dedicated harness plant" }],
+    key: "assemble",
+    step: "Connector assembly",
+    title: "Terminals in, harness done.",
+    lead: "Crimped wires are pushed into their connectors by hand, one cavity at a time.",
+    body: "At the assembly table each terminal goes into its place in the connector. Sleeves and bulb-holder boots are fitted, and the finished harnesses are bundled together.",
+    facts: [{ value: "5", label: "harness families" }, { value: "2023", label: "dedicated harness plant" }, { value: "1998", label: "established" }],
     link: { href: "/products/wire-harnesses", label: "Wire harnesses" },
-    poster: "/images/story/harness.webp",
-  },
-  {
-    key: "test",
-    step: "Electrical testing",
-    title: "Every circuit, checked before it ships.",
-    lead: "Finished harnesses are plugged into a dedicated electrical test board.",
-    body: "The tester checks each circuit for continuity and correct connection, and only a harness that passes moves on. Our lab adds a profile projector, push-pull tester, plating thickness tester and salt spray chamber.",
-    facts: [{ value: "IATF", label: "16949:2016 certified" }, { value: "ISO", label: "9001:2015 certified" }, { value: "9", label: "types of lab equipment" }],
-    link: { href: "/quality", label: "Quality & certifications" },
-    poster: "/images/story/test.webp",
-  },
-  {
-    key: "lamp",
-    step: "On the road",
-    title: "And then, a headlamp switches on.",
-    lead: "Our harnesses and parts go to lighting and component makers, and on into India's vehicles.",
-    body: "Direct customers including FIEM, Napino and Neolite build our components into assemblies for Honda, Hero, Suzuki, TVS, Royal Enfield, Mahindra, Tata and other OEMs. That is the journey — from a coil of brass to a light on the road.",
-    facts: [{ value: "1998", label: "trusted since" }, { value: "15+", label: "OEM brands reached" }, { value: "3", label: "operating locations across Delhi & Haryana" }],
-    link: { href: "/customers", label: "Our customers" },
-    poster: "/images/story/lamp.webp",
+    poster: "/images/story/assemble.webp",
   },
 ];
 
