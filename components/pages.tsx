@@ -248,6 +248,9 @@ export function HomePage() {
 
 /* ---------------------------------------------------------------- about */
 
+/** Portrait of the Managing Director, 4:5 (1200 × 1500 px), e.g. "/images/team/managing-director.webp". Initials show while empty. */
+const mdPhoto: string = "";
+
 export function AboutPage() {
   const top = leadership.filter((l) => l.level < 3);
   const heads = leadership.filter((l) => l.level === 3);
@@ -257,24 +260,30 @@ export function AboutPage() {
 
       <section className="section-space">
         <div className="container about-intro">
-          <div><Eyebrow>OUR STORY</Eyebrow><h2>Built on quality<br />service since <span>1998.</span></h2></div>
-          <div>
+          <div className="about-story-visual">
+            <div><Eyebrow>OUR STORY</Eyebrow><h2>Built on quality<br />service since <span>1998.</span></h2></div>
+            <ImagePanel src={img.shopFloor} alt="DAEPL wire harness shop floor" className="about-story-photo" />
+          </div>
+          <div className="about-story-copy">
             <p className="body-lead">Deep Auto Electricals Pvt. Ltd. was established in November 1998 with a clear objective: to grow through quality service and customer satisfaction. What began as a terminal manufacturing unit has steadily developed into an integrated manufacturing operation serving the automotive and allied industries.</p>
             <p>Today, our product range includes electrical wiring harnesses, electrical terminals in chain and loose forms, sheet metal components and plastic moulded parts. We serve customers across the automobile, general engineering, and electrical and electronics industries.</p>
             <p>Our facilities are supported by production equipment, quality systems, laboratory facilities and trained personnel. This enables us to work to specific customer requirements and maintain a consistent focus on quality, cost and delivery.</p>
-            <div className="about-facts">{[["Nov 1998", "Established"], ["3", "Plants (1 upcoming)"], ["100+", "Machines"], ["IATF · ISO", "Certified"]].map(([v, l]) => <div key={l}><strong>{v}</strong><span>{l}</span></div>)}</div>
           </div>
         </div>
-        <div className="container"><ImagePanel src={img.shopFloor} alt="DAEPL wire harness shop floor" className="wide-image" /></div>
+        <div className="container"><div className="about-facts">{[["Nov 1998", "Established"], ["3", "Plants (1 upcoming)"], ["100+", "Machines"], ["IATF · ISO", "Certified"]].map(([v, l]) => <div key={l}><strong>{v}</strong><span>{l}</span></div>)}</div></div>
       </section>
 
       <section className="section-space policy-section">
-        <div className="container policy-grid leadership-message">
-          <div className="leadership-message-head">
-            <div><Eyebrow>LEADERSHIP DESK</Eyebrow><h2>Managing Director&apos;s<br /><span>message.</span></h2></div>
+        <div className="container md-message">
+          <div className="md-head"><Eyebrow>LEADERSHIP DESK</Eyebrow><h2>Managing Director&apos;s <span>message.</span></h2></div>
+          <aside className="md-aside">
+            <figure className="md-portrait">
+              {mdPhoto ? <img src={mdPhoto} alt="Mr. Deepak Aggarwal, Managing Director of DAEPL" loading="lazy" /> : <span aria-hidden="true">DA</span>}
+              <figcaption><strong>Mr. Deepak Aggarwal</strong>Managing Director &amp; Marketing Head</figcaption>
+            </figure>
             <blockquote>“At DAEPL, quality is more than a benchmark—it is the foundation of the trust we build and the relationships we value.”</blockquote>
-          </div>
-          <div className="leadership-message-copy">
+          </aside>
+          <div className="md-copy">
             <p>Dear Valued Partners, since its establishment in 1998, Deep Auto Electricals Pvt. Ltd. has steadily evolved through continuous technical upgradation, a strong focus on operational excellence and an enduring commitment to customer satisfaction. Our journey reflects the collective dedication of our engineering and shop-floor teams, whose efforts are evident in every wire harness, electrical terminal, sheet metal part and moulded component we manufacture.</p>
             <p>As the automotive industry continues to move towards smarter, safer and more advanced mobility solutions, including ADAS and two-wheeler technologies, we remain focused on strengthening our manufacturing capabilities. Through continued investments in automation, in-house tooling and robust quality systems across our Delhi and Haryana facilities, we strive to remain aligned with evolving industry requirements and customer expectations.</p>
             <p>We recognise that our progress is built on the trust and confidence of those we work with. I extend my sincere gratitude to our valued customers, suppliers and dedicated team members for their continued support and partnership. Your confidence inspires us to keep improving, embracing new opportunities and moving forward with purpose.</p>
