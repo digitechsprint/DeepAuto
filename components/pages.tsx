@@ -106,7 +106,7 @@ export function HowWeWorkPage() {
           <Eyebrow light>HOW DEEP AUTO WORKS</Eyebrow>
           <h1>From brass coil<br />to <span>headlamp.</span></h1>
           <p>Follow one wire harness through our plants: tool room, power presses, crimping, moulding, assembly and testing, all under one roof. Scroll to begin, and drag the model to look around.</p>
-          <ul className="hero-chips"><li><strong>6</strong> steps</li><li><strong>100+</strong> machines</li><li><strong>1</strong> roof</li></ul>
+          <ul className="hero-chips"><li><strong>7</strong> steps</li><li><strong>100+</strong> machines</li><li><strong>1</strong> roof</li></ul>
           <div className="hero-actions">
             <a href="#story" className="button button-lime">Start the story <span aria-hidden="true">↓</span></a>
             <Link href="/rfq" className="button button-outline-light">Request a quote <ArrowIcon /></Link>

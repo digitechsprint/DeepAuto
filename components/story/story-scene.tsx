@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Html, OrbitControls, useGLTF } from "@react-three/drei";
-import { Bloom, EffectComposer, N8AO, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import { Suspense, useEffect, useMemo, useRef, type RefObject } from "react";
 
@@ -27,6 +27,9 @@ function prepareMaterials(materials: Record<string, THREE.Material>) {
     else if (name.startsWith("led_")) { m.emissive = new THREE.Color("#3dff8a"); m.emissiveIntensity = 0; }
     else if (name === "bulb") { m.emissive = new THREE.Color("#ffe9b8"); m.emissiveIntensity = 0; }
     else if (name === "screen") { m.emissive = new THREE.Color("#2f8bff"); m.emissiveIntensity = 0.15; }
+    else if (name === "screen_machine") { m.emissive = new THREE.Color("#3a44ff"); m.emissiveIntensity = 0.9; }
+    else if (name === "screen_lines") { m.emissive = new THREE.Color("#eef2ff"); m.emissiveIntensity = 0.9; }
+    else if (name === "work_lamp") { m.emissive = new THREE.Color("#ffd9a0"); m.emissiveIntensity = 4; }
     else if (name === "lens") { m.transparent = true; m.opacity = 0.14; m.depthWrite = false; m.envMapIntensity = 2.2; }
     else if (name === "glass") { m.transparent = true; m.opacity = 0.3; m.depthWrite = false; m.emissive = new THREE.Color("#ffd99a"); m.emissiveIntensity = 0; }
     else if (name === "chrome") m.envMapIntensity = 1.5;
@@ -100,6 +103,7 @@ function Effects() {
   if (size.width < 700) {
     return (
       <EffectComposer multisampling={0}>
+        <SMAA />
         <Bloom mipmapBlur luminanceThreshold={1} intensity={0.8} />
         <ToneMapping mode={ToneMappingMode.AGX} />
       </EffectComposer>
@@ -108,6 +112,7 @@ function Effects() {
   return (
     <EffectComposer multisampling={4}>
       <N8AO halfRes aoRadius={0.5} intensity={2.4} distanceFalloff={0.5} />
+      <SMAA />
       <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.25} intensity={0.9} />
       <ToneMapping mode={ToneMappingMode.AGX} />
       <Vignette offset={0.32} darkness={0.42} />
@@ -177,13 +182,14 @@ export type StoryInput = { yaw: number; pitch: number; dragging: boolean };
 // [camera position, look-at target] per chapter, three.js coords (Blender X, Z, -Y)
 const POSES: [number, number, number][][] = [
   [[1.9, 2.4, 4.1], [0.2, -0.15, 0]],
+  [[0.9, 1.3, 6.6], [0.05, 0.05, 0]],
   [[1.3, 1.0, 3.3], [0.05, 0.1, 0]],
   [[2.6, 1.9, -2.9], [0, 0, -0.3]],
   [[0, 1.0, 5.6], [0, 0, 0]],
   [[1.5, 1.5, 5.6], [0, 0, 0]],
   [[-3.5, 1.1, 3.9], [0.1, 0, -0.3]],
 ];
-const GROUPS: [string, number, number][] = [["ch_strip", 0, 1], ["ch_crimp", 1, 2], ["ch_mould", 2, 3], ["ch_harness", 3, 5], ["ch_test", 4, 5], ["ch_lamp", 5, 6]];
+const GROUPS: [string, number, number][] = [["ch_strip", 0, 1], ["ch_machine", 1, 2], ["ch_crimp", 2, 3], ["ch_mould", 3, 4], ["ch_harness", 4, 6], ["ch_test", 5, 6], ["ch_lamp", 6, 7]];
 const FADE = 0.16;
 
 function StoryRig({ progress, input, onReady }: { progress: RefObject<number>; input: RefObject<StoryInput>; onReady?: () => void }) {
@@ -214,7 +220,7 @@ function StoryRig({ progress, input, onReady }: { progress: RefObject<number>; i
     for (const [name, a, z] of GROUPS) {
       const g = n(name);
       if (!g) continue;
-      const pr = (a === 0 ? 1 : smooth((p - a) / FADE)) * (z === 6 ? 1 : 1 - smooth((p - (z - FADE)) / FADE));
+      const pr = (a === 0 ? 1 : smooth((p - a) / FADE)) * (z === POSES.length ? 1 : 1 - smooth((p - (z - FADE)) / FADE));
       g.visible = pr > 0.002;
       g.scale.setScalar(0.6 + 0.4 * pr);
       g.rotation.y = (1 - pr) * (p < a + 0.5 ? -0.8 : 0.8);
@@ -228,9 +234,35 @@ function StoryRig({ progress, input, onReady }: { progress: RefObject<number>; i
       n("strip_feed").position.x = b("strip_feed").x + 0.22 * (c > 0.5 ? smooth((c - 0.5) / 0.5) : 0);
       n("coil").rotation.z = time * 0.35;
     }
-    // 02 crimp: wire slides in, ram strikes, wings close
+    // 02 cutting, stripping & crimping machine: runs continuously, one wire per cycle
+    if (n("ch_machine").visible) {
+      const cycle = time * 0.75;
+      const c = cycle % 1;
+      const stroke = c < 0.16 ? smooth(c / 0.16) : c < 0.32 ? 1 - smooth((c - 0.16) / 0.16) : 0;
+      n("m_ram").position.y = b("m_ram").y - 0.12 * stroke;
+      // terminal chain and reel index by one terminal after each crimp
+      const index = c > 0.4 ? smooth((c - 0.4) / 0.3) : 0;
+      n("m_chain").rotation.x = 0.0384 * index;
+      n("m_chain2").position.copy(b("m_chain2"));
+      n("m_chain2").translateY(-0.0587 * index);
+      n("m_reel").rotation.x = (Math.floor(cycle) + index) * 0.12;
+      // feed rollers push the next wire in while the finished one is swung out and dropped in the tray
+      const feed = c > 0.78 ? smooth((c - 0.78) / 0.22) : 0;
+      n("m_roll_top").rotation.z = -(Math.floor(cycle) + feed) * 2.4;
+      n("m_roll_bot").rotation.z = (Math.floor(cycle) + feed) * 2.4;
+      const cut = n("m_cut");
+      const away = seg(c, 0.34, 0.54);
+      const drop = c > 0.54 ? Math.min(1, ((c - 0.54) / 0.18) ** 2) : 0;
+      cut.position.copy(b("m_cut"));
+      if (c < 0.76) {
+        cut.position.x -= 0.5 * away;
+        cut.position.z += 0.35 * away;
+        cut.position.y -= 0.42 * drop;
+      } else cut.position.x += 0.6 * (1 - feed);
+    }
+    // 03 crimp close-up: wire slides in, ram strikes, wings close
     {
-      const t = local(1);
+      const t = local(2);
       n("wire").position.x = b("wire").x - 1.3 * (1 - seg(t, 0.04, 0.34));
       const up = t < 0.4 ? 1 : t < 0.5 ? 1 - seg(t, 0.4, 0.5) : t < 0.6 ? 0 : seg(t, 0.6, 0.8);
       n("ram").position.y = b("ram").y + 0.5 * up;
@@ -238,18 +270,18 @@ function StoryRig({ progress, input, onReady }: { progress: RefObject<number>; i
       n("wings_open").visible = !closed;
       n("wings_closed").visible = closed;
     }
-    // 03 moulding: mould opens, terminals are pushed into the housing
+    // 04 moulding: mould opens, terminals are pushed into the housing
     {
-      const t = local(2);
+      const t = local(3);
       const open = seg(t, 0.1, 0.36);
       n("mould_a").position.x = b("mould_a").x - 0.7 * open;
       n("mould_b").position.x = b("mould_b").x + 0.7 * open;
       n("housing").position.y = b("housing").y + 0.06 * Math.sin(seg(t, 0.3, 0.5) * Math.PI);
       n("pins").position.z = b("pins").z - 0.95 * (1 - seg(t, 0.48, 0.82));
     }
-    // 04 assembly: wires converge, connectors arrive, tape & clips appear
+    // 05 assembly: wires converge, connectors arrive, tape & clips appear
     {
-      const t = p >= 4 ? 1 : local(3);
+      const t = p >= 5 ? 1 : local(4);
       const asm = seg(t, 0.04, 0.58);
       WIRES.forEach((w, i) => {
         const o = n("w_" + w);
@@ -264,10 +296,10 @@ function StoryRig({ progress, input, onReady }: { progress: RefObject<number>; i
       fade.forEach((m) => { m.opacity = tf; m.depthWrite = tf > 0.98; });
       n("tape").visible = n("clips").visible = tf > 0.01;
     }
-    // 05 testing: board slides in behind, each circuit lights in turn, LEDs latch green
+    // 06 testing: board slides in behind, each circuit lights in turn, LEDs latch green
     {
-      const t = local(4);
-      const testing = p >= 3.9;
+      const t = local(5);
+      const testing = p >= 4.9;
       n("ch_test").position.z = b("ch_test").z - 1.4 * (1 - seg(t, 0, 0.25));
       const slot = 0.6 / WIRES.length;
       WIRES.forEach((w, i) => {
@@ -295,11 +327,11 @@ function StoryRig({ progress, input, onReady }: { progress: RefObject<number>; i
         });
       }
     }
-    // 06 headlamp: plug goes home, bulb lights, beam fades up
+    // 07 headlamp: plug goes home, bulb lights, beam fades up
     {
-      const t = local(5);
+      const t = local(6);
       n("lamp_plug").position.z = b("lamp_plug").z - 0.9 * (1 - seg(t, 0.04, 0.38));
-      const on = p >= 5 ? seg(t, 0.44, 0.62) : 0;
+      const on = p >= 6 ? seg(t, 0.44, 0.62) : 0;
       const flicker = on > 0 && on < 1 ? 0.75 + 0.25 * Math.sin(time * 60) : 1;
       if (mats.bulb) mats.bulb.emissiveIntensity = on * 18 * flicker;
       if (mats.glass) mats.glass.emissiveIntensity = on * 1.5 * flicker;
@@ -318,8 +350,8 @@ function StoryRig({ progress, input, onReady }: { progress: RefObject<number>; i
     const k = Math.round(p);
     const d = p - k;
     let q = Math.abs(d) < 0.24 ? k - 1 + smooth((d + 0.24) / 0.48) : Math.floor(p);
-    q = Math.min(5, Math.max(0, q));
-    const i0 = Math.floor(q), i1 = Math.min(5, i0 + 1), f = q - i0;
+    q = Math.min(POSES.length - 1, Math.max(0, q));
+    const i0 = Math.floor(q), i1 = Math.min(POSES.length - 1, i0 + 1), f = q - i0;
     const { t0, t1, v, s0, s1 } = tmp;
     t0.fromArray(POSES[i0][1]);
     t1.fromArray(POSES[i1][1]);
@@ -341,8 +373,8 @@ function StoryRig({ progress, input, onReady }: { progress: RefObject<number>; i
     camera.lookAt(t0);
     // contact shadow follows the bottom of the current model
     if (shadow.current) {
-      const ys = [-0.72, -0.58, -0.54, -1.22, -1.42, -1.02];
-      const y = ys[Math.min(5, Math.round(Math.max(0, p - 0.5)))];
+      const ys = [-0.72, -1.19, -0.58, -0.54, -1.22, -1.42, -1.02];
+      const y = ys[Math.min(ys.length - 1, Math.round(Math.max(0, p - 0.5)))];
       shadow.current.position.y += (y - shadow.current.position.y) * Math.min(1, dt * 4);
     }
   });
@@ -388,7 +420,7 @@ function HarnessRig({ hotspots, active, onSelect, testStart, onReady }: { hotspo
   const { size, camera } = useThree();
 
   useEffect(() => {
-    for (const k of ["ch_strip", "ch_crimp", "ch_mould", "ch_test", "ch_lamp"]) if (node[k]) node[k].visible = false;
+    for (const k of ["ch_strip", "ch_machine", "ch_crimp", "ch_mould", "ch_test", "ch_lamp"]) if (node[k]) node[k].visible = false;
     const h = node.ch_harness;
     h.visible = true;
     h.scale.setScalar(1);

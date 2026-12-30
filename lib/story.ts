@@ -1,6 +1,6 @@
-/** "How Deep Auto works" — six chapters, one per 3D scene in /models/daepl-story.glb. */
+/** "How Deep Auto works" — seven chapters, one per 3D scene in /models/daepl-story.glb. */
 export type StoryChapter = {
-  key: "strip" | "crimp" | "mould" | "harness" | "test" | "lamp";
+  key: "strip" | "machine" | "crimp" | "mould" | "harness" | "test" | "lamp";
   step: string;
   title: string;
   lead: string;
@@ -22,12 +22,22 @@ export const storyChapters: StoryChapter[] = [
     poster: "/images/story/strip.webp",
   },
   {
-    key: "crimp",
+    key: "machine",
     step: "Cutting, stripping & crimping",
-    title: "Every wire, cut and crimped to spec.",
-    lead: "Wire is cut to length, stripped, and a terminal is crimped on to every end.",
-    body: "Automatic machines cut and strip each wire. The terminal's wings are then folded around the copper and insulation. Crimp height, pull force and cross-section are verified in our internal laboratory.",
-    facts: [{ value: "10", label: "cutting & stripping machines" }, { value: "44", label: "terminal crimping machines" }, { value: "3", label: "crimp checks: height, pull, section" }],
+    title: "Wire in. Finished lead out.",
+    lead: "This model is built from video of a machine running on our own shop floor.",
+    body: "Wire is straightened and fed in by rollers while a chain of terminals comes down from the reel above. In one cycle the machine cuts the wire to length, strips the end, crimps a terminal on to it and drops the finished lead in the tray.",
+    facts: [{ value: "10", label: "cutting & stripping machines" }, { value: "4", label: "of them also crimp the terminal" }, { value: "3", label: "operations in one machine" }],
+    link: { href: "/infrastructure", label: "Machine list" },
+    poster: "/images/story/machine.webp",
+  },
+  {
+    key: "crimp",
+    step: "Inside the crimp",
+    title: "Copper gripped, insulation held.",
+    lead: "A closer look at the moment the terminal closes around the wire.",
+    body: "The tool comes down and folds two pairs of wings: one around the bare copper to carry the current, one around the insulation to take the strain. Crimp height, pull force and cross-section are verified in our internal laboratory.",
+    facts: [{ value: "44", label: "semi-automatic crimping machines" }, { value: "2", label: "grips: copper and insulation" }, { value: "3", label: "crimp checks: height, pull, section" }],
     link: { href: "/infrastructure", label: "Machine list" },
     poster: "/images/story/crimp.webp",
   },
