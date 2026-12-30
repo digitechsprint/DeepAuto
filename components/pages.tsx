@@ -249,7 +249,7 @@ export function HomePage() {
 /* ---------------------------------------------------------------- about */
 
 /** Portrait of the Managing Director, 4:5 (1200 × 1500 px), e.g. "/images/team/managing-director.webp". Initials show while empty. */
-const mdPhoto: string = "";
+const mdPhoto: string = "/images/team/managing-director.webp";
 
 export function AboutPage() {
   const top = leadership.filter((l) => l.level < 3);
@@ -262,7 +262,7 @@ export function AboutPage() {
         <div className="container about-intro">
           <div className="about-story-visual">
             <div><Eyebrow>OUR STORY</Eyebrow><h2>Built on quality<br />service since <span>1998.</span></h2></div>
-            <ImagePanel src={img.shopFloor} alt="DAEPL wire harness shop floor" className="about-story-photo" />
+            <ImagePanel src={img.harnessFloor} alt="DAEPL team assembling wire harnesses on the shop floor" className="about-story-photo" />
           </div>
           <div className="about-story-copy">
             <p className="body-lead">Deep Auto Electricals Pvt. Ltd. was established in November 1998 with a clear objective: to grow through quality service and customer satisfaction. What began as a terminal manufacturing unit has steadily developed into an integrated manufacturing operation serving the automotive and allied industries.</p>

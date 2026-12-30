@@ -44,6 +44,7 @@ export const img = {
   toolRoom: "/images/facility/tool-room.jpg",
   office: "/images/facility/office.jpg",
   shopFloor: "/images/facility/shop-floor.jpg",
+  harnessFloor: "/images/facility/harness-floor.webp",
   storage: "/images/facility/storage.jpg",
   lab: "/images/facility/lab.jpg",
   labInstruments: "/images/facility/lab-instruments.jpg",
