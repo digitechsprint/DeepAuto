@@ -7,25 +7,25 @@ import { AnimatedHeadline } from "@/components/scroll-reveal";
 
 const slides = [
   {
-    image: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=2200&q=85",
+    image: "/images/site/crimp-die.webp",
     eyebrow: "AUTOMOTIVE COMPONENTS · SINCE 1998",
     heading: [{ text: "Precision in" }, { text: "every connection.", accent: true }],
     description: "Wire harnesses, electrical terminals, sheet metal and moulded parts for India’s leading automotive brands — made with care since November 1998.",
   },
   {
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2200&q=85",
+    image: "/images/site/harness-taping.webp",
     eyebrow: "ENGINEERED AROUND YOUR APPLICATION",
     heading: [{ text: "Made to fit." }, { text: "Made to move.", accent: true }],
     description: "From head lamp to ADAS harnesses, every part is built to your drawing — with tooling, moulding and testing under one roof.",
   },
   {
-    image: "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=2200&q=85",
+    image: "/images/site/assembly-hall.webp",
     eyebrow: "BUILT ON EXPERIENCE · BUILT TOGETHER",
     heading: [{ text: "A legacy of care." }, { text: "Ready for what’s next.", accent: true }],
     description: "More than 25 years of automotive manufacturing across Samaypur and Bawana, Delhi, and Unit-II in Kharkhoda, Haryana.",
   },
   {
-    image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=2200&q=85",
+    image: "/images/site/caliper-check.webp",
     eyebrow: "QUALITY IN EVERY STEP",
     heading: [{ text: "Details that matter." }, { text: "Quality that lasts.", accent: true }],
     description: "IATF 16949:2016 and ISO 9001:2015 certified systems, backed by our own laboratory. Trust On Quality.",

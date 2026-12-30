@@ -191,7 +191,7 @@ export function HomePage() {
           </ScrollReveal>
           <div className="factory-mosaic">
             <ScrollReveal className="factory-frame factory-frame-large" direction="left"><ImagePanel src={img.crimping} alt="Semi-automatic crimping line" className="factory-image" /><span className="factory-image-caption">01 / 44 SEMI-AUTOMATIC CRIMPING MACHINES</span></ScrollReveal>
-            <ScrollReveal className="factory-frame factory-frame-tall" direction="right" delay={120}><ImagePanel src={img.women} alt="Women team members on the harness assembly line" className="factory-image" /><span className="factory-image-caption">02 / WOMEN EMPOWERMENT</span></ScrollReveal>
+            <ScrollReveal className="factory-frame factory-frame-tall" direction="right" delay={120}><ImagePanel src={img.womenTall} alt="Women team members on the harness assembly line" className="factory-image" /><span className="factory-image-caption">02 / WOMEN EMPOWERMENT</span></ScrollReveal>
             <ScrollReveal className="factory-note"><span className="factory-note-mark">DAEPL<span> / </span>01</span><p>Everything under one roof.<br /><strong>Terminals, stamping, moulding &amp; assembly.</strong></p><Link href="/infrastructure" className="text-button">Inside our facilities <ArrowIcon /></Link></ScrollReveal>
             <ScrollReveal className="factory-frame factory-frame-wide" delay={100}><ImagePanel src={img.toolRoom} alt="In-house tool room" className="factory-image" /><span className="factory-image-caption">03 / IN-HOUSE TOOL ROOM</span></ScrollReveal>
           </div>
@@ -232,14 +232,14 @@ export function HomePage() {
       </section>
 
       <section className="locations-editorial">
-        <div className="locations-editorial-image" style={{ backgroundImage: `url("${img.heroFactory}")` }} />
+        <div className="locations-editorial-image" style={{ backgroundImage: `url("${img.powerPress}")` }} />
         <div className="container locations-editorial-inner">
           <ScrollReveal><Eyebrow light>THREE LOCATIONS · ONE COMMITMENT</Eyebrow><h2>Rooted in Delhi NCR.<br /><span>Growing in Haryana.</span></h2><p>Our plants in Samaypur and Bawana, Delhi, manufacture wire harnesses, sheet metal and moulded parts. Deep Auto Electricals Unit-II is located at IMT Kharkhoda, Sonipat, Haryana.</p><Link href="/locations" className="button button-lime">Find our plants <ArrowIcon /></Link></ScrollReveal>
           <ScrollReveal className="location-pin-list" delay={150} direction="right">{plants.map((p) => <span key={p.slug}><i>{p.number}</i> {p.city.toUpperCase()} <small>{p.state.toUpperCase()}{p.operational ? "" : " · UPCOMING"}</small></span>)}</ScrollReveal>
         </div>
       </section>
 
-      <section className="careers-teaser"><div className="container careers-teaser-inner"><div><Eyebrow light>MAKE YOUR NEXT MOVE</Eyebrow><h2>Build what<br />moves <span>India.</span></h2><p>Skilled operators, quality inspectors and tool-room engineers grow with us through hands-on Dojo training.</p><Link href="/careers" className="button button-lime">View open positions <ArrowIcon /></Link></div><ImagePanel src={img.welding} alt="DAEPL team at work" className="careers-image" /><div className="careers-shape">D<span>/</span>A</div></div></section>
+      <section className="careers-teaser"><div className="container careers-teaser-inner"><div><Eyebrow light>MAKE YOUR NEXT MOVE</Eyebrow><h2>Build what<br />moves <span>India.</span></h2><p>Skilled operators, quality inspectors and tool-room engineers grow with us through hands-on Dojo training.</p><Link href="/careers" className="button button-lime">View open positions <ArrowIcon /></Link></div><ImagePanel src={img.harnessOperator} alt="Operator assembling a wire harness" className="careers-image" /><div className="careers-shape">D<span>/</span>A</div></div></section>
 
       <section className="home-cta"><div className="container home-cta-inner"><Eyebrow>HAVE A DRAWING OR PART NUMBER?</Eyebrow><h2>Let&apos;s make the<br /><span>right connection.</span></h2><Link href="/rfq" className="button button-dark">Request a quote <ArrowIcon /></Link><p>Share your drawing and quantity — our team responds within one working day.</p></div></section>
     </div>
@@ -256,7 +256,7 @@ export function AboutPage() {
   const heads = leadership.filter((l) => l.level === 3);
   return (
     <>
-      <PageHero eyebrow="ABOUT DAEPL" title={<>Trust on quality.<br /><em>Since 1998.</em></>} lead="One of Delhi NCR's leading professional automotive parts manufacturers, Deep Auto Electricals has grown through a consistent focus on quality service and customer satisfaction. Since 1998, we have continued to develop our manufacturing capabilities in line with customer needs." image={img.heroFactory} />
+      <PageHero eyebrow="ABOUT DAEPL" title={<>Trust on quality.<br /><em>Since 1998.</em></>} lead="One of Delhi NCR's leading professional automotive parts manufacturers, Deep Auto Electricals has grown through a consistent focus on quality service and customer satisfaction. Since 1998, we have continued to develop our manufacturing capabilities in line with customer needs." image={img.assemblyHall} />
 
       <section className="section-space">
         <div className="container about-intro">
@@ -346,7 +346,7 @@ export function AboutPage() {
 export function ProductOverview() {
   return (
     <>
-      <PageHero eyebrow="PRODUCTS" title={<>Components for<br /><em>every connection.</em></>} lead="Wire harnesses, electrical terminals, sheet metal and plastic moulded parts — manufactured to your drawing and specification." image={img.heroHarness} />
+      <PageHero eyebrow="PRODUCTS" title={<>Components for<br /><em>every connection.</em></>} lead="Wire harnesses, electrical terminals, sheet metal and plastic moulded parts — manufactured to your drawing and specification." image={img.harnessTaping} />
       <section className="section-space">
         <div className="container">
           <SectionTitle eyebrow="PRODUCT PORTFOLIO" title={<>Four product lines,<br /><span>made in-house.</span></>} text="Select a product line to see the parts we manufacture and the capabilities behind them." />
@@ -427,7 +427,7 @@ export function InfrastructurePage() {
   ];
   return (
     <>
-      <PageHero eyebrow="INFRASTRUCTURE" title={<>The right machine<br /><em>behind every part.</em></>} lead="Well-equipped production facilities, an in-house tool room and an internal laboratory — operated by trained, skilled teams." image={img.heroFactory} />
+      <PageHero eyebrow="INFRASTRUCTURE" title={<>The right machine<br /><em>behind every part.</em></>} lead="Well-equipped production facilities, an in-house tool room and an internal laboratory — operated by trained, skilled teams." image={img.autoCrimping} />
       <section className="section-space">
         <div className="container">
           <SectionTitle eyebrow="MANUFACTURING CAPABILITY" title={<>Everything under<br /><span>one roof.</span></>} text="Terminals, stamping, moulding and harness assembly are all set up in-house, so we control quality, cost and delivery end to end." />
@@ -461,7 +461,7 @@ export function InfrastructurePage() {
             <p>Established in 2016, our laboratory verifies raw material, crimps, plating, dimensions and corrosion resistance before parts leave the plant.</p>
             <ul className="lab-list">{labEquipment.map((l) => <li key={l.name}><strong>{l.name}</strong><span>{l.use}</span></li>)}</ul>
           </div>
-          <div className="lab-photos"><img src={img.lab} alt="DAEPL quality laboratory" loading="lazy" /><img src={img.labInstruments} alt="Profile projector, coating thickness and hardness testers" loading="lazy" /><img src={img.labTesting} alt="Salt spray chamber and lux meter" loading="lazy" /></div>
+          <div className="lab-photos"><img src={img.labInstruments} alt="Terminal profile checked on the profile projector" loading="lazy" /><img src={img.labTesting} alt="Measuring a die plate with a digital caliper" loading="lazy" /><img src={img.wireSectionTester} alt="Wire cross-section tester" loading="lazy" /></div>
         </div>
       </section>
 
@@ -476,9 +476,9 @@ export function InfrastructurePage() {
         <div className="container">
           <SectionTitle eyebrow="PHOTO TOUR" title={<>Take a walk<br /><span>through our plants.</span></>} text="Click any photo to view it full screen." />
           <Gallery items={[
-            { src: img.shopFloor, caption: "Wire harness assembly line" }, { src: img.crimping, caption: "Terminal & joint crimping" }, { src: img.wireCutting, caption: "Wire cutting & stripping" },
-            { src: img.toolRoom, caption: "In-house tool room" }, { src: img.powerPress, caption: "Auto & semi-auto power presses" }, { src: img.moulding, caption: "Plastic injection moulding" },
-            { src: img.welding, caption: "Spot welding & heat sealing" }, { src: img.lab, caption: "Internal laboratory" }, { src: img.storage, caption: "FIFO material storage" }, { src: img.office, caption: "Office & planning team" },
+            { src: img.shopFloor, caption: "Wire harness assembly line" }, { src: img.crimping, caption: "Terminal & joint crimping" }, { src: img.wireStripping, caption: "Wire cutting & stripping" }, { src: img.autoCrimping, caption: "Automatic crimping machine" }, { src: img.crimpDie, caption: "Crimping die, close up" },
+            { src: img.toolRoom, caption: "In-house tool room" }, { src: img.toolRoomMilling, caption: "Tool room milling" }, { src: img.powerPress, caption: "Auto & semi-auto power presses" }, { src: img.moulding, caption: "Plastic injection moulding" },
+            { src: img.welding, caption: "Spot welding" }, { src: img.lab, caption: "Internal laboratory" }, { src: img.storage, caption: "FIFO material storage" }, { src: img.pressDie, caption: "Press die and strip" }, { src: img.meetingRoom, caption: "Meeting room" }, { src: img.office, caption: "Office & planning team" },
           ]} />
         </div>
       </section>
@@ -493,7 +493,7 @@ export function InfrastructurePage() {
 export function QualityPage() {
   return (
     <>
-      <PageHero eyebrow="QUALITY & CERTIFICATIONS" title={<>Trust on quality.<br /><em>Certified.</em></>} lead="IATF 16949:2016 and ISO 9001:2015 certified quality management, backed by an internal laboratory and a culture of continual improvement." image={img.heroQuality} />
+      <PageHero eyebrow="QUALITY & CERTIFICATIONS" title={<>Trust on quality.<br /><em>Certified.</em></>} lead="IATF 16949:2016 and ISO 9001:2015 certified quality management, backed by an internal laboratory and a culture of continual improvement." image={img.labTesting} />
 
       <section className="section-space">
         <div className="container policy-grid">
@@ -527,7 +527,7 @@ export function QualityPage() {
       <section className="section-space lab-section">
         <div className="container lab-grid">
           <div><Eyebrow light>INTERNAL LABORATORY</Eyebrow><h2>Measured,<br /><span>not assumed.</span></h2><p>Our laboratory equipment supports incoming, in-process and final inspection.</p><ul className="lab-list">{labEquipment.map((l) => <li key={l.name}><strong>{l.name}</strong><span>{l.use}</span></li>)}</ul></div>
-          <div className="lab-photos"><img src={img.labInstruments} alt="Profile projector, coating thickness and Rockwell hardness testers" loading="lazy" /><img src={img.labTesting} alt="Salt spray chamber and lux meter" loading="lazy" /><img src={img.lab} alt="Quality laboratory" loading="lazy" /></div>
+          <div className="lab-photos"><img src={img.labInstruments} alt="Terminal profile checked on the profile projector" loading="lazy" /><img src={img.microscope} alt="Inspection under the microscope" loading="lazy" /><img src={img.lab} alt="Profile projector in the quality laboratory" loading="lazy" /></div>
         </div>
       </section>
 
@@ -541,7 +541,7 @@ export function QualityPage() {
 export function CustomersPage() {
   return (
     <>
-      <PageHero eyebrow="OUR CUSTOMERS" title={<>Partnerships built<br /><em>on trust.</em></>} lead="Valued, satisfied customers across the automotive supply chain — and the OEM brands our parts reach." image={img.heroHarness} />
+      <PageHero eyebrow="OUR CUSTOMERS" title={<>Partnerships built<br /><em>on trust.</em></>} lead="Valued, satisfied customers across the automotive supply chain — and the OEM brands our parts reach." image={img.meetingRoom} />
       <section className="section-space">
         <div className="container">
           <SectionTitle eyebrow="DIRECT CUSTOMERS" title={<>Our valuable<br /><span>satisfied customers.</span></>} text="Tier-1 and lighting manufacturers we supply directly." />
@@ -568,7 +568,7 @@ export function CustomersPage() {
 export function LocationsPage() {
   return (
     <>
-      <PageHero eyebrow="PLANT LOCATIONS" title={<>Close to the<br /><em>industry.</em></>} lead="Our operational locations in Samaypur and Bawana, Delhi, and Unit-II in Kharkhoda, Haryana — at the heart of North India's automotive cluster." image={img.heroFactory} />
+      <PageHero eyebrow="PLANT LOCATIONS" title={<>Close to the<br /><em>industry.</em></>} lead="Our operational locations in Samaypur and Bawana, Delhi, and Unit-II in Kharkhoda, Haryana — at the heart of North India's automotive cluster." image={img.storage} />
       <section className="section-space">
         <div className="container">
           <SectionTitle eyebrow="OUR PLANTS" title={<>Three locations.<br /><span>One commitment.</span></>} />
@@ -599,7 +599,7 @@ export function LocationsPage() {
 export function LifePage() {
   return (
     <>
-      <PageHero eyebrow="CSR & LIFE AT DAEPL" title={<>People make<br /><em>the difference.</em></>} lead="Women empowerment, social responsibility and a safe, healthy workplace — part of who we are." image={img.women} />
+      <PageHero eyebrow="CSR & LIFE AT DAEPL" title={<>People make<br /><em>the difference.</em></>} lead="Women empowerment, social responsibility and a safe, healthy workplace — part of who we are." image={img.womenLine} />
       <section className="section-space">
         <div className="container life-intro">
           <div><Eyebrow>OUR PEOPLE. OUR PURPOSE.</Eyebrow><h2>Good work begins<br />with <span>people.</span></h2></div>
@@ -632,7 +632,7 @@ export function LifePage() {
       <section className="section-space gallery-section">
         <div className="container">
           <SectionTitle eyebrow="LIFE AT DAEPL" title={<>A day on<br /><span>our floors.</span></>} />
-          <Gallery items={[{ src: img.women, caption: "Harness assembly team" }, { src: img.wireCutting, caption: "Wire processing" }, { src: img.welding, caption: "Welding with PPE" }, { src: img.office, caption: "Office team" }, { src: img.toolRoom, caption: "Tool room" }, { src: img.labInstruments, caption: "Quality laboratory" }, { src: img.crimping, caption: "Crimping line" }]} />
+          <Gallery items={[{ src: img.women, caption: "Harness assembly team" }, { src: img.wireCutting, caption: "Wire processing" }, { src: img.welding, caption: "Spot welding" }, { src: img.wireStrippingTall, caption: "Wire stripping" }, { src: img.harnessTaping, caption: "Harness taping" }, { src: img.office, caption: "Office team" }, { src: img.toolRoom, caption: "Tool room" }, { src: img.labInstruments, caption: "Quality laboratory" }, { src: img.crimping, caption: "Crimping line" }]} />
         </div>
       </section>
       <CtaBand title={<>Grow your<br /><span>career with us.</span></>} text="Explore current openings at our Delhi plants." href="/careers" label="View careers" />
@@ -645,7 +645,7 @@ export function LifePage() {
 export function CareersPage() {
   return (
     <>
-      <PageHero eyebrow="CAREERS AT DAEPL" title={<>Build what<br /><em>moves India.</em></>} lead="Join a young, skilled team at an IATF 16949 certified manufacturer — and grow with hands-on training." image={img.wireCutting} />
+      <PageHero eyebrow="CAREERS AT DAEPL" title={<>Build what<br /><em>moves India.</em></>} lead="Join a young, skilled team at an IATF 16949 certified manufacturer — and grow with hands-on training." image={img.harnessOperator} />
       <section className="section-space">
         <div className="container careers-intro">
           <div><Eyebrow>WHY JOIN DAEPL</Eyebrow><h2>Make something<br /><span>that matters.</span></h2><p>Our parts reach vehicles from India&apos;s leading brands. Here, your work is visible on the road every day.</p></div>

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/scroll-reveal";
 
@@ -6,6 +7,8 @@ type StackCard = {
   text: string;
   href: string;
   image: string;
+  /** Horizontal photo position on phones, where the sides are cropped. */
+  phoneX: string;
   color: string;
   ink: string;
 };
@@ -15,7 +18,8 @@ const cards: StackCard[] = [
     title: "Wire Harnesses",
     text: "Head lamp, tail lamp, winker, meter and ADAS assembly harnesses — cut, crimped, sealed and tested on our own lines.",
     href: "/products/wire-harnesses",
-    image: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=2000&q=80",
+    image: "/images/site/wire-stripping.webp",
+    phoneX: "90%",
     color: "#0A6CF1",
     ink: "#0857c4",
   },
@@ -23,7 +27,8 @@ const cards: StackCard[] = [
     title: "Manufacturing",
     text: "100+ machines across wire processing, crimping, pressing, welding, moulding and an in-house tool room.",
     href: "/infrastructure",
-    image: "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=2000&q=80",
+    image: "/images/site/press-die.webp",
+    phoneX: "90%",
     color: "#F37A30",
     ink: "#b5531a",
   },
@@ -31,7 +36,8 @@ const cards: StackCard[] = [
     title: "Quality",
     text: "IATF 16949:2016 and ISO 9001:2015 certified, with an internal laboratory checking every stage. Trust On Quality.",
     href: "/quality",
-    image: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?auto=format&fit=crop&w=2000&q=80",
+    image: "/images/site/projector-terminal.webp",
+    phoneX: "85%",
     color: "#00A651",
     ink: "#007a3c",
   },
@@ -39,7 +45,8 @@ const cards: StackCard[] = [
     title: "People & CSR",
     text: "Women empowerment on our shop floor, Dojo training for every team member and a safe, healthy workplace.",
     href: "/life-at-daepl",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2000&q=80",
+    image: "/images/site/women-line.webp",
+    phoneX: "95%",
     color: "#E52E36",
     ink: "#b01e25",
   },
@@ -66,7 +73,7 @@ export function StackCards() {
           className="stack-card"
           style={{ "--card": `var(--card-${i + 1}, ${card.color})`, "--card-ink": `var(--card-ink-${i + 1}, ${card.ink})`, zIndex: i + 1 } as React.CSSProperties}
         >
-          <div className="stack-media" style={{ backgroundImage: `url("${card.image}")` }} role="img" aria-label={card.title} />
+          <div className="stack-media" style={{ backgroundImage: `url("${card.image}")`, "--phone-x": card.phoneX } as CSSProperties} role="img" aria-label={card.title} />
           <Chevrons />
           <div className="stack-content">
             <ScrollReveal>

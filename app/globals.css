@@ -837,6 +837,8 @@ a:hover .arrow-diagonal { transform: rotate(-45deg) translateX(3px); }
 @media (max-width: 780px) {
   .stack-section { --stack-top: 70px; }
   .stack-card { min-height: 480px; }
+  /* The photo only fills the part above the colour band, so its subject stays in frame */
+  .stack-media { bottom: 44%; background-position: var(--phone-x, 50%) center; }
   .stack-card::before { background: linear-gradient(180deg, rgba(0,0,0, .1), transparent 30%); }
   /* Phones: angled layered bands across the lower card instead of the side chevron, so the photo stays visible */
   .stack-chevrons { display: none; }
