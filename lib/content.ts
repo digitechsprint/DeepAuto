@@ -140,7 +140,7 @@ export const content = {
   },
   quality: {
     title: "Trust on quality. Certified.",
-    lead: "Our quality management systems are supported by IATF 16949:2016 and ISO 9001:2015 certifications, an internal laboratory and a focus on continual improvement. We work to build quality into our processes and keep customer satisfaction at the centre of our operations.",
+    lead: "Our quality management systems are supported by IATF 16949:2016, ISO 9001:2015 and ISO 14001:2015 certifications, an internal laboratory and a focus on continual improvement. We work to build quality into our processes and keep customer satisfaction at the centre of our operations.",
     policy: {
       eyebrow: "OUR QUALITY POLICY",
       title: "Customer satisfaction through improvement",

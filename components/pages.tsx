@@ -282,7 +282,12 @@ export function AboutPage() {
           <div className="md-copy">
             <p><strong>{about.md.greeting}</strong></p>
             {about.md.paras.map((p) => <p key={p}>{p}</p>)}
-            <p><strong>{about.md.regards}<br />{managingDirector.name}<br />Managing Director, {company.name}</strong></p>
+            <div className="md-sign">
+              <span className="md-sign-regards">{about.md.regards}</span>
+              <span className="md-sign-name">{managingDirector.name.replace("Mr. ", "")}</span>
+              <span className="md-sign-role">Managing Director</span>
+              <span className="md-sign-company">{company.name}</span>
+            </div>
           </div>
         </div>
       </section>
@@ -540,7 +545,7 @@ export function QualityPage() {
   const { certs, aspects, lab, cta } = quality;
   return (
     <>
-      <PageHero eyebrow="Quality" title={<Accent text={quality.title} tag="em" />} lead={quality.lead} image={img.labTesting} />
+      <PageHero eyebrow="Quality & Certification" title={<Accent text={quality.title} tag="em" />} lead={quality.lead} image={img.labTesting} />
       <PolicySection {...quality.policy} />
       <section className="section-space cert-section">
         <div className="container">
