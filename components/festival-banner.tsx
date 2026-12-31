@@ -6,34 +6,36 @@ import { festivalSlides } from "@/lib/festivals";
 import type { FallKind, FestivalSlide } from "@/lib/festivals";
 
 const TURN = 6000;
-const FALL_KEY = "daepl-festive";
-const falls: Record<FallKind, { glyphs: string[]; colors: string[] }> = {
-  snow: { glyphs: ["❄", "❅", "•", "❆"], colors: ["#dbeafe", "#bfdbfe", "#93c5fd"] },
-  sparkle: { glyphs: ["✦", "✧", "✦"], colors: ["#fde047", "#fbbf24", "#f59e0b"] },
-  confetti: { glyphs: ["▮", "●", "▲", "■"], colors: ["#facc15", "#f472b6", "#60a5fa", "#4ade80", "#fb923c", "#a78bfa"] },
-  petals: { glyphs: ["❀", "✿", "❁"], colors: ["#f9a8d4", "#f472b6", "#fbbf24"] },
-  lanterns: { glyphs: ["✦", "✧", "●"], colors: ["#fbbf24", "#f59e0b", "#fb923c"] },
+const falls: Record<FallKind, { shapes: string[]; colors: string[] }> = {
+  snow: { shapes: ["flake", "dot", "flake"], colors: ["#7db4f5", "#a9cdfa", "#5b9bea"] },
+  sparkle: { shapes: ["star", "strip", "star", "dot"], colors: ["#fbbf24", "#f59e0b", "#fb923c", "#facc15"] },
+  confetti: { shapes: ["strip", "dot", "strip", "star", "ribbon"], colors: ["#facc15", "#ec4899", "#3b82f6", "#22c55e", "#fb923c", "#8b5cf6", "#ef4444"] },
+  tricolour: { shapes: ["strip", "dot", "strip", "ribbon"], colors: ["#ff9933", "#ffffff", "#169b45", "#ff9933", "#169b45"] },
+  petals: { shapes: ["petal", "petal", "dot"], colors: ["#f472b6", "#fb923c", "#fbbf24", "#ec4899"] },
+  lanterns: { shapes: ["glow", "star", "glow", "strip"], colors: ["#fbbf24", "#f59e0b", "#fb923c", "#fcd34d"] },
 };
 
-/** Spread out by number, so the pieces look random but never jump between renders. */
+/** Spread out by number, so the pieces look random but never jump between renders.
+ *  Delays are negative, so the pieces are already spread over the full height at the start. */
 function Pieces({ kind, count, className }: { kind: FallKind; count: number; className: string }) {
-  const { glyphs, colors } = falls[kind];
+  const { shapes, colors } = falls[kind];
   return (
     <div className={className} aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
         <i
           key={i}
+          className={`bit-${shapes[i % shapes.length]}`}
           style={{
-            left: `${(i * 61 + 7) % 100}%`,
-            color: colors[i % colors.length],
-            fontSize: 12 + ((i * 7) % 12),
-            animationDelay: `${(i * 613) % 5000}ms`,
-            animationDuration: `${6000 + ((i * 811) % 3500)}ms`,
-            "--drift": `${(((i * 29) % 21) - 10) * 5}px`,
+            left: `${(i * 61 + 4) % 100}%`,
+            color: colors[(i * 3 + (i >> 2)) % colors.length],
+            animationDelay: `${-((i * 2137) % 15000)}ms`,
+            animationDuration: `${10000 + ((i * 1811) % 6500)}ms`,
+            "--size": `${9 + ((i * 7) % 8)}px`,
+            "--drift": `${(i % 2 ? 1 : -1) * (18 + ((i * 29) % 40))}px`,
+            "--ax": ((i * 37) % 10) / 10 + 0.2,
+            "--ay": ((i * 53) % 10) / 10 + 0.1,
           } as CSSProperties}
-        >
-          {glyphs[i % glyphs.length]}
-        </i>
+        />
       ))}
     </div>
   );
@@ -70,22 +72,10 @@ export function FestivalBanner() {
   const [turn, setTurn] = useState({ at: 0, from: -1 });
   const [away, setAway] = useState(false);
   const [held, setHeld] = useState(false);
-  const [falling, setFalling] = useState(false);
 
   // Pages are built in advance, so the day is read in the browser.
   useEffect(() => {
-    const today = festivalSlides(new Date());
-    setSlides(today);
-    if (!today[0]?.now || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    try {
-      if (sessionStorage.getItem(FALL_KEY)) return;
-      sessionStorage.setItem(FALL_KEY, "1");
-    } catch {
-      return;
-    }
-    setFalling(true);
-    const timer = window.setTimeout(() => setFalling(false), 15_000);
-    return () => window.clearTimeout(timer);
+    setSlides(festivalSlides(new Date()));
   }, []);
 
   useEffect(() => {
@@ -130,16 +120,17 @@ export function FestivalBanner() {
             <Pieces kind={slide.fall} count={12} className="fest-bits" />
             <div className="container fest-inner">
               <Coin icon={slide.icon} />
-              <div className="fest-text">
+              <div className={slide.title.length > 26 ? "fest-text is-long" : "fest-text"}>
                 <span className="fest-label">{slide.label}</span>
                 <p><strong>{slide.title}</strong><span>{slide.message}</span></p>
               </div>
-              <div className="fest-date"><b>{slide.date}</b><span>{slide.when}</span></div>
+              <div className="fest-date"><span>{slide.month}</span><b>{slide.day}</b></div>
             </div>
           </div>
         ))}
+        <div className="fest-lights" aria-hidden="true" />
       </section>
-      {falling && slides[0] && <Pieces kind={slides[0].fall} count={20} className="fest-fall" />}
+      {slides[0] && <Pieces kind={slides[0].fall} count={30} className="fest-fall" />}
     </>
   );
 }
