@@ -1,9 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import { Allura, Barlow_Condensed, DM_Sans, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import { FloatingActions, SiteFooter, SiteHeader } from "@/components/site";
 import { ScrollEffects } from "@/components/scroll-effects";
 import { content } from "@/lib/content";
 import { company, plants } from "@/lib/company";
 import "./globals.css";
+
+/* Fonts are served from our own site, so no page waits for another server. */
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--gf-display" });
+const impact = Barlow_Condensed({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--gf-impact", preload: false });
+const body = DM_Sans({ subsets: ["latin"], variable: "--gf-body" });
+const ui = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--gf-ui" });
+const signature = Allura({ subsets: ["latin"], weight: "400", variable: "--gf-signature", preload: false });
+const fonts = [display, impact, body, ui, signature].map((font) => font.variable).join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.deepautoelectricals.com"),
@@ -34,7 +43,7 @@ const orgSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" data-scroll-behavior="smooth">
+    <html lang="en-IN" className={fonts} data-scroll-behavior="smooth">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
         <SiteHeader />

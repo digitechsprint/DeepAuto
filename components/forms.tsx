@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { company } from "@/lib/company";
 import { content } from "@/lib/content";
 
 type FormKind = "rfq" | "contact" | "apply";
@@ -12,24 +13,65 @@ const details: Record<FormKind, { eyebrow: string; title: string; intro: string;
   apply: { eyebrow: "Careers", title: "Submit General Application", intro: content.careers.cta.text, submit: "Submit Application" },
 };
 
-const MAX = 10 * 1024 * 1024;
+const MAX = 4 * 1024 * 1024; // all files together; the server accepts no more in one request
+
+type Status = "idle" | "sending" | "email-app" | "failed";
+
+/** A ready-written email with the visitor's answers, for when we cannot send it ourselves. */
+function emailLink(form: HTMLFormElement, subject: string) {
+  const lines: string[] = [];
+  new FormData(form).forEach((value, key) => {
+    if (typeof value === "string" && value.trim() && key !== "kind" && key !== "website") {
+      const label = key === "targetDate" ? "Target date" : key[0].toUpperCase() + key.slice(1);
+      lines.push(`${label}: ${value.trim()}`);
+    }
+  });
+  return `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n").slice(0, 1500))}`;
+}
 
 export function EnquiryForm({ kind = "rfq", product = "", role = "" }: { kind?: FormKind; product?: string; role?: string }) {
   const router = useRouter();
   const [fileName, setFileName] = useState("");
   const [fileError, setFileError] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+  const [mailto, setMailto] = useState("");
   const copy = details[kind];
+
+  async function send(form: HTMLFormElement) {
+    setStatus("sending");
+    const link = emailLink(form, copy.title);
+    setMailto(link);
+    let reason = "failed";
+    try {
+      const response = await fetch("/api/enquiry", { method: "POST", body: new FormData(form) });
+      const result = (await response.json()) as { ok?: boolean; reason?: string };
+      if (result.ok) {
+        router.push(`/thank-you?type=${kind}`);
+        return;
+      }
+      reason = result.reason ?? reason;
+    } catch {
+      // No connection, or an unexpected answer: shown below as not sent.
+    }
+    if (reason === "not-configured") {
+      setStatus("email-app");
+      window.location.href = link;
+    } else {
+      setStatus("failed");
+    }
+  }
 
   return (
     <form
       className="enquiry-form"
       onSubmit={(event) => {
         event.preventDefault();
-        if (fileError) return;
-        // TODO(before launch): POST to the enquiry / careers API (admin panel + email notification).
-        if (event.currentTarget.reportValidity()) router.push(`/thank-you?type=${kind}`);
+        if (fileError || status === "sending") return;
+        if (event.currentTarget.reportValidity()) void send(event.currentTarget);
       }}
     >
+      <input type="hidden" name="kind" value={kind} />
+      <input className="form-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="form-heading">
         <span className="eyebrow">{copy.eyebrow}</span>
         <h2>{copy.title}</h2>
@@ -102,9 +144,9 @@ export function EnquiryForm({ kind = "rfq", product = "", role = "" }: { kind?: 
             onChange={(event) => {
               const files = Array.from(event.target.files ?? []);
               const limit = kind === "rfq" ? 5 : 1;
-              const big = files.find((f) => f.size > MAX);
+              const big = files.reduce((sum, f) => sum + f.size, 0) > MAX;
               if (files.length > limit || big) {
-                setFileError(big ? `${big.name} is larger than 10 MB.` : `Please choose up to ${limit} files.`);
+                setFileError(big ? `${files.length > 1 ? "These files are" : "This file is"} larger than 4 MB. Please email large files to ${company.email}.` : `Please choose up to ${limit} files.`);
                 setFileName("");
                 event.target.value = "";
                 return;
@@ -116,7 +158,7 @@ export function EnquiryForm({ kind = "rfq", product = "", role = "" }: { kind?: 
           <span className="upload-icon">↑</span>
           <span>
             <strong>{fileName || (kind === "apply" ? "Upload your CV *" : "Upload drawings")}</strong>
-            <small>{kind === "apply" ? "PDF or Word | 10 MB per file" : "PDF, DWG, DXF or image | Up to 5 files | 10 MB per file"}</small>
+            <small>{kind === "apply" ? "PDF or Word | Up to 4 MB" : "PDF, DWG, DXF or image | Up to 5 files | 4 MB in total"}</small>
           </span>
           <span className="upload-browse">Browse</span>
         </label>
@@ -127,7 +169,15 @@ export function EnquiryForm({ kind = "rfq", product = "", role = "" }: { kind?: 
         <input type="checkbox" required />
         <span>I agree to the <a href="/privacy">privacy policy</a> and consent to DAEPL using my details to respond.</span>
       </label>
-      <button className="button button-dark form-submit" type="submit">{copy.submit}<span aria-hidden="true">→</span></button>
+      <button className="button button-dark form-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : copy.submit}<span aria-hidden="true">→</span></button>
+      {(status === "email-app" || status === "failed") && (
+        <p className="form-error form-status" role="alert">
+          {status === "email-app"
+            ? <>Your email app should now be open with your details filled in. {fileName && "Attach your file there, then press"}{!fileName && "Press"} Send to complete your enquiry. If it did not open, write to </>
+            : <>Your enquiry was not sent. Please try again, or email it to </>}
+          <a href={mailto}>{company.email}</a>.
+        </p>
+      )}
       <p className="form-disclaimer">{content.rfq.form.note}</p>
     </form>
   );

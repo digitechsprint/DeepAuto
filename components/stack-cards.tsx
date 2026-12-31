@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { PhotoFill } from "@/components/photo-fill";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/scroll-reveal";
 
@@ -73,7 +74,7 @@ export function StackCards() {
           className="stack-card"
           style={{ "--card": card.color, "--card-ink": card.ink, zIndex: i + 1 } as React.CSSProperties}
         >
-          <div className="stack-media" style={{ backgroundImage: `url("${card.image}")`, "--phone-x": card.phoneX } as CSSProperties} role="img" aria-label={card.title} />
+          <div className="stack-media" style={{ "--phone-x": card.phoneX } as CSSProperties} role="img" aria-label={card.title}><PhotoFill src={card.image} sizes="100vw" /></div>
           <Chevrons />
           <div className="stack-content">
             <ScrollReveal>

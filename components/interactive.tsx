@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { photo } from "@/lib/photo";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Job } from "@/lib/company";
@@ -94,7 +95,7 @@ export function Gallery({ items }: { items: { src: string; caption: string }[] }
       <div className="gallery-grid">
         {items.map((item, i) => (
           <button key={item.src} type="button" className={`gallery-item${tile(i)}`} onClick={() => setOpen(i)} aria-label={`View photo: ${item.caption}`}>
-            <img src={item.src} alt={item.caption} loading="lazy" />
+            <img loading="lazy" {...photo(item.src, "(max-width: 700px) 100vw, 40vw")} alt={item.caption} />
             <span>{item.caption}</span>
           </button>
         ))}
@@ -102,7 +103,7 @@ export function Gallery({ items }: { items: { src: string; caption: string }[] }
       {open !== null && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={items[open].caption} onClick={() => setOpen(null)}>
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={items[open].src} alt={items[open].caption} />
+            <img {...photo(items[open].src, "95vw")} alt={items[open].caption} />
             <figcaption><span>{String(open + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>{items[open].caption}</figcaption>
           </figure>
           <button type="button" className="lightbox-close" aria-label="Close" onClick={() => setOpen(null)}>×</button>

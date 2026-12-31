@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { PhotoFill } from "@/components/photo-fill";
 import { ArrowIcon } from "@/components/site";
 import { AnimatedHeadline } from "@/components/scroll-reveal";
 import { content } from "@/lib/content";
@@ -36,6 +37,16 @@ const slides = [
 
 export function HomeHero() {
   const [active, setActive] = useState(0);
+  // The first photo loads at once; the others wait until the page is ready.
+  const [showAll, setShowAll] = useState(false);
+
+  useEffect(() => {
+    let timer = 0;
+    const later = () => { timer = window.setTimeout(() => setShowAll(true), 1200); };
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
+    return () => { window.clearTimeout(timer); window.removeEventListener("load", later); };
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -52,9 +63,10 @@ export function HomeHero() {
         <div
           key={item.eyebrow}
           className={`hero-photo${active === index ? " hero-photo-active" : ""}`}
-          style={{ backgroundImage: `url("${item.image}")` }}
           aria-hidden="true"
-        />
+        >
+          {(index === 0 || showAll) && <PhotoFill src={item.image} sizes="(max-width: 700px) 130vw, 100vw" priority={index === 0} />}
+        </div>
       ))}
       <div className="hero-scrim" />
       <div className="hero-grid-pattern" />

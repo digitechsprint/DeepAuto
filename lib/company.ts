@@ -46,11 +46,12 @@ export const img = {
   harnessOperator: "/images/site/harness-operator.webp",
   microscope: "/images/site/microscope.webp",
   wireSectionTester: "/images/site/wire-section-tester.webp",
-  wireCutting: "/images/site/wire-feed.webp",
+  wireCutting: "/images/site/wire-feed-2.webp",
   crimping: "/images/site/crimping-operators.webp",
   powerPress: "/images/site/power-press-hall-2.webp",
   welding: "/images/site/spot-welding-2.webp",
   moulding: "/images/facility/moulding.jpg",
+  mouldingGroup: "/images/site/cable-cutting-machine.webp",
   toolRoom: "/images/site/tool-room-edm-2.webp",
   office: "/images/site/office-desks.webp",
   shopFloor: "/images/site/assembly-line-2.webp",
@@ -118,7 +119,7 @@ export const machineGroups = [
     ],
   },
   {
-    title: "Plastic injection moulding", image: img.moulding, total: 6,
+    title: "Plastic injection moulding", image: img.mouldingGroup, total: 6,
     rows: [
       ["Moulding machine 90 / 150 / 180 ton","01 / 01 / 01","Nippo, SH, L&T"],
       ["Moulding machine 35 / 50 ton","02 / 01","Romax, Nippo"],

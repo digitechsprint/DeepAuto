@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { photo } from "@/lib/photo";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -25,14 +26,15 @@ function canUse3D() {
 function useNearViewport<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [near, setNear] = useState(false);
+  const [seen, setSeen] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "300px 0px" });
+    const io = new IntersectionObserver(([e]) => { setNear(e.isIntersecting); if (e.isIntersecting) setSeen(true); }, { rootMargin: "300px 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return [ref, near] as const;
+  return [ref, near, seen] as const;
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -40,7 +42,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /* ---------------------------------------------------------------- full scroll story */
 
 export function StoryScroller() {
-  const [section, near] = useNearViewport<HTMLElement>();
+  const [section, near, seen] = useNearViewport<HTMLElement>();
   const steps = useRef<(HTMLElement | null)[]>([]);
   const bar = useRef<HTMLSpanElement>(null);
   const progress = useRef(0);
@@ -106,9 +108,9 @@ export function StoryScroller() {
       <div className="story-stage">
         <div className={`story-viewport${mode === "3d" ? " is-3d" : ""}`} {...(mode === "3d" ? pointer : {})}>
           <div className={`story-posters${(mode === "3d" && ready) || (mode === "clips" && clipsStarted[active]) ? " is-hidden" : ""}`}>
-            {storyChapters.map((c, i) => <img key={c.key} src={c.poster} alt={mode === "clips" && !clipsStarted[i] && i === active ? `3D render: ${c.step}` : ""} className={i === active ? "is-active" : ""} loading={i === 0 ? "eager" : "lazy"} />)}
+            {storyChapters.map((c, i) => <img key={c.key} loading={i === 0 ? "eager" : "lazy"} {...photo(c.poster, "100vw")} alt={mode === "clips" && !clipsStarted[i] && i === active ? `3D render: ${c.step}` : ""} className={i === active ? "is-active" : ""} />)}
           </div>
-          {mode === "3d" && <div className={`story-canvas${ready ? " is-ready" : ""}`}><StoryCanvas progress={progress} input={input} running={near} onReady={onReady} /></div>}
+          {mode === "3d" && seen && <div className={`story-canvas${ready ? " is-ready" : ""}`}><StoryCanvas progress={progress} input={input} running={near} onReady={onReady} /></div>}
           {mode === "clips" && <StoryClips active={active} near={near} onStart={onClipStart} />}
           <div className="story-hud" aria-live="polite">
             <span className="story-count"><strong>{pad(active + 1)}</strong> / {pad(total)}</span>

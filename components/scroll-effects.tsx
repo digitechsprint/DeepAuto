@@ -10,11 +10,12 @@ export function ScrollEffects() {
     const targets: HTMLElement[] = [];
 
     containers.forEach((container) => {
-      if (container.querySelector(".scroll-reveal")) return;
+      // Long reading pages (privacy, terms) are always shown straight away.
+      if (container.querySelector(".scroll-reveal") || container.classList.contains("legal-content")) return;
       Array.from(container.children).forEach((child, index) => {
         if (!(child instanceof HTMLElement)) return;
         child.classList.add("motion-scroll-target");
-        child.style.setProperty("--motion-order", String(index));
+        child.style.setProperty("--motion-order", String(Math.min(index, 3)));
         targets.push(child);
       });
     });
@@ -36,7 +37,7 @@ export function ScrollEffects() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -35px 0px" },
+      { threshold: 0, rootMargin: "0px 0px 80px 0px" },
     );
 
     targets.forEach((target) => observer.observe(target));

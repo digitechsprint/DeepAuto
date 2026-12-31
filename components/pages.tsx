@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import { PhotoFill } from "@/components/photo-fill";
+import { photo } from "@/lib/photo";
 import { ArrowIcon } from "@/components/site";
 import { EnquiryForm } from "@/components/forms";
 import { HomeHero } from "@/components/home-hero";
@@ -31,7 +33,7 @@ function Accent({ text, tag: Tag = "span" }: { text: string; tag?: "span" | "em"
 
 
 function ImagePanel({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
-  return <div className={`image-panel ${className}`} role="img" aria-label={alt} style={{ backgroundImage: `url("${src}")` }}><span className="image-shade" /></div>;
+  return <div className={`image-panel ${className}`} role="img" aria-label={alt}><PhotoFill src={src} sizes="(max-width: 900px) 100vw, 60vw" /><span className="image-shade" /></div>;
 }
 
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
@@ -41,7 +43,8 @@ function Eyebrow({ children, light = false }: { children: React.ReactNode; light
 export function PageHero({ eyebrow, title, lead, image, compact = false, crumbs }: { eyebrow: string; title: React.ReactNode; lead?: string; image?: string; compact?: boolean; crumbs?: { href?: string; label: string }[] }) {
   const trail = crumbs ?? [{ label: eyebrow.split("·")[0].trim() }];
   return (
-    <section className={`page-hero${compact ? " page-hero-compact" : ""}`} style={image ? { backgroundImage: `linear-gradient(90deg,rgba(21,24,28,.94) 0%,rgba(21,24,28,.78) 50%,rgba(21,24,28,.35) 100%),url("${image}")` } : undefined}>
+    <section className={`page-hero${compact ? " page-hero-compact" : ""}`}>
+      {image && <><PhotoFill src={image} sizes="100vw" priority /><span className="page-hero-shade" /></>}
       <div className="container page-hero-inner">
         <Eyebrow light>{eyebrow}</Eyebrow>
         <h1>{title}</h1>
@@ -76,7 +79,7 @@ function CtaBand({ eyebrow, title, text, href = "/rfq", label = "Request a Quote
 function CategoryCard({ category }: { category: Category }) {
   return (
     <Link className="category-feature" href={`/products/${category.slug}`}>
-      <div className="category-feature-image category-feature-photo" role="img" aria-label={category.name} style={{ backgroundImage: `url("${category.image}")` }} />
+      <div className="category-feature-image category-feature-photo" role="img" aria-label={category.name}><PhotoFill src={category.image} sizes="(max-width: 900px) 90vw, 460px" /></div>
       <span className="category-feature-index">{category.number}</span>
       <div className="category-feature-copy"><span className="category-tagline">{category.tagline}</span><h3>{category.name}</h3><p>{category.summary}</p><span className="text-button" aria-hidden="true"><ArrowIcon /></span></div>
     </Link>
@@ -86,7 +89,7 @@ function CategoryCard({ category }: { category: Category }) {
 function ProductTile({ product, index }: { product: Product; index: number }) {
   return (
     <div className="product-tile">
-      <div className="product-tile-image product-tile-photo" role="img" aria-label={product.name} style={{ backgroundImage: `url("${product.image}")` }}><span>0{index + 1}</span></div>
+      <div className="product-tile-image product-tile-photo" role="img" aria-label={product.name}><PhotoFill src={product.image} sizes="(max-width: 600px) 90vw, 400px" /><span>0{index + 1}</span></div>
       <div className="product-tile-copy"><h3>{product.name}</h3></div>
     </div>
   );
@@ -118,7 +121,7 @@ export function HowWeWorkPage() {
             <p>{capability.intro}</p>
             <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>How we work</span></nav>
           </div>
-          <div className="page-hero-visual" aria-hidden="true"><img src="/images/story/hero.webp" alt="" /></div>
+          <div className="page-hero-visual" aria-hidden="true"><img {...photo("/images/story/hero.webp", "(max-width: 900px) 100vw, 60vw")} alt="" fetchPriority="high" /></div>
         </div>
       </section>
       <StoryScroller />
@@ -163,7 +166,7 @@ export function HomePage() {
             {categories.map((c, i) => (
               <ScrollReveal key={c.slug} delay={i * 80}>
                 <Link href={`/products/${c.slug}`} className="product-card">
-                  <div className="product-card-image product-card-photo" role="img" aria-label={c.name} style={{ backgroundImage: `url("${c.image}")` }}><span className="product-number">{c.number}</span><span className="product-open"><ArrowIcon diagonal /></span></div>
+                  <div className="product-card-image product-card-photo" role="img" aria-label={c.name}><PhotoFill src={c.image} sizes="(max-width: 600px) 90vw, 440px" /><span className="product-number">{c.number}</span><span className="product-open"><ArrowIcon diagonal /></span></div>
                   <div className="product-card-copy"><div><h3>{c.name}</h3><p>{c.tagline}</p></div><span className="product-link-icon"><ArrowIcon /></span></div>
                 </Link>
               </ScrollReveal>
@@ -275,7 +278,7 @@ export function AboutPage() {
           <div className="md-head"><Eyebrow>{about.md.eyebrow}</Eyebrow><h2><Accent text={about.md.title} /></h2></div>
           <aside className="md-aside">
             <figure className="md-portrait">
-              <img src={mdPhoto} alt={`${managingDirector.name}, ${managingDirector.role}`} loading="lazy" />
+              <img loading="lazy" {...photo(mdPhoto, "(max-width: 900px) 90vw, 480px")} alt={`${managingDirector.name}, ${managingDirector.role}`} />
               <figcaption><strong>{managingDirector.name}</strong>{managingDirector.role}</figcaption>
             </figure>
             <blockquote>{about.md.quote}</blockquote>
@@ -363,7 +366,7 @@ export function ProductOverview() {
           <div className="portfolio-strip">
             {categories.flatMap((category) => category.products.map((product) => (
               <Link key={`${category.slug}-${product.slug}`} href={`/products/${category.slug}`} className="portfolio-chip">
-                <img src={product.image} alt="" loading="lazy" />
+                <img loading="lazy" {...photo(product.image, "(max-width: 900px) 90vw, 480px")} alt="" />
                 <span>{product.name}</span>
               </Link>
             )))}
@@ -444,7 +447,7 @@ function FacilityCards() {
     <div className="facility-cards">
       {facilities.map((item) => (
         <article key={item.title} className="facility-card">
-          <img src={item.image} alt={item.title} loading="lazy" />
+          <img loading="lazy" {...photo(item.image, "(max-width: 900px) 100vw, 50vw")} alt={item.title} />
           <div>
             <h3>{item.title}</h3>
             <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul>
@@ -470,7 +473,7 @@ function LabSection({ eyebrow, title, intro, items, photos }: {
           </ul>
         </div>
         <div className="lab-photos">
-          {photos.map((src) => <img key={src} src={src} alt="Internal laboratory" loading="lazy" />)}
+          {photos.map((src) => <img key={src} loading="lazy" {...photo(src, "(max-width: 900px) 100vw, 60vw")} alt="Internal laboratory" />)}
         </div>
       </div>
     </section>
@@ -505,7 +508,7 @@ export function InfrastructurePage() {
             {machineGroups.map((group, index) => (
               <ScrollReveal key={group.title} className={`machine-block${index % 2 ? " machine-block-flip" : ""}`}>
                 <div className="machine-photo">
-                  <img src={group.image} alt={group.title} loading="lazy" />
+                  <img loading="lazy" {...photo(group.image, "(max-width: 900px) 100vw, 50vw")} alt={group.title} />
                   <span>{String(index + 1).padStart(2, "0")}</span>
                 </div>
                 <div className="machine-copy">
@@ -554,7 +557,7 @@ export function QualityPage() {
           <div className="cert-showcase">
             {certificates.map((cert) => (
               <ScrollReveal key={cert.code} className="cert-tile">
-                <div className="cert-image"><img src={cert.image} alt={`${cert.code} certificate`} loading="lazy" /></div>
+                <div className="cert-image"><img loading="lazy" {...photo(cert.image, "(max-width: 700px) 90vw, 420px")} alt={`${cert.code} certificate`} /></div>
                 <div className="cert-copy">
                   <h3>{cert.code}</h3>
                   {cert.title && <p>{cert.title}</p>}
