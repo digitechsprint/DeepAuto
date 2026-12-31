@@ -50,8 +50,7 @@ export const img = {
   crimping: "/images/site/crimping-operators.webp",
   powerPress: "/images/site/power-press-hall-2.webp",
   welding: "/images/site/spot-welding-2.webp",
-  moulding: "/images/facility/moulding.jpg",
-  mouldingGroup: "/images/site/cable-cutting-machine.webp",
+  moulding: "/images/site/cable-cutting-machine.webp",
   toolRoom: "/images/site/tool-room-edm-2.webp",
   office: "/images/site/office-desks.webp",
   shopFloor: "/images/site/assembly-line-2.webp",
@@ -77,7 +76,7 @@ export const categories: Category[] = [
   { slug: "wire-harnesses", number: "01", name: "Wire Harnesses", tagline: "Lighting, instrumentation & ADAS", summary: "We manufacture assembly wire harnesses for head lamps, tail lamps, winkers, meters and ADAS modules. Our manufacturing processes encompass wire cutting, stripping, crimping, sealing and in-house testing to ensure that each assembly meets the specified application requirements and customer specifications.", image: "/images/products/headlamp-harness.jpg", photo: "/images/site/wire-stripping.webp", products: [{ slug: "head-lamp-harness", name: "Head lamp assembly", image: "/images/products/headlamp-harness.jpg" },{ slug: "tail-lamp-harness", name: "Tail lamp assembly", image: "/images/products/taillamp-harness.jpg" },{ slug: "winker-harness", name: "Winker assembly", image: "/images/products/winker-harness.jpg" },{ slug: "meter-harness", name: "Meter assembly", image: "/images/products/meter-harness.jpg" },{ slug: "adas-harness", name: "ADAS assembly", image: "/images/products/adas-harness.jpg" }]},
   { slug: "terminals", number: "02", name: "Electrical Terminals", tagline: "In chain and loose", summary: "Our electrical terminal range includes female, flag and male terminals, manufactured using progressive tools designed and developed in our own tool room. This in-house tooling capability builds on the terminal manufacturing expertise with which Deep Auto Electricals began its journey in 1998.", image: "/images/products/male-female-terminals.jpg", photo: "/images/site/press-die.webp", products: [{ slug: "female-flag-terminals", name: "Flag & Contact Terminal", image: "/images/products/female-flag-terminals.jpg" },{ slug: "male-female-terminals", name: "Male & female", image: "/images/products/male-female-terminals.jpg" }]},
   { slug: "sheet-metal", number: "03", name: "Sheet Metal Components", tagline: "Pressed, formed & welded", summary: "We manufacture CRCA, chamber and compounding sheet metal components through a combination of pressing, forming and spot or projection welding operations. These processes are supported by in-house tooling capabilities, enabling greater control over manufacturing requirements.", image: "/images/products/crca-sheet-metal.jpg", photo: "/images/site/spot-welding-2.webp", products: [{ slug: "crca-chamber-parts", name: "CRCA & chamber", image: "/images/products/crca-sheet-metal.jpg" },{ slug: "compounding-parts", name: "Compounding parts", image: "/images/products/compounding-sheet-metal.jpg" }]},
-  { slug: "plastic-moulding", number: "04", name: "Plastic Moulded Parts", tagline: "35–180 ton injection moulding", summary: "Our plastic moulding capabilities include the manufacture of injection-moulded housings, holders and other components using machines ranging from 35 to 180 tonnes. Moulds are developed and maintained in our in-house tool room to support production requirements.", image: "/images/products/moulded-parts.jpg", photo: "/images/facility/moulding.jpg", products: [{ slug: "moulded-parts", name: "Moulded parts", image: "/images/products/moulded-parts.jpg" }]},
+  { slug: "plastic-moulding", number: "04", name: "Plastic Moulded Parts", tagline: "35–180 ton injection moulding", summary: "Our plastic moulding capabilities include the manufacture of injection-moulded housings, holders and other components using machines ranging from 35 to 180 tonnes. Moulds are developed and maintained in our in-house tool room to support production requirements.", image: "/images/products/moulded-parts.jpg", photo: img.moulding, products: [{ slug: "moulded-parts", name: "Moulded parts", image: "/images/products/moulded-parts.jpg" }]},
 ];
 
 export const allProducts = categories.flatMap((category) => category.products.map((product) => ({ ...product, category })));
@@ -119,7 +118,7 @@ export const machineGroups = [
     ],
   },
   {
-    title: "Plastic injection moulding", image: img.mouldingGroup, total: 6,
+    title: "Plastic injection moulding", image: img.moulding, total: 6,
     rows: [
       ["Moulding machine 90 / 150 / 180 ton","01 / 01 / 01","Nippo, SH, L&T"],
       ["Moulding machine 35 / 50 ton","02 / 01","Romax, Nippo"],
