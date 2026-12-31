@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Allura, Barlow_Condensed, DM_Sans, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import { FloatingActions, SiteFooter, SiteHeader } from "@/components/site";
 import { ScrollEffects } from "@/components/scroll-effects";
-import { FestivalBanner } from "@/components/festival-banner";
+import { Sprinkles } from "@/components/sprinkles";
 import { content } from "@/lib/content";
 import { company, plants } from "@/lib/company";
 import "./globals.css";
@@ -47,12 +47,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-IN" className={fonts} data-scroll-behavior="smooth">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
-        <FestivalBanner />
         <SiteHeader />
         <ScrollEffects />
         <main>{children}</main>
         <SiteFooter />
         <FloatingActions />
+        <Sprinkles />
       </body>
     </html>
   );

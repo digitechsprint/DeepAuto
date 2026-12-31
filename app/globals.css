@@ -1733,7 +1733,7 @@ html:root { --deep: #1f2329; --deepest: #15181c; --deep-lift: #2e343c; --topbar-
   .page-hero-visual img { max-height: calc((100svh - 230px) / var(--z)); }
 
   .story-steps { padding-left: var(--edge); }
-  .story-card, .stack-title, .stack-text, .stack-content .button, .marquee-set, .floating-actions { zoom: var(--z); }
+  .story-card, .stack-title, .stack-text, .stack-content .button, .marquee-set, .floating-actions, .fest-music { zoom: var(--z); }
   .stack-content { padding-inline: var(--edge); }
 }
 
@@ -2096,45 +2096,8 @@ html .hire-steps li > span { background: var(--orange-text); }
 .enquiry-form .form-status { margin: 0; }
 .form-status a { font-weight: 700; text-decoration: underline; }
 
-/* Festival banner: each festival is one face of a turning 3D bar. */
-:root { --fest-h: 60px; }
-.fest { position: relative; height: var(--fest-h); overflow: hidden; perspective: 1100px; background: var(--deepest); color: #fff; font-family: var(--font-ui); }
-.fest-slide { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: radial-gradient(ellipse 26% 150% at 12% 50%, rgba(255,214,120,.3), transparent), radial-gradient(ellipse 22% 150% at 90% 50%, rgba(255,214,120,.2), transparent), linear-gradient(100deg, var(--c1), var(--c2) 52%, var(--c3)); transform: rotateX(-90deg); transform-origin: 50% 50% calc(var(--fest-h) / -2); backface-visibility: hidden; }
-.fest-slide.is-on { visibility: visible; transform: none; transition: transform .95s cubic-bezier(.5, 0, .2, 1); }
-.fest-slide.is-out { visibility: hidden; transform: rotateX(90deg); transition: transform .95s cubic-bezier(.5, 0, .2, 1), visibility 0s .95s; }
-.fest-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.22) 50%, transparent 58%); transform: translateX(-70%); }
-.fest-slide.is-on::before { animation: fest-shine 6s ease-in-out infinite; }
-.fest-slide::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -10px 16px -8px rgba(0,0,0,.4); pointer-events: none; }
-.fest::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: linear-gradient(90deg, #b7791f, #ffe9a8 20%, #d69e2e 40%, #fff3c4 60%, #d69e2e 80%, #b7791f); }
-/* String of lights: two sets of bulbs that glow in turn. */
-.fest-lights, .fest-lights::before { position: absolute; inset: 0 0 auto; height: 20px; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='20'><path d='M0 -1Q32 10 64 -1Q96 10 128 -1Q160 10 192 -1Q224 10 256 -1' fill='none' stroke='%23221a10' stroke-width='1.2' opacity='.75'/><circle cx='32' cy='10' r='7' fill='%23ffd34d' opacity='.28'/><path d='M30.5 4h3v3h-3z' fill='%23222'/><ellipse cx='32' cy='10' rx='3' ry='4' fill='%23ffd34d'/><circle cx='31' cy='8.6' r='1' fill='%23fff'/><circle cx='160' cy='10' r='7' fill='%236ee7a8' opacity='.28'/><path d='M158.5 4h3v3h-3z' fill='%23222'/><ellipse cx='160' cy='10' rx='3' ry='4' fill='%236ee7a8'/><circle cx='159' cy='8.6' r='1' fill='%23fff'/></svg>") 50% 0 repeat-x; pointer-events: none; }
-.fest-lights { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='20'><path d='M0 -1Q32 10 64 -1Q96 10 128 -1Q160 10 192 -1Q224 10 256 -1' fill='none' stroke='%23221a10' stroke-width='1.2' opacity='.75'/></svg>"); }
-.fest-lights::before, .fest-lights::after { content: ""; animation: fest-glow 1.8s ease-in-out infinite alternate; }
-.fest-lights::after { position: absolute; inset: 0 0 auto; height: 20px; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='20'><circle cx='96' cy='10' r='7' fill='%23ff7a59' opacity='.28'/><path d='M94.5 4h3v3h-3z' fill='%23222'/><ellipse cx='96' cy='10' rx='3' ry='4' fill='%23ff7a59'/><circle cx='95' cy='8.6' r='1' fill='%23fff'/><circle cx='224' cy='10' r='7' fill='%237cc4ff' opacity='.28'/><path d='M222.5 4h3v3h-3z' fill='%23222'/><ellipse cx='224' cy='10' rx='3' ry='4' fill='%237cc4ff'/><circle cx='223' cy='8.6' r='1' fill='%23fff'/></svg>") 50% 0 repeat-x; animation-delay: -1.8s; }
-.fest-inner { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; gap: 18px; perspective: 700px; }
-.fest-coin { flex: none; width: 44px; height: 44px; perspective: 260px; transform: translate(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 8px)); transition: transform .3s ease-out; }
-.fest-coin::before { content: ""; position: absolute; inset: -20px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,226,140,.6) 0 9deg, transparent 9deg 30deg); -webkit-mask: radial-gradient(circle, #000 45%, transparent 70%); mask: radial-gradient(circle, #000 45%, transparent 70%); }
-.fest-slide.is-on .fest-coin::before { animation: fest-rays 24s linear infinite; }
-.fest-coin-body { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateY(-18deg); }
-.fest-slide.is-on .fest-coin-body { animation: fest-spin 7s cubic-bezier(.6, 0, .4, 1) infinite; }
-.fest-coin-body > * { position: absolute; inset: 0; border-radius: 50%; }
-.fest-coin-body > i { background: #c98a1c; }
-.fest-coin-body > b { display: grid; place-items: center; font-size: 23px; line-height: 1; font-weight: 400; background: radial-gradient(circle at 32% 26%, #fffdf4, #fbe3a4 58%, #e9b64a); box-shadow: inset 0 0 0 2px rgba(255,255,255,.65); transform: translateZ(4px); backface-visibility: hidden; }
-.fest-coin-body > b:last-child { transform: rotateY(180deg) translateZ(4px); }
-.fest-coin svg { width: 27px; height: 18px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
-.fest-text { min-width: 0; flex: 1; transform: rotateY(calc(var(--mx, 0) * 7deg)) rotateX(calc(var(--my, 0) * -9deg)); transition: transform .3s ease-out; }
-.fest-label { display: block; font-size: 14px; line-height: 1.2; font-weight: 600; color: #ffe9b0; }
-.fest-text p { margin: 2px 0 0; display: flex; align-items: baseline; gap: 14px; line-height: 1.2; white-space: nowrap; }
-.fest-text strong { font-size: 24px; font-weight: 800; color: #fff; background: linear-gradient(100deg, #fff 20%, #ffd76a 40%, #fff6d8 50%, #ffd76a 60%, #fff 80%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
-.fest-slide.is-on .fest-text strong { animation: fest-gold 5s linear infinite; }
-.fest-text p > span { overflow: hidden; text-overflow: ellipsis; font-size: 16px; color: rgba(255,255,255,.95); }
-/* A small tear-off calendar. */
-.fest-date { flex: none; width: 50px; overflow: hidden; border-radius: 7px; background: linear-gradient(#fff 60%, #e9e4d8); color: #1f2429; text-align: center; box-shadow: 0 1px 0 #bdb5a3, 0 3px 0 #8f8878, 0 6px 10px rgba(0,0,0,.4); transform: rotateY(-14deg) rotateX(6deg); }
-.fest-date span { display: block; background: #c62828; color: #fff; font-size: 13px; line-height: 17px; font-weight: 700; }
-.fest-date b { display: block; font-size: 22px; line-height: 27px; font-weight: 800; }
-.fest-bits { position: absolute; inset: 0; opacity: .6; }
-.fest-bits i, .fest-fall i { position: absolute; top: 0; width: var(--size); height: var(--size); background: linear-gradient(120deg, rgba(255,255,255,.5), transparent 55%) currentColor; }
-.fest-bits i { animation: fest-fall-band 9s linear infinite paused; }
+/* Festival sprinkles that fall over every page. */
+.fest-fall i { position: absolute; top: 0; width: var(--size); height: var(--size); background: linear-gradient(120deg, rgba(255,255,255,.5), transparent 55%) currentColor; }
 i.bit-strip { height: calc(var(--size) * 1.7); width: calc(var(--size) * .8); border-radius: 1px; }
 i.bit-ribbon { height: calc(var(--size) * 2.4); width: calc(var(--size) * .5); border-radius: 50% 0; }
 i.bit-dot { border-radius: 50%; }
@@ -2143,19 +2106,20 @@ i.bit-star { width: calc(var(--size) * 1.5); height: calc(var(--size) * 1.5); cl
 i.bit-glow { width: calc(var(--size) * 1.6); height: calc(var(--size) * 1.6); border-radius: 50%; background: radial-gradient(circle, #fff 8%, currentColor 30%, transparent 70%); }
 i.bit-flake { background: none; font-style: normal; font-size: calc(var(--size) * 1.7); line-height: 1; }
 i.bit-flake::before { content: "\2744\fe0e"; }
-.fest-slide.is-on .fest-bits i { animation-play-state: running; }
-.fest.is-away *, .fest.is-away *::before { animation-play-state: paused !important; }
 /* The same pieces fall over every page. Only transforms move, so scrolling stays smooth. */
 .fest-fall { position: fixed; z-index: 19; inset: 0; overflow: hidden; pointer-events: none; animation: fest-fade 1.5s both; }
 .fest-fall i { opacity: .85; will-change: transform; animation: fest-fall-page 12s linear infinite; }
 i.bit-strip, i.bit-dot, i.bit-ribbon { box-shadow: 0 0 1px rgba(0,0,0,.35); }
-@keyframes fest-spin { 0%, 12% { transform: rotateY(-18deg); } 88%, 100% { transform: rotateY(342deg); } }
-@keyframes fest-shine { 0%, 30% { transform: translateX(-70%); } 75%, 100% { transform: translateX(70%); } }
-@keyframes fest-glow { from { opacity: .25; } to { opacity: 1; } }
-@keyframes fest-rays { to { transform: rotate(360deg); } }
-@keyframes fest-gold { from { background-position: 100% 0; } to { background-position: -66% 0; } }
+.fest-wish { position: absolute; inset: 0 auto auto 0; opacity: .7; }
+.fest-music { position: fixed; z-index: 18; right: 14px; bottom: 124px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; color: #fff; background: var(--deep); box-shadow: 0 7px 25px rgba(19,21,24,.22); cursor: pointer; }
+.fest-music[aria-pressed="true"] { color: var(--deepest); background: #facc15; }
+@media (max-width: 700px) {
+  .fest-wish { opacity: .85; }
+  .fest-music { bottom: 16px; transition: bottom .3s ease; }
+  body:has(.floating-actions.is-visible) .fest-music { bottom: 124px; }
+}
 @keyframes fest-fade { from { opacity: 0; } }
-@keyframes fest-fall-band { from { transform: translate3d(0, -30px, 0) rotate3d(var(--ax), var(--ay), .4, 0deg); } to { transform: translate3d(var(--drift), 80px, 0) rotate3d(var(--ax), var(--ay), .4, 540deg); } }
+@keyframes fest-fall-phone { from { transform: translate3d(0, -30px, 0) rotate(0); } to { transform: translate3d(var(--drift), 105vh, 0) rotate(540deg); } }
 @keyframes fest-fall-page {
   0% { transform: translate3d(0, -6vh, 0) rotate3d(var(--ax), var(--ay), .4, 0deg); }
   25% { transform: translate3d(var(--drift), 22vh, 0) rotate3d(var(--ax), var(--ay), .4, 270deg); }
@@ -2164,35 +2128,21 @@ i.bit-strip, i.bit-dot, i.bit-ribbon { box-shadow: 0 0 1px rgba(0,0,0,.35); }
   100% { transform: translate3d(0, 106vh, 0) rotate3d(var(--ax), var(--ay), .4, 1080deg); }
 }
 
-/* The banner takes its height from the first screen, so the hero buttons stay in view. */
-.hero, .hero-content { min-height: clamp(470px, calc(100svh - var(--header-h) - var(--topbar-h) - var(--fest-h)), 850px); }
+/* The hero fills what the header leaves of the first screen, so its buttons stay in view. */
+.hero, .hero-content { min-height: clamp(470px, calc(100svh - var(--header-h) - var(--topbar-h)), 850px); }
 @media (min-width: 1680px) {
-  :root { --fest-h: calc(60px * var(--zh)); --hero-h: clamp(520px, calc(100svh - var(--header-h) - var(--topbar-h) - var(--fest-h)), calc(850px * var(--z))); }
+  :root { --hero-h: clamp(520px, calc(100svh - var(--header-h) - var(--topbar-h)), calc(850px * var(--z))); }
   .hero { min-height: var(--hero-h); }
   .hero-content { min-height: calc(var(--hero-h) / var(--z)); }
-  .container.fest-inner { zoom: var(--zh); width: calc(1320px * var(--z) / var(--zh)); height: 60px; }
 }
-@media (max-width: 1000px) { .fest-text p > span { display: none; } }
 @media (max-width: 700px) {
-  :root { --fest-h: 56px; }
-  .fest-inner { gap: 11px; }
-  .fest-coin { width: 38px; height: 38px; }
-  .fest-coin-body > b { font-size: 20px; }
-  .fest-text p { white-space: normal; }
-  .fest-text strong { font-size: 17px; line-height: 1.15; }
-  .fest-text.is-long .fest-label { font-size: 13px; line-height: 1; }
-  .fest-text.is-long p { margin-top: 1px; line-height: 1; }
-  .fest-text.is-long strong { font-size: 15px; line-height: 1.1; }
-  .fest-date { width: 44px; }
-  .fest-date b { font-size: 20px; line-height: 24px; }
-  .fest-bits i:nth-child(n+7), .fest-fall i:nth-child(n+15) { display: none; }
+  .fest-fall i:nth-child(n+9) { display: none; }
+  .fest-fall i { background-image: none; animation-name: fest-fall-phone; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fest-slide, .fest-slide * , .fest-slide::before { animation: none !important; transition: none !important; }
-  .fest-bits, .fest-fall { display: none; }
-  .fest-lights::before, .fest-lights::after { animation: none; }
+  .fest-fall { display: none; }
 }
-@media print { .fest, .fest-fall { display: none; } }
+@media print { .fest-fall, .fest-music { display: none; } }
 
 /* Visitor counter in the footer. */
 .visitor-counter { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 28px; padding-block: 16px; border-top: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.78); font-family: var(--font-ui); font-size: 16px; }
@@ -2205,5 +2155,5 @@ i.bit-strip, i.bit-dot, i.bit-ribbon { box-shadow: 0 0 1px rgba(0,0,0,.35); }
 @keyframes visitor-flip { from { transform: rotateX(-90deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes visitor-pulse { from { box-shadow: 0 0 0 0 rgba(34,197,94,.6); } to { box-shadow: 0 0 0 10px rgba(34,197,94,0); } }
 @media (prefers-reduced-motion: reduce) { .visitor-live > i, .visitor-digits i { animation: none; } }
-/* At page top the festival banner and top bar sit above the header, so an open panel has less room. */
-.site-header:not(.is-scrolled) .header-panel { max-height: calc(100svh - var(--header-h) - var(--topbar-h) - var(--fest-h)); }
+/* At page top the top bar sits above the header, so an open panel has less room. */
+.site-header:not(.is-scrolled) .header-panel { max-height: calc(100svh - var(--header-h) - var(--topbar-h)); }
