@@ -206,7 +206,7 @@ export const strengths = [
   { title: "Immediate Response", text: "Our teams aim to provide quick, direct communication, including access to decision makers when a requirement needs attention." },
   { title: "Committed delivery", text: "We place strong emphasis on meeting agreed commitments for quality, cost and delivery." },
   { title: "Skilled team", text: "Our experienced team members receive structured training to strengthen process knowledge, practical skills and quality awareness." },
-  { title: "Young, Innovative Team", text: "A young and forward-looking team brings fresh ideas and an improvement-oriented approach to day-to-day work." },
+  { title: "Talented, Innovative Team", text: "A talented and forward-looking team brings fresh ideas and an improvement-oriented approach to day-to-day work." },
   { title: "Reasonable Cost", text: "We work towards competitive pricing while maintaining the quality standards required for each product." },
 ];
 

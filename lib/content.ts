@@ -218,7 +218,7 @@ export const content = {
   },
   careers: {
     title: "Build what moves India.",
-    lead: "Join a young and skilled team at an IATF 16949-certified manufacturer. At DAEPL, you can build practical skills through hands-on work, structured training and opportunities to grow with the organisation.",
+    lead: "Join a talented and skilled team at an IATF 16949-certified manufacturer. At DAEPL, you can build practical skills through hands-on work, structured training and opportunities to grow with the organisation.",
     why: {
       eyebrow: "WHY JOIN DAEPL",
       title: "Make something that matters",

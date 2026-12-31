@@ -14,6 +14,7 @@ import {
   categories, certificates, company, directCustomers, facilities, img, jobs, labEquipment, machineGroups, managingDirector, milestones,
   oemBrands, plants, qualityAspects, qualityLab, qualityPolicy, roadmap, salesContact, stats, strengths, vision, type Category, type Product,
 } from "@/lib/company";
+import { legalAddress, legalSubject, legalUpdated, privacyPolicy, termsOfUse, type LegalBlock } from "@/lib/legal";
 
 /*
  * Every sentence shown to visitors comes from the approved content document
@@ -765,7 +766,7 @@ export function ContactPage() {
         </div>
         <div className="container">
           <div className="office-hours">
-            <div><span>Opening hours</span><strong>Head office and branch office</strong></div>
+            <div><span>Office Timing</span><strong>Head office and branch office</strong></div>
             <p>{days}</p>
             <p>{hours}</p>
           </div>
@@ -813,7 +814,29 @@ export function RfqPage({ product = "" }: { product?: string }) {
 
 /* --------------------------------------------------- legal, thank-you and 404 */
 
-/* The approved content has no privacy or terms wording yet, so these pages carry only approved lines. */
+/* Groups consecutive bullets into one list so each document reads as headings, paragraphs and lists. */
+function LegalBlocks({ blocks }: { blocks: LegalBlock[] }) {
+  const out: React.ReactNode[] = [];
+  let items: string[] = [];
+  const flush = () => {
+    if (!items.length) return;
+    out.push(<ul key={`list-${out.length}`}>{items.map((item) => <li key={item}>{item}</li>)}</ul>);
+    items = [];
+  };
+  const policyLabel = "Privacy Policy: ";
+  for (const [kind, text] of blocks) {
+    if (kind === "li") { items.push(text); continue; }
+    flush();
+    const key = `${kind}-${out.length}`;
+    if (kind === "h2") out.push(<h2 key={key}>{text}</h2>);
+    else if (kind === "h3") out.push(<h3 key={key}>{text}</h3>);
+    else if (text.startsWith(policyLabel)) out.push(<p key={key}><Link href="/privacy">Privacy Policy</Link>: {text.slice(policyLabel.length)}</p>);
+    else out.push(<p key={key}>{text}</p>);
+  }
+  flush();
+  return <>{out}</>;
+}
+
 export function LegalPage({ type }: { type: "privacy" | "terms" }) {
   const privacy = type === "privacy";
   return (
@@ -821,10 +844,15 @@ export function LegalPage({ type }: { type: "privacy" | "terms" }) {
       <PageHero compact eyebrow={company.short} title={privacy ? <>Privacy <em>Policy</em></> : <>Terms <em>of Use</em></>} />
       <section className="section-space">
         <article className="container legal-content">
-          <p>{privacy ? content.rfq.privacy : content.customers.disclaimer}</p>
-          <h2>{company.name}</h2>
-          <p>{company.addressLine}</p>
-          <p><a href={company.phoneHref}>{company.phone}</a> | <a href={`mailto:${company.email}`}>{company.email}</a></p>
+          <p className="legal-updated">Last Updated: {legalUpdated}</p>
+          <LegalBlocks blocks={privacy ? privacyPolicy : termsOfUse} />
+          <address className="legal-contact">
+            <strong>{company.name}</strong>
+            {legalAddress.map((line) => <span key={line}>{line}</span>)}
+            <span><b>Email:</b> <a href={`mailto:${company.email}`}>{company.email}</a></span>
+            {!privacy && <span><b>Website:</b> <a href="https://www.deepautoelectricals.com">www.deepautoelectricals.com</a></span>}
+            <em>Please mention &ldquo;{legalSubject[type]}&rdquo; in the subject line of your email to help us direct your communication appropriately.</em>
+          </address>
         </article>
       </section>
     </>
