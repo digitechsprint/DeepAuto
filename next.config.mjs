@@ -6,7 +6,7 @@ const nextConfig = {
     const cache = (value) => [{ key: "Cache-Control", value }];
     const day = "public, max-age=86400, stale-while-revalidate=2592000";
     return [
-      ...["/images", "/videos", "/models", "/hdri", "/draco"].map((dir) => ({ source: `${dir}/:path*`, headers: cache(day) })),
+      ...["/images", "/videos", "/models", "/hdri", "/draco", "/audio"].map((dir) => ({ source: `${dir}/:path*`, headers: cache(day) })),
       // These file names change whenever the photo changes, so they can be kept.
       { source: "/images/r/:path*", headers: cache("public, max-age=31536000, immutable") },
     ];

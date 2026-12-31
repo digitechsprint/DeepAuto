@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { festivalFor, type FallKind } from "@/lib/festivals";
-import { startMusic, type Player } from "@/lib/new-year-tune";
 
 const falls: Record<FallKind, { shapes: string[]; colors: string[] }> = {
   snow: { shapes: ["flake", "dot", "flake"], colors: ["#7db4f5", "#a9cdfa", "#5b9bea"] },
@@ -204,27 +203,33 @@ function writeWish(width: number, height: number, year: string, colors: string[]
   return pieces;
 }
 
+const SONG = "/audio/new-year.mp3";
 const CHOICE = "daepl-music";
 const GESTURES = ["click", "keydown", "touchend"] as const;
 
-/** Browsers stay silent until the visitor's first tap or key, so the tune starts on that. */
+/** Browsers stay silent until the visitor's first tap or key, so the song loads and starts on that. */
 function MusicButton() {
   const [on, setOn] = useState(false);
-  const player = useRef<Player | null>(null);
+  const player = useRef<HTMLAudioElement | null>(null);
   const button = useRef<HTMLButtonElement>(null);
 
   const play = () => {
-    try {
-      player.current ??= startMusic();
-      player.current.play();
-      return true;
-    } catch {
-      return false; // No sound support: the site carries on without it.
+    if (!player.current) {
+      // The file itself is quiet: iPhones ignore a volume set here.
+      player.current = new Audio(SONG);
+      player.current.loop = true;
     }
+    setOn(true);
+    // Refused or not loaded: the button goes back to off and the site carries on.
+    return player.current.play().catch((error: Error) => {
+      if (error.name !== "AbortError") setOn(false);
+      return error.name;
+    });
   };
 
   useEffect(() => {
     let off = false;
+    let resting = false;
     try {
       off = localStorage.getItem(CHOICE) === "off";
     } catch {}
@@ -236,23 +241,35 @@ function MusicButton() {
       if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
       listen(false);
       if (button.current?.contains(event.target as Node)) return;
-      setOn(play());
+      // Not a gesture this browser accepts for sound: try again on the next one.
+      void play().then((failed) => failed === "NotAllowedError" && player.current && listen(true));
     }
     if (!off) listen(true);
 
-    const hide = () => player.current?.rest(document.hidden);
+    // Quiet while the visitor is in another tab or app, then on again if it was on.
+    const hide = () => {
+      const song = player.current;
+      if (!song) return;
+      if (document.hidden) {
+        resting = !song.paused;
+        song.pause();
+      } else if (resting) {
+        resting = false;
+        void play();
+      }
+    };
     document.addEventListener("visibilitychange", hide);
     return () => {
       listen(false);
       document.removeEventListener("visibilitychange", hide);
-      player.current?.close();
+      player.current?.pause();
       player.current = null;
     };
   }, []);
 
   const toggle = () => {
     const next = !on;
-    if (next) setOn(play());
+    if (next) void play();
     else {
       player.current?.pause();
       setOn(false);
