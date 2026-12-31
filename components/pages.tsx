@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/site";
 import { EnquiryForm } from "@/components/forms";
 import { HomeHero } from "@/components/home-hero";
+import { MilestoneDrive, MilestoneRoad, RoadAhead } from "@/components/road";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { StackCards } from "@/components/stack-cards";
 import { Counter, Gallery, JobBoard, ShareJob } from "@/components/interactive";
@@ -230,9 +231,7 @@ export function HomePage() {
       <section className="milestone-section section-space">
         <div className="container">
           <div className="milestone-head"><SectionTitle eyebrow={about.milestones.eyebrow} title={<Accent text={about.milestones.title} />} /><Link href="/about#milestones" className="text-button">Key milestones <ArrowIcon /></Link></div>
-          <div className="milestone-rail" tabIndex={0} aria-label="Key milestones">
-            {milestones.map((m, i) => <article className="milestone-card" key={m.year}><span className="milestone-year">{m.year}</span><i style={{ background: ["#0A6CF1", "#F37A30", "#E52E36", "#00A651"][i % 4] }} /><h3>{m.title}</h3><p>{m.text}</p></article>)}
-          </div>
+          <MilestoneRoad items={milestones} />
         </div>
       </section>
 
@@ -311,16 +310,16 @@ export function AboutPage() {
       <PolicySection {...about.policy} />
 
       <section className="timeline-section section-space" id="milestones">
-        <div className="container timeline-inner">
-          <div><Eyebrow>{about.milestones.eyebrow}</Eyebrow><h2><Accent text={about.milestones.title} /></h2><p>{about.milestones.intro}</p></div>
-          <div className="timeline">{milestones.map((m, i) => <div key={m.year} className={`timeline-item${i === milestones.length - 1 ? " timeline-current" : ""}`}><span>{m.year}</span><div><i /><strong>{m.title}</strong><p>{m.text}</p></div></div>)}</div>
+        <div className="container">
+          <SectionTitle eyebrow={about.milestones.eyebrow} title={<Accent text={about.milestones.title} />} text={about.milestones.intro} />
+          <MilestoneDrive items={milestones} />
         </div>
       </section>
 
       <section className="roadmap-section section-space">
         <div className="container">
-          <SectionTitle eyebrow={about.roadmap.eyebrow} title={<Accent text={about.roadmap.title} />} text={about.roadmap.intro} />
-          <ol className="roadmap">{roadmap.map((r, i) => <li key={r.title} style={{ ["--road" as string]: ["#0A6CF1", "#00A651", "#00B3FB", "#F37A30", "#E52E36", "#0b1f3a"][i] }}><span className="roadmap-step">{i + 1}</span><span className="roadmap-year">{r.year}</span><h3>{r.title}</h3><p>{r.text}</p></li>)}</ol>
+          <SectionTitle light eyebrow={about.roadmap.eyebrow} title={<Accent text={about.roadmap.title} />} text={about.roadmap.intro} />
+          <RoadAhead items={roadmap} />
         </div>
       </section>
 
