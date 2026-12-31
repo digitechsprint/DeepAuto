@@ -41,12 +41,16 @@ export const content = {
           ""
         ],
         [
-          "IATF 16949:2016 · ISO 9001:2015 Certified",
-          ""
+          "IATF 16949:2016",
+          "Certified"
         ],
         [
-          "ISO 14001:2015 Certified",
-          ""
+          "ISO 9001:2015",
+          "Certified"
+        ],
+        [
+          "ISO 14001:2015",
+          "Certified"
         ]
       ]
     },

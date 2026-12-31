@@ -5,12 +5,14 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { storyChapters } from "@/lib/story";
+import { StoryClips } from "./story-clips";
 import type { StoryInput } from "./story-scene";
 
 const StoryCanvas = dynamic(() => import("./story-scene").then((m) => m.StoryCanvas), { ssr: false });
 
+/** Phones and tablets get the recorded clips: lighter, and they play on every device. */
 function canUse3D() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 900px), (pointer: coarse)").matches) return false;
   try {
     const c = document.createElement("canvas");
     return !!(c.getContext("webgl2") || c.getContext("webgl"));
@@ -45,12 +47,14 @@ export function StoryScroller() {
   const input = useRef<StoryInput>({ yaw: 0, pitch: 0, dragging: false });
   const drag = useRef<{ x: number; y: number } | null>(null);
   const [active, setActive] = useState(0);
-  const [mode, setMode] = useState<"pending" | "3d" | "static">("pending");
+  const [mode, setMode] = useState<"pending" | "3d" | "clips">("pending");
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
+  const [clipsStarted, setClipsStarted] = useState<Record<number, boolean>>({});
+  const onClipStart = useCallback((i: number) => setClipsStarted((s) => (s[i] ? s : { ...s, [i]: true })), []);
   const total = storyChapters.length;
 
-  useEffect(() => setMode(canUse3D() ? "3d" : "static"), []);
+  useEffect(() => setMode(canUse3D() ? "3d" : "clips"), []);
 
   useEffect(() => {
     let raf = 0;
@@ -101,10 +105,11 @@ export function StoryScroller() {
     <section className="story" id="story" ref={section} aria-label="How Deep Auto works, step by step">
       <div className="story-stage">
         <div className={`story-viewport${mode === "3d" ? " is-3d" : ""}`} {...(mode === "3d" ? pointer : {})}>
-          <div className={`story-posters${mode === "3d" && ready ? " is-hidden" : ""}`}>
-            {storyChapters.map((c, i) => <img key={c.key} src={c.poster} alt={mode === "static" && i === active ? `3D render: ${c.step}` : ""} className={i === active ? "is-active" : ""} loading={i === 0 ? "eager" : "lazy"} />)}
+          <div className={`story-posters${(mode === "3d" && ready) || (mode === "clips" && clipsStarted[active]) ? " is-hidden" : ""}`}>
+            {storyChapters.map((c, i) => <img key={c.key} src={c.poster} alt={mode === "clips" && !clipsStarted[i] && i === active ? `3D render: ${c.step}` : ""} className={i === active ? "is-active" : ""} loading={i === 0 ? "eager" : "lazy"} />)}
           </div>
           {mode === "3d" && <div className={`story-canvas${ready ? " is-ready" : ""}`}><StoryCanvas progress={progress} input={input} running={near} onReady={onReady} /></div>}
+          {mode === "clips" && <StoryClips active={active} near={near} onStart={onClipStart} />}
           <div className="story-hud" aria-live="polite">
             <span className="story-count"><strong>{pad(active + 1)}</strong> / {pad(total)}</span>
             <span className="story-step-name">{storyChapters[active].step}</span>

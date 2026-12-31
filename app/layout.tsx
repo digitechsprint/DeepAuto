@@ -9,7 +9,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.deepautoelectricals.com"),
   title: {
-    default: "Deep Auto Electricals Pvt. Ltd. | IATF 16949:2016 & ISO 9001:2015 Certified · Since 1998",
+    default: "Deep Auto Electricals Pvt. Ltd. | IATF 16949:2016, ISO 9001:2015 & ISO 14001:2015 Certified · Since 1998",
     template: "%s | Deep Auto Electricals",
   },
   description: content.about.lead,

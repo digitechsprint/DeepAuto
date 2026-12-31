@@ -68,7 +68,7 @@ export function HomeHero() {
         </div>
         <div className="hero-bottom">
           <div className="hero-scroll"><span className="scroll-track" /></div>
-          <div className="hero-trust"><span>IATF 16949:2016</span><span className="trust-divider" /><span>ISO 9001:2015</span><span className="trust-divider" /><span>Since 1998</span></div>
+          <div className="hero-trust"><span>IATF 16949:2016</span><span className="trust-divider" /><span>ISO 9001:2015</span><span className="trust-divider" /><span>ISO 14001:2015</span><span className="trust-divider" /><span>Since 1998</span></div>
         </div>
       </div>
       <div className="hero-index">

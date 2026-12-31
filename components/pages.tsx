@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowIcon } from "@/components/site";
 import { EnquiryForm } from "@/components/forms";
 import { HomeHero } from "@/components/home-hero";
+import { OfficeMap } from "@/components/office-map";
 import { MilestoneDrive, MilestoneRoad, RoadAhead } from "@/components/road";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { StackCards } from "@/components/stack-cards";
@@ -34,14 +35,6 @@ function ImagePanel({ src, alt, className = "" }: { src: string; alt: string; cl
 
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return <span className={`eyebrow${light ? " eyebrow-light" : ""}`}><span className="eyebrow-dot" />{children}</span>;
-}
-
-/* Addresses are comma separated; show them as unit, area and town lines. */
-function addressLines(address: string) {
-  const parts = address.split(", ");
-  const town = Math.max(parts.length - 3, 1);
-  const unit = Math.max(town - 2, 0);
-  return [parts.slice(0, unit), parts.slice(unit, town), parts.slice(town)].filter((line) => line.length).map((line) => line.join(", "));
 }
 
 export function PageHero({ eyebrow, title, lead, image, compact = false, crumbs }: { eyebrow: string; title: React.ReactNode; lead?: string; image?: string; compact?: boolean; crumbs?: { href?: string; label: string }[] }) {
@@ -212,6 +205,7 @@ export function HomePage() {
             <div className="quality-seals">
               <div className="quality-seal"><span>IATF</span><strong>16949</strong><small>2016</small></div>
               <div className="quality-seal"><span>ISO</span><strong>9001</strong><small>2015</small></div>
+              <div className="quality-seal"><span>ISO</span><strong>14001</strong><small>2015</small></div>
             </div>
             <Link href="/quality" className="text-button">Quality &amp; certifications <ArrowIcon /></Link>
           </ScrollReveal>
@@ -737,6 +731,7 @@ const telHref = (phone: string) => `tel:+91${phone.replace(/\D/g, "").slice(-10)
 export function ContactPage() {
   const { contact } = content;
   const [head, branch] = plants;
+  const [days, hours] = company.hours.split(" | ");
   return (
     <>
       <PageHero compact eyebrow="Contact" title={<Accent text={contact.title} tag="em" />} lead={contact.lead} />
@@ -748,12 +743,11 @@ export function ContactPage() {
             <address>{company.address.map((line) => <span key={line}>{line}</span>)}</address>
             <a href={company.phoneHref}>{company.phone}</a>
             <a href={`mailto:${company.email}`}>{company.email}</a>
-            <p>{company.hours}</p>
           </div>
           <div className="contact-card">
             <span>{branch.name}</span>
             <h3>{company.name}</h3>
-            <address>{addressLines(branch.address).map((line) => <span key={line}>{line}</span>)}</address>
+            <address>{(branch.lines ?? [branch.address]).map((line) => <span key={line}>{line}</span>)}</address>
             <a href={company.phoneHref}>{company.phone}</a>
           </div>
           <div className="contact-card">
@@ -765,6 +759,16 @@ export function ContactPage() {
             <a href={`mailto:${salesContact.email}`}>{salesContact.email}</a>
           </div>
         </div>
+        <div className="container">
+          <div className="office-hours">
+            <div><span>Opening hours</span><strong>Head office and branch office</strong></div>
+            <p>{days}</p>
+            <p>{hours}</p>
+          </div>
+          <div className="office-maps">
+            {plants.map((p) => <OfficeMap key={p.slug} plant={p} company={company.name} />)}
+          </div>
+        </div>
         <div className="container contact-layout">
           <div className="contact-side">
             <Eyebrow>{contact.write.eyebrow}</Eyebrow>
@@ -774,7 +778,6 @@ export function ContactPage() {
               <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="button button-dark">Chat on WhatsApp <ArrowIcon /></a>
               <a href={company.phoneHref} className="button button-outline-dark">Call {company.phone}</a>
             </div>
-            <div className="contact-map"><iframe title="DAEPL head office map" src={`https://maps.google.com/maps?q=${encodeURIComponent(head.query)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
           </div>
           <EnquiryForm kind="contact" />
         </div>

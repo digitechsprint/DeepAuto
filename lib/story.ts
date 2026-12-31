@@ -8,6 +8,7 @@ export type StoryChapter = {
   facts: { value: string; label: string }[];
   link: { href: string; label: string };
   poster: string;
+  video: string;
 };
 
 /* Wording and figures come from the approved machine list, laboratory list, strengths and milestones. */
@@ -21,6 +22,7 @@ export const storyChapters: StoryChapter[] = [
     facts: [{ value: "15", label: "power presses" }, { value: "5", label: "In-house tool room machines" }],
     link: { href: "/products/terminals", label: "Electrical terminals" },
     poster: "/images/story/press.webp",
+    video: "/videos/story/press.mp4",
   },
   {
     key: "cut",
@@ -31,6 +33,7 @@ export const storyChapters: StoryChapter[] = [
     facts: [{ value: "07", label: "Wire cutting & stripping · Machine Maker" }],
     link: { href: "/infrastructure", label: "Infrastructure" },
     poster: "/images/story/cut.webp",
+    video: "/videos/story/cut.mp4",
   },
   {
     key: "machine",
@@ -41,6 +44,7 @@ export const storyChapters: StoryChapter[] = [
     facts: [{ value: "05", label: "Machine Maker" }, { value: "02", label: "Crimpton" }, { value: "06", label: "Semi-auto" }],
     link: { href: "/infrastructure", label: "Infrastructure" },
     poster: "/images/story/machine.webp",
+    video: "/videos/story/machine.mp4",
   },
   {
     key: "crimp",
@@ -51,6 +55,7 @@ export const storyChapters: StoryChapter[] = [
     facts: [{ value: "60", label: "Semi-automatic crimping" }],
     link: { href: "/quality", label: "Quality & certifications" },
     poster: "/images/story/crimp.webp",
+    video: "/videos/story/crimp.mp4",
   },
   {
     key: "assemble",
@@ -61,5 +66,6 @@ export const storyChapters: StoryChapter[] = [
     facts: [{ value: "2023", label: "New harness plant" }],
     link: { href: "/products/wire-harnesses", label: "Wire harnesses" },
     poster: "/images/story/assemble.webp",
+    video: "/videos/story/assemble.mp4",
   },
 ];

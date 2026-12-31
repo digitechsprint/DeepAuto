@@ -10,7 +10,7 @@ export const company = {
   tagline: "Trust On Quality",
   founded: "November 1998",
   since: 1998,
-  certifications: "IATF 16949:2016 & ISO 9001:2015 Certified",
+  certifications: "IATF 16949:2016, ISO 9001:2015 & ISO 14001:2015 Certified",
   address: ["Khasra No. 23/8, 23/9, Samaypur Ext. Industrial Area,", "Badli Station Road, Opp. Yadav Nagar,", "Delhi – 110042, India"],
   addressLine: "Khasra No. 23/8, 23/9, Samaypur Ext. Industrial Area, Badli Station Road, Opp. Yadav Nagar, Delhi – 110042",
   phone: "+91 93124 30747",
@@ -163,7 +163,7 @@ export const milestones = [
   { year: "2008", title: "Wire harness & sheet metal", text: "Expanded its manufacturing portfolio to include wire harnesses and sheet metal components, extending its capabilities to serve both existing customers and new business requirements." },
   { year: "2012", title: "New customers", text: "Continued business expansion by developing new customer relationships and extending the reach of its established manufacturing capabilities across the industry." },
   { year: "2016", title: "Automation & laboratory", text: "Introduced automation into wire harness and terminal manufacturing processes to enhance production capabilities. Established an in-house laboratory and achieved ISO 9001 certification for the first time, marking an important step in its quality management journey." },
-  { year: "2019", title: "Certified growth", text: "Successfully renewed its ISO 9001 and IATF 16949 certifications, reinforcing its commitment to quality standards during a period of significant business growth." },
+  { year: "2019", title: "Certified growth", text: "Successfully renewed its ISO 9001, IATF 16949 and ISO 14001 certifications, reinforcing its commitment to quality standards during a period of significant business growth." },
   { year: "2021", title: "ADAS & two-wheeler", text: "Expanded its business development initiatives by approaching new customers for ADAS applications and two-wheeler wire harness requirements, exploring opportunities in these automotive segments." },
   { year: "2023", title: "New harness plant", text: "Established a new manufacturing facility dedicated to wire harness production, further strengthening its manufacturing infrastructure and expanding its operational capabilities." },
   { year: "2024", title: "Certificates renewed", text: "Successfully renewed its IATF 16949:2016, ISO 9001:2015 and ISO 14001:2015 certifications through Quality Austria, with all certifications valid through 2027." },
@@ -244,14 +244,19 @@ export const oemBrands = [
   "General Motors",
 ];
 
-export const plants = [
+/** `point` is the office's exact spot. The branch has no Google listing, so its `query` is the same spot. */
+export type Plant = { slug: string; name: string; city: string; address: string; lines?: string[]; query: string; point?: string };
+
+export const plants: Plant[] = [
   {
     slug: "samaypur", name: "Head office", city: "Samaypur",
-    address: "Khasra No. 23/8, 23/9, Samaypur Ext. Industrial Area, Badli Station Road, Opp. Yadav Nagar, Delhi – 110042", query: "Samaypur Ext Industrial Area Badli Station Road Delhi 110042",
+    address: "Khasra No. 23/8, 23/9, Samaypur Ext. Industrial Area, Badli Station Road, Opp. Yadav Nagar, Delhi – 110042", query: "Deep Auto Electricals Pvt Ltd, Samaypur, Delhi 110042", point: "28.7472613,77.1413641",
   },
   {
     slug: "kharkhoda", name: "Branch Office – Unit-II", city: "Kharkhoda",
-    address: "Building No./Flat No. Khewat No. 385, Khata No. 433, Firozpur Bhangar, Industrial Model Township, Kharkhoda, Sonipat, Haryana – 131402", query: "Industrial Model Township Kharkhoda Sonipat Haryana 131402",
+    address: "Building No./Flat No. Khewat No. 385, Khata No. 433, Firozpur Bhangar, Industrial Model Township, Kharkhoda, District Sonipat, Haryana – 131402",
+    lines: ["Building No./Flat No. Khewat No. 385", "Khata No. 433, Firozpur Bhangar", "Industrial Model Township", "Kharkhoda, District Sonipat, Haryana – 131402"],
+    query: "28.829808,76.9762219", point: "28.829808,76.9762219",
   },
 ];
 
