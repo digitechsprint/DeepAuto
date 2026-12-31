@@ -36,7 +36,7 @@ const cards: StackCard[] = [
     title: "Quality",
     text: "“Deep Auto Electricals is committed to enhance customer satisfaction through continual improvement in all its products and services.”",
     href: "/quality",
-    image: "/images/site/projector-terminal.webp",
+    image: "/images/site/projector-terminal-2.webp",
     phoneX: "85%",
     color: "#c2470a",
     ink: "#8f3407",
