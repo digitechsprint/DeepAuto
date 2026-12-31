@@ -8,19 +8,18 @@ import { company } from "@/lib/company";
 const links = [
   { href: "/about", label: "About DAEPL", group: "Company" },
   { href: "/customers", label: "Our customers", group: "Company" },
-  { href: "/locations", label: "Plant locations", group: "Company" },
   { href: "/life-at-daepl", label: "CSR & life at DAEPL", group: "Company" },
   { href: "/careers", label: "Careers", group: "Company" },
-  { href: "/products", label: "All products", group: "Products" },
+  { href: "/products", label: "Products", group: "Products" },
   { href: "/products/wire-harnesses", label: "Wire harnesses", group: "Products" },
   { href: "/products/terminals", label: "Electrical terminals", group: "Products" },
   { href: "/products/sheet-metal", label: "Sheet metal components", group: "Products" },
   { href: "/products/plastic-moulding", label: "Plastic moulded parts", group: "Products" },
-  { href: "/how-we-work", label: "How we work (3D story)", group: "Capabilities" },
-  { href: "/infrastructure", label: "Infrastructure & machines", group: "Capabilities" },
-  { href: "/quality", label: "Quality & certifications", group: "Capabilities" },
-  { href: "/rfq", label: "Request a quote", group: "Capabilities" },
-  { href: "/contact", label: "Contact us", group: "Capabilities" },
+  { href: "/how-we-work", label: "How we work", group: "DAEPL" },
+  { href: "/infrastructure", label: "Infrastructure", group: "DAEPL" },
+  { href: "/quality", label: "Quality & certifications", group: "DAEPL" },
+  { href: "/rfq", label: "Request a quote", group: "DAEPL" },
+  { href: "/contact", label: "Contact", group: "DAEPL" },
 ];
 
 const primaryLinks = [
@@ -139,9 +138,9 @@ export function SiteHeader() {
       {panel === "menu" && (
         <div className="header-panel menu-panel" id="header-menu-panel">
           <div className="container menu-panel-inner">
-            <span className="eyebrow"><span className="eyebrow-dot" />EXPLORE DEEP AUTO</span>
+            <span className="eyebrow"><span className="eyebrow-dot" />{company.name}</span>
             <div className="menu-panel-grid">
-              {(["Company", "Products", "Capabilities"] as const).map((group) => (
+              {(["Company", "Products", "DAEPL"] as const).map((group) => (
                 <div className="menu-group" key={group}>
                   <span>{group}</span>
                   {links.filter((link) => link.group === group).map((link) => (
@@ -152,10 +151,10 @@ export function SiteHeader() {
                 </div>
               ))}
               <div className="menu-contact">
-                <span>TALK TO OUR TEAM</span>
+                <span>Contact</span>
                 <strong>{company.phone}<br /><small>{company.email}</small></strong>
                 <Link href="/rfq" className="button button-dark" onClick={() => setPanel(null)}>
-                  Start an enquiry <ArrowIcon />
+                  Send Enquiry <ArrowIcon />
                 </Link>
               </div>
             </div>
@@ -165,7 +164,7 @@ export function SiteHeader() {
       {panel === "search" && (
         <div className="header-panel search-panel" id="header-search-panel">
           <div className="container search-panel-inner">
-            <label htmlFor="site-search">What are you looking for?</label>
+            <label htmlFor="site-search">Search</label>
             <div className="search-field">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" strokeWidth="1.8" />
@@ -176,7 +175,7 @@ export function SiteHeader() {
                 id="site-search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search products, capabilities, locations…"
+                placeholder="Search"
               />
               {query && <button type="button" onClick={() => setQuery("")}>Clear</button>}
             </div>
@@ -185,7 +184,7 @@ export function SiteHeader() {
                 <Link key={link.href} href={link.href} onClick={() => setPanel(null)}>
                   <span>{link.group}</span>{link.label}<ArrowIcon />
                 </Link>
-              )) : <p>No matching pages. Try a product or location.</p>}
+              )) : <p>No matching pages.</p>}
             </div>
           </div>
         </div>
@@ -201,7 +200,6 @@ export function SiteFooter() {
       <div className="container footer-main">
         <div className="footer-brand">
           <Mark light />
-          <p>{company.name} — {company.certifications} manufacturer of wire harnesses, electrical terminals, sheet metal and plastic moulded parts since {company.since}.</p>
         </div>
         <div className="footer-column">
           <span className="footer-label">Company</span>
@@ -229,8 +227,8 @@ export function SiteFooter() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} {company.name} All rights reserved.</span>
-        <span>{company.tagline} · Made in India</span>
-        <div><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms of use</Link></div>
+        <span>{company.tagline} · Made in India.</span>
+        <div><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Use</Link><Link href="/rfq">Request a Quote</Link></div>
       </div>
     </footer>
   );

@@ -1,10 +1,10 @@
 import { Metadata } from "next";
 import { RfqPage } from "@/components/pages";
+import { content } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Request a Quote",
-  description:
-    "Tell Deep Auto Electricals about an automotive part, drawing or manufacturing requirement.",
+  description: content.rfq.lead,
 };
 
 export default async function RequestQuote({

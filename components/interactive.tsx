@@ -37,9 +37,7 @@ export function JobBoard({ jobs }: { jobs: Job[] }) {
   const [plant, setPlant] = useState("All");
   const departments = ["All", ...Array.from(new Set(jobs.map((j) => j.department)))];
   const plants = ["All", ...Array.from(new Set(jobs.map((j) => j.plant)))];
-  const today = new Date().toISOString().slice(0, 10);
-  const open = jobs.filter((j) => j.lastDate >= today);
-  const list = open.filter((j) => (dept === "All" || j.department === dept) && (plant === "All" || j.plant === plant));
+  const list = jobs.filter((j) => (dept === "All" || j.department === dept) && (plant === "All" || j.plant === plant));
   return (
     <div className="job-board">
       <div className="job-filters" role="group" aria-label="Filter vacancies">

@@ -2,13 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { content } from "@/lib/content";
 
 type FormKind = "rfq" | "contact" | "apply";
 
 const details: Record<FormKind, { eyebrow: string; title: string; intro: string; submit: string }> = {
-  rfq: { eyebrow: "REQUEST FOR QUOTE", title: "Tell us what you need.", intro: "Share the part details, expected quantity and your drawing. Our NPD and sales team will review it and respond with feasibility and a quotation.", submit: "Submit quote request" },
-  contact: { eyebrow: "SEND AN ENQUIRY", title: "How can we help?", intro: "Tell us a little about your enquiry and the right person on our team will get back to you.", submit: "Send enquiry" },
-  apply: { eyebrow: "APPLY NOW", title: "Apply to join DAEPL.", intro: "Share your details and CV. Our HR team reviews every application and will contact shortlisted candidates.", submit: "Submit application" },
+  rfq: { ...content.rfq.form, submit: "Submit Quote Request" },
+  contact: { ...content.contact.form, submit: "Send Enquiry" },
+  apply: { eyebrow: "Careers", title: "Submit General Application", intro: content.careers.cta.text, submit: "Submit Application" },
 };
 
 const MAX = 10 * 1024 * 1024;
@@ -17,7 +18,7 @@ export function EnquiryForm({ kind = "rfq", product = "", role = "" }: { kind?: 
   const router = useRouter();
   const [fileName, setFileName] = useState("");
   const [fileError, setFileError] = useState("");
-  const content = details[kind];
+  const copy = details[kind];
 
   return (
     <form
@@ -30,37 +31,37 @@ export function EnquiryForm({ kind = "rfq", product = "", role = "" }: { kind?: 
       }}
     >
       <div className="form-heading">
-        <span className="eyebrow">{content.eyebrow}</span>
-        <h2>{content.title}</h2>
-        <p>{content.intro}</p>
+        <span className="eyebrow">{copy.eyebrow}</span>
+        <h2>{copy.title}</h2>
+        <p>{copy.intro}</p>
       </div>
 
       {kind === "rfq" && (
         <label className="form-field">
           <span>Part name / description <i>*</i></span>
-          <input name="product" required defaultValue={product} placeholder="e.g. Head lamp assembly wire harness" />
+          <input name="product" required defaultValue={product} />
         </label>
       )}
       {kind === "apply" && (
         <label className="form-field">
           <span>Position applying for <i>*</i></span>
-          <input name="role" required defaultValue={role} placeholder="e.g. Quality Inspector" />
+          <input name="role" required defaultValue={role} />
         </label>
       )}
 
       <div className="form-grid">
-        <label className="form-field"><span>Full name <i>*</i></span><input name="name" required autoComplete="name" placeholder="Your name" /></label>
+        <label className="form-field"><span>Full name <i>*</i></span><input name="name" required autoComplete="name" /></label>
         {kind !== "apply" ? (
-          <label className="form-field"><span>Company <i>{kind === "rfq" ? "*" : ""}</i></span><input name="company" required={kind === "rfq"} autoComplete="organization" placeholder="Company name" /></label>
+          <label className="form-field"><span>Company <i>{kind === "rfq" ? "*" : ""}</i></span><input name="company" required={kind === "rfq"} autoComplete="organization" /></label>
         ) : (
-          <label className="form-field"><span>Total experience <i>*</i></span><input name="experience" required placeholder="e.g. 3 years" /></label>
+          <label className="form-field"><span>Total experience <i>*</i></span><input name="experience" required /></label>
         )}
-        <label className="form-field"><span>Email <i>*</i></span><input type="email" name="email" required autoComplete="email" placeholder="name@company.com" /></label>
-        <label className="form-field"><span>Mobile number <i>*</i></span><input type="tel" name="phone" required autoComplete="tel" inputMode="tel" pattern="[0-9+\s\-]{10,15}" placeholder="+91 98xxx xxxxx" /></label>
+        <label className="form-field"><span>Email <i>*</i></span><input type="email" name="email" required autoComplete="email" /></label>
+        <label className="form-field"><span>Mobile number <i>*</i></span><input type="tel" name="phone" required autoComplete="tel" inputMode="tel" pattern="[0-9+\s\-]{10,15}" /></label>
 
         {kind === "rfq" && (
           <>
-            <label className="form-field"><span>Expected quantity <i>*</i></span><input name="quantity" required placeholder="e.g. 10,000 pcs / month" /></label>
+            <label className="form-field"><span>Expected quantity <i>*</i></span><input name="quantity" required /></label>
             <label className="form-field">
               <span>Product category</span>
               <select name="category" defaultValue="">
@@ -68,7 +69,7 @@ export function EnquiryForm({ kind = "rfq", product = "", role = "" }: { kind?: 
                 <option>Wire harness</option><option>Electrical terminals</option><option>Sheet metal components</option><option>Plastic moulded parts</option><option>Other / not sure</option>
               </select>
             </label>
-            <label className="form-field"><span>Application / vehicle</span><input name="application" placeholder="e.g. Two-wheeler head lamp" /></label>
+            <label className="form-field"><span>Application / vehicle</span><input name="application" /></label>
             <label className="form-field"><span>Target date</span><input type="date" name="targetDate" /></label>
           </>
         )}
@@ -83,25 +84,11 @@ export function EnquiryForm({ kind = "rfq", product = "", role = "" }: { kind?: 
           </label>
         )}
 
-        {kind === "apply" && (
-          <>
-            <label className="form-field"><span>Current CTC (per annum)</span><input name="currentCtc" placeholder="₹" /></label>
-            <label className="form-field"><span>Expected CTC (per annum)</span><input name="expectedCtc" placeholder="₹" /></label>
-            <label className="form-field"><span>Notice period</span><input name="notice" placeholder="e.g. 30 days" /></label>
-            <label className="form-field">
-              <span>Preferred plant</span>
-              <select name="plant" defaultValue="">
-                <option value="" disabled>Select a plant</option>
-                <option>Samaypur, Delhi</option><option>Bawana, Delhi</option><option>Kharkhoda, Haryana</option><option>Any</option>
-              </select>
-            </label>
-          </>
-        )}
       </div>
 
       <label className="form-field">
-        <span>{kind === "apply" ? "Anything else you'd like us to know?" : kind === "rfq" ? "Specifications & notes" : "Your message"}{kind === "contact" && <i> *</i>}</span>
-        <textarea name="message" rows={4} required={kind === "contact"} placeholder={kind === "apply" ? "Skills, machines you have worked on, certifications…" : kind === "rfq" ? "Material, wire size, terminal type, packaging, special requirements…" : "How can we help?"} />
+        <span>{kind === "apply" ? "Your message" : kind === "rfq" ? "Specifications & notes" : "Your message"}{kind === "contact" && <i> *</i>}</span>
+        <textarea name="message" rows={4} required={kind === "contact"} />
       </label>
 
       {(kind === "rfq" || kind === "apply") && (
@@ -129,7 +116,7 @@ export function EnquiryForm({ kind = "rfq", product = "", role = "" }: { kind?: 
           <span className="upload-icon">↑</span>
           <span>
             <strong>{fileName || (kind === "apply" ? "Upload your CV *" : "Upload drawings")}</strong>
-            <small>{kind === "apply" ? "PDF or Word · up to 10 MB" : "PDF, DWG, DXF or image · up to 5 files, 10 MB each"}</small>
+            <small>{kind === "apply" ? "PDF or Word | 10 MB per file" : "PDF, DWG, DXF or image | Up to 5 files | 10 MB per file"}</small>
           </span>
           <span className="upload-browse">Browse</span>
         </label>
@@ -138,10 +125,10 @@ export function EnquiryForm({ kind = "rfq", product = "", role = "" }: { kind?: 
 
       <label className="consent-check">
         <input type="checkbox" required />
-        <span>I agree to the <a href="/privacy">privacy policy</a> and consent to DAEPL using these details to respond to my {kind === "apply" ? "application" : "enquiry"}.</span>
+        <span>I agree to the <a href="/privacy">privacy policy</a> and consent to DAEPL using my details to respond.</span>
       </label>
-      <button className="button button-dark form-submit" type="submit">{content.submit}<span aria-hidden="true">→</span></button>
-      <p className="form-disclaimer">We usually respond within one working day.</p>
+      <button className="button button-dark form-submit" type="submit">{copy.submit}<span aria-hidden="true">→</span></button>
+      <p className="form-disclaimer">{content.rfq.form.note}</p>
     </form>
   );
 }

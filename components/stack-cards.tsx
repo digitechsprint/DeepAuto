@@ -16,7 +16,7 @@ type StackCard = {
 const cards: StackCard[] = [
   {
     title: "Wire Harnesses",
-    text: "Head lamp, tail lamp, winker, meter and ADAS assembly harnesses — cut, crimped, sealed and tested on our own lines.",
+    text: "We manufacture assembly wire harnesses for head lamps, tail lamps, winkers, meters and ADAS modules.",
     href: "/products/wire-harnesses",
     image: "/images/site/wire-stripping.webp",
     phoneX: "90%",
@@ -24,8 +24,8 @@ const cards: StackCard[] = [
     ink: "#0857c4",
   },
   {
-    title: "Manufacturing",
-    text: "100+ machines across wire processing, crimping, pressing, welding, moulding and an in-house tool room.",
+    title: "Infrastructure",
+    text: "100+ machines across six manufacturing processes.",
     href: "/infrastructure",
     image: "/images/site/press-die.webp",
     phoneX: "90%",
@@ -34,7 +34,7 @@ const cards: StackCard[] = [
   },
   {
     title: "Quality",
-    text: "IATF 16949:2016 and ISO 9001:2015 certified, with an internal laboratory checking every stage. Trust On Quality.",
+    text: "“Deep Auto Electricals is committed to enhance customer satisfaction through continual improvement in all its products and services.”",
     href: "/quality",
     image: "/images/site/projector-terminal.webp",
     phoneX: "85%",
@@ -42,8 +42,8 @@ const cards: StackCard[] = [
     ink: "#007a3c",
   },
   {
-    title: "People & CSR",
-    text: "Women empowerment on our shop floor, Dojo training for every team member and a safe, healthy workplace.",
+    title: "CSR & life at DAEPL",
+    text: "To fulfil our social and civil responsibilities while creating and maintaining a safe and healthy working environment.",
     href: "/life-at-daepl",
     image: "/images/site/women-line.webp",
     phoneX: "95%",

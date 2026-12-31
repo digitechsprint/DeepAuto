@@ -4,11 +4,10 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { harnessHotspots, storyChapters } from "@/lib/story";
+import { storyChapters } from "@/lib/story";
 import type { StoryInput } from "./story-scene";
 
 const StoryCanvas = dynamic(() => import("./story-scene").then((m) => m.StoryCanvas), { ssr: false });
-const HarnessCanvas = dynamic(() => import("./story-scene").then((m) => m.HarnessCanvas), { ssr: false });
 
 function canUse3D() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
@@ -136,56 +135,5 @@ export function StoryScroller() {
         ))}
       </div>
     </section>
-  );
-}
-
-/* ---------------------------------------------------------------- home page: explore a harness */
-
-export function HarnessExplorer() {
-  const [wrap, near] = useNearViewport<HTMLDivElement>();
-  const [mode, setMode] = useState<"pending" | "3d" | "static">("pending");
-  const [ready, setReady] = useState(false);
-  const [active, setActive] = useState<number | null>(0);
-  const [testStart, setTestStart] = useState(0);
-  const [testState, setTestState] = useState<"idle" | "running" | "pass">("idle");
-  const onReady = useCallback(() => setReady(true), []);
-  useEffect(() => setMode(canUse3D() ? "3d" : "static"), []);
-
-  const runTest = () => {
-    setTestStart(performance.now());
-    setTestState("running");
-    window.setTimeout(() => setTestState("pass"), 2500);
-  };
-  const spot = active === null ? null : harnessHotspots[active];
-
-  return (
-    <div className="harness-explorer" ref={wrap}>
-      <div className="harness-stage">
-        {(mode !== "3d" || !ready) && <img className="harness-poster" src="/images/story/harness.webp" alt={mode === "static" ? "3D render of a DAEPL wire harness" : ""} />}
-        {mode === "3d" && <div className={`harness-canvas${ready ? " is-ready" : ""}`}><HarnessCanvas hotspots={harnessHotspots} active={active} onSelect={setActive} testStart={testStart} running={near} onReady={onReady} /></div>}
-        {mode === "3d" && <span className="story-hint harness-hint" aria-hidden="true"><span className="story-hint-icon">⟷</span>Drag to rotate · tap a number</span>}
-      </div>
-      <div className="harness-panel">
-        <ol className="harness-list">
-          {harnessHotspots.map((h, i) => (
-            <li key={h.node}>
-              <button type="button" className={active === i ? "is-active" : ""} aria-expanded={active === i} onClick={() => setActive(active === i ? null : i)}>
-                <span className="harness-num">{i + 1}</span>{h.title}
-              </button>
-            </li>
-          ))}
-        </ol>
-        <div className="harness-detail" aria-live="polite">
-          {spot ? <><strong>{spot.title}</strong><p>{spot.text}</p></> : <p>Select a point on the harness to see how it&apos;s made.</p>}
-        </div>
-        <div className="harness-actions">
-          <button type="button" className={`test-button is-${testState}`} onClick={runTest} disabled={testState === "running" || mode !== "3d"}>
-            <span className="test-led" />
-            {testState === "running" ? "Testing circuits…" : testState === "pass" ? "All circuits OK — run again" : "Run circuit test"}
-          </button>
-          <Link href="/how-we-work" className="button button-lime">See how it&apos;s made <span aria-hidden="true">→</span></Link>
-        </div>
-      </div>
-    </div>
   );
 }

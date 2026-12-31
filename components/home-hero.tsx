@@ -4,31 +4,33 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowIcon } from "@/components/site";
 import { AnimatedHeadline } from "@/components/scroll-reveal";
+import { content } from "@/lib/content";
 
+/* Headlines and text are the approved page introductions. */
 const slides = [
   {
     image: "/images/site/crimp-die.webp",
-    eyebrow: "AUTOMOTIVE COMPONENTS · SINCE 1998",
-    heading: [{ text: "Precision in" }, { text: "every connection.", accent: true }],
-    description: "Wire harnesses, electrical terminals, sheet metal and moulded parts for India’s leading automotive brands — made with care since November 1998.",
+    eyebrow: "Since 1998",
+    heading: [{ text: "Trust on quality." }, { text: "Since 1998.", accent: true }],
+    description: content.about.lead,
   },
   {
     image: "/images/site/harness-taping.webp",
-    eyebrow: "ENGINEERED AROUND YOUR APPLICATION",
-    heading: [{ text: "Made to fit." }, { text: "Made to move.", accent: true }],
-    description: "From head lamp to ADAS harnesses, every part is built to your drawing — with tooling, moulding and testing under one roof.",
+    eyebrow: "Products",
+    heading: [{ text: "Components for" }, { text: "every connection.", accent: true }],
+    description: content.products.lead,
   },
   {
     image: "/images/site/assembly-hall.webp",
-    eyebrow: "BUILT ON EXPERIENCE · BUILT TOGETHER",
-    heading: [{ text: "A legacy of care." }, { text: "Ready for what’s next.", accent: true }],
-    description: "More than 25 years of automotive manufacturing across Samaypur and Bawana, Delhi, and Unit-II in Kharkhoda, Haryana.",
+    eyebrow: "Infrastructure",
+    heading: [{ text: "The right machine" }, { text: "behind every part.", accent: true }],
+    description: content.infrastructure.lead,
   },
   {
     image: "/images/site/caliper-check.webp",
-    eyebrow: "QUALITY IN EVERY STEP",
-    heading: [{ text: "Details that matter." }, { text: "Quality that lasts.", accent: true }],
-    description: "IATF 16949:2016 and ISO 9001:2015 certified systems, backed by our own laboratory. Trust On Quality.",
+    eyebrow: "Quality",
+    heading: [{ text: "Trust on quality." }, { text: "Certified.", accent: true }],
+    description: content.quality.lead,
   },
 ];
 
@@ -61,12 +63,12 @@ export function HomeHero() {
         <AnimatedHeadline lines={slide.heading} />
         <p>{slide.description}</p>
         <div className="hero-actions">
-          <Link href="/products" className="button button-lime">Discover what we make <ArrowIcon /></Link>
-          <Link href="/about" className="button button-outline-light">Get to know us <ArrowIcon /></Link>
+          <Link href="/products" className="button button-lime">Products <ArrowIcon /></Link>
+          <Link href="/about" className="button button-outline-light">About DAEPL <ArrowIcon /></Link>
         </div>
         <div className="hero-bottom">
-          <div className="hero-scroll"><span className="scroll-track" />SCROLL TO EXPLORE</div>
-          <div className="hero-trust"><span>IATF 16949</span><span className="trust-divider" /><span>ISO 9001</span><span className="trust-divider" /><span>Since 1998</span></div>
+          <div className="hero-scroll"><span className="scroll-track" /></div>
+          <div className="hero-trust"><span>IATF 16949:2016</span><span className="trust-divider" /><span>ISO 9001:2015</span><span className="trust-divider" /><span>Since 1998</span></div>
         </div>
       </div>
       <div className="hero-index">
@@ -86,7 +88,7 @@ export function HomeHero() {
           ))}
         </div>
       </div>
-      <div className="hero-orbit"><span className="orbit-core" /><span className="orbit-ring orbit-ring-one" /><span className="orbit-ring orbit-ring-two" /><span className="orbit-label">DAEPL / 1998</span></div>
+      <div className="hero-orbit"><span className="orbit-core" /><span className="orbit-ring orbit-ring-one" /><span className="orbit-ring orbit-ring-two" /><span className="orbit-label">Since 1998</span></div>
     </section>
   );
 }
