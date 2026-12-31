@@ -617,6 +617,19 @@ a:focus-visible,button:focus-visible,.circuit-card:focus-visible{outline:2px sol
   footer{justify-content:center;text-align:center}
   .foot-links{justify-content:center}
 }
+/* Phones and tablets: same look, without effects that redraw blurred areas on every frame */
+@media (max-width:960px),(pointer:coarse){
+  .hud-pill,.cluster,.circuit-card{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hud-pill{background:rgba(16,20,27,.9)}
+  .beam{filter:none}
+  .beam-l{background:radial-gradient(closest-side, rgba(255,150,70,.17), transparent)}
+  .beam-r{background:radial-gradient(closest-side, rgba(110,150,220,.15), transparent)}
+  .surge .beams{filter:none}
+  .wish{animation:rise .95s cubic-bezier(.2,.8,.2,1) both}
+  .digit .d-spark{display:none}
+  .ignite-btn{animation:none}
+  .g-arc,.g-needle,#wires g.on .w-base,#wires g.on .w-pulse{filter:none}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .digit .d-spark,#wires .w-pulse{display:none}
@@ -637,12 +650,12 @@ a:focus-visible,button:focus-visible,.circuit-card:focus-visible{outline:2px sol
   <div class="hud-pill"><i></i><span id="pill-text">Launch Ignition · 1 Jan 2027 · 12:00 AM IST</span></div>
   <div class="hud-right">
     <div class="cert-badge"><b>IATF 16949</b> · ISO 9001 · Since 1998</div>
-    <button type="button" class="sound-btn" id="sound-btn" aria-pressed="false" aria-label="Toggle cockpit audio">
+    <button type="button" class="sound-btn" id="sound-btn" aria-pressed="false" aria-label="Sound">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M11 5L6 9H2v6h4l5 4V5z"/>
         <path id="snd-wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" opacity=".35"/>
       </svg>
-      <span id="snd-lbl">Sound</span>
+      <span id="snd-lbl">Tap for sound</span>
     </button>
   </div>
 </header>
@@ -729,72 +742,145 @@ a:focus-visible,button:focus-visible,.circuit-card:focus-visible{outline:2px sol
   var $ = function(id){ return document.getElementById(id); };
   var q = function(sel){ return document.querySelector(sel); };
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var light = matchMedia("(max-width:960px),(pointer:coarse)").matches;
 
-  // --- Synthesized Web Audio Cockpit Engine (zero external files) ---
-  var actx = null, soundOn = false;
+  // --- Synthesized sound (no audio files). Browsers only allow it after a tap or key press. ---
+  var actx = null, master = null, noise = null, cracks = [], wantSound = true, lastGesture = 0;
+  function running(){ return !!actx && actx.state === "running"; }
+  function ready(){ return wantSound && !!actx && (running() || Date.now() - lastGesture < 600); }
+  function showSound(){
+    var on = wantSound && running(), btn = $("sound-btn");
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", String(on));
+    $("snd-lbl").textContent = on ? "Sound on" : wantSound ? "Tap for sound" : "Sound off";
+    $("snd-wave").setAttribute("opacity", on ? "1" : ".35");
+  }
   function initAudio(){
     if(!actx){
       var Ctx = window.AudioContext || window.webkitAudioContext;
-      if(Ctx) actx = new Ctx();
+      if(!Ctx) return;
+      try { if(navigator.audioSession) navigator.audioSession.type = "playback"; } catch(err){}
+      actx = new Ctx();
+      master = actx.createGain(); master.gain.value = 0.9;
+      var limiter = actx.createDynamicsCompressor();
+      master.connect(limiter); limiter.connect(actx.destination);
+      noise = actx.createBuffer(1, actx.sampleRate, actx.sampleRate);
+      var d = noise.getChannelData(0);
+      for(var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      for(var v = 0; v < 6; v++) cracks.push(makeCrack(0.007 + v * 0.0025));
+      actx.onstatechange = showSound;
+      setInterval(playStrings, 200);
     }
-    if(actx && actx.state === "suspended") actx.resume();
+    if(wantSound && !running()){ var p = actx.resume(); if(p) p.then(showSound, function(){}); }
   }
   function setSound(on){
-    soundOn = on;
-    var btn = $("sound-btn");
-    btn.classList.toggle("active", on);
-    btn.setAttribute("aria-pressed", String(on));
-    $("snd-lbl").textContent = on ? "Audio On" : "Sound";
-    $("snd-wave").setAttribute("opacity", on ? "1" : ".35");
+    wantSound = on;
+    if(on) initAudio();
+    if(master) master.gain.setTargetAtTime(on ? 0.9 : 0, actx.currentTime, 0.03);
+    showSound();
   }
   $("sound-btn").onclick = function(){
-    if(!soundOn){ initAudio(); setSound(true); playClick(660); }
-    else { setSound(false); }
+    lastGesture = Date.now();
+    if(wantSound && running()) setSound(false);
+    else { setSound(true); playClick(); }
   };
-  function playClick(freq){
-    if(!soundOn || !actx) return;
-    var now = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
-    o.type = "triangle"; o.frequency.setValueAtTime(freq || 520, now);
-    o.frequency.exponentialRampToValueAtTime((freq || 520) * 1.45, now + 0.08);
-    g.gain.setValueAtTime(0.06, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
-    o.connect(g); g.connect(actx.destination); o.start(now); o.stop(now + 0.15);
+  ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(function(name){
+    addEventListener(name, function(e){
+      if(!wantSound || running() || (e.target.closest && e.target.closest("#sound-btn"))) return;
+      lastGesture = Date.now();
+      initAudio();
+    }, { capture: true, passive: true });
+  });
+  document.addEventListener("visibilitychange", function(){
+    if(!actx) return;
+    if(document.hidden) actx.suspend(); else if(wantSound) actx.resume();
+  });
+
+  function tone(type, from, to, at, len, vol){
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.setValueAtTime(from, at);
+    if(to !== from) o.frequency.exponentialRampToValueAtTime(to, at + len);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol, at + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    o.connect(g); g.connect(master); o.start(at); o.stop(at + len + 0.02);
   }
-  function playIgnite(){
-    if(!soundOn || !actx) return;
+  function hiss(kind, from, to, at, len, vol){
+    var n = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+    n.buffer = noise; n.loop = true; f.type = kind;
+    f.frequency.setValueAtTime(from, at); f.frequency.exponentialRampToValueAtTime(to, at + len);
+    g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    n.connect(f); f.connect(g); g.connect(master);
+    n.start(at, Math.random() * 0.8); n.stop(at + len + 0.02);
+  }
+  // One firecracker: an instant snap, a short crackling tail and a small thump
+  function makeCrack(decay){
+    var rate = actx.sampleRate, buf = actx.createBuffer(1, Math.floor(rate * 0.2), rate), d = buf.getChannelData(0), prev = 0;
+    for(var i = 0; i < d.length; i++){
+      var t = i / rate, n = Math.random() * 2 - 1;
+      var snap = (n - prev * 0.55) * Math.exp(-t / decay);
+      prev = n;
+      d[i] = Math.max(-1, Math.min(1, snap * 1.3 + n * 0.16 * Math.exp(-t / 0.045) + Math.sin(6.283 * 150 * t) * 0.4 * Math.exp(-t / 0.022)));
+    }
+    return buf;
+  }
+  function crack(at, vol){
+    var n = actx.createBufferSource(), g = actx.createGain();
+    n.buffer = cracks[(Math.random() * cracks.length) | 0];
+    n.playbackRate.value = 0.75 + Math.random() * 0.6;
+    g.gain.value = vol * (0.55 + Math.random() * 0.45);
+    n.connect(g); g.connect(master); n.start(at);
+  }
+  function boom(at, vol){
+    var k = 0.75 + Math.random() * 0.5;
+    crack(at, vol * 1.3);
+    tone("sine", 125 * k, 32, at, 0.6, vol);
+    hiss("lowpass", 1700 * k, 90, at, 0.95, vol * 0.8);
+  }
+  function playClick(){
+    if(!ready()) return;
     var now = actx.currentTime;
-    // Deep automotive turbine/engine rev swell
-    var o1 = actx.createOscillator(), f = actx.createBiquadFilter(), g1 = actx.createGain();
-    o1.type = "sawtooth"; f.type = "lowpass";
-    o1.frequency.setValueAtTime(58, now);
-    o1.frequency.exponentialRampToValueAtTime(165, now + 0.42);
-    o1.frequency.exponentialRampToValueAtTime(92, now + 1.1);
-    f.frequency.setValueAtTime(220, now); f.frequency.exponentialRampToValueAtTime(1400, now + 0.45);
-    g1.gain.setValueAtTime(0.001, now); g1.gain.linearRampToValueAtTime(0.075, now + 0.12);
-    g1.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
-    o1.connect(f); f.connect(g1); g1.connect(actx.destination);
-    o1.start(now); o1.stop(now + 1.25);
-    // Bright celebratory harmonic chord
-    [523.25, 659.25, 783.99, 1046.5].forEach(function(hz, k){
-      var o = actx.createOscillator(), g = actx.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(hz, now + 0.08 + k * 0.05);
-      g.gain.setValueAtTime(0.0001, now + 0.08 + k * 0.05);
-      g.gain.linearRampToValueAtTime(0.032, now + 0.14 + k * 0.05);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.05 + k * 0.05);
-      o.connect(g); g.connect(actx.destination);
-      o.start(now + 0.08 + k * 0.05); o.stop(now + 1.15 + k * 0.05);
-    });
+    crack(now, 0.6); crack(now + 0.07 + Math.random() * 0.04, 0.45);
+  }
+  function playBeep(left){
+    if(!ready()) return;
+    tone("triangle", left > 3 ? 660 : 990, left > 3 ? 660 : 990, actx.currentTime, 0.4, 0.45);
   }
   function playPop(){
-    if(!soundOn || !actx) return;
-    var now = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(140 + Math.random() * 80, now);
-    o.frequency.exponentialRampToValueAtTime(36, now + 0.16);
-    g.gain.setValueAtTime(0.035, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-    o.connect(g); g.connect(actx.destination); o.start(now); o.stop(now + 0.19);
+    if(!ready()) return;
+    var now = actx.currentTime;
+    boom(now, 0.45);
+    for(var i = 0; i < 6; i++) crack(now + 0.25 + Math.random() * 0.75, 0.16);
+  }
+  function playIgnite(){
+    if(!ready()) return;
+    var now = actx.currentTime, at = now + 0.5;
+    // The fuse burns, a long string goes off, then three big ones
+    hiss("highpass", 3800, 7000, now, 0.55, 0.16);
+    while(at < now + 2.5){ crack(at, 0.75); at += 0.03 + Math.random() * 0.06; }
+    [0.55, 1.5, 2.55].forEach(function(s){ boom(now + s, 0.6); });
   }
 
+  // Strings of firecrackers in the background: now and then before midnight, almost non-stop after it
+  var left = 0, nextAt = 0;
+  function playStrings(){
+    if(!wantSound || !running()) return;
+    var now = actx.currentTime;
+    if(nextAt < now) nextAt = now + 0.05;
+    while(nextAt < now + 0.7){
+      if(left <= 0) left = 16 + Math.random() * 22;
+      crack(nextAt, live ? 0.6 : 0.4);
+      nextAt += 0.035 + Math.random() * 0.075;
+      if(--left <= 0){
+        boom(nextAt, live ? 0.5 : 0.3);
+        nextAt += live ? 0.3 + Math.random() * 0.4 : 1.6 + Math.random() * 2;
+      }
+    }
+  }
+  showSound();
+
   // --- Subtle Pointer Parallax for Ambient Glow ---
-  if(!still){
+  if(!still && !light){
     addEventListener("pointermove", function(e){
       document.documentElement.style.setProperty("--mx", (e.clientX / innerWidth * 100).toFixed(1) + "%");
       document.documentElement.style.setProperty("--my", (e.clientY / innerHeight * 100).toFixed(1) + "%");
@@ -803,11 +889,19 @@ a:focus-visible,button:focus-visible,.circuit-card:focus-visible{outline:2px sol
 
   // --- Countdown Gauges + IST Clock + Charge Telemetry ---
   var sweep = false, shownTen = 0;
+  var shown = {};
+  // Touch the page only when a value really changed
+  function changed(key, value){
+    if(shown[key] === value) return false;
+    shown[key] = value;
+    return true;
+  }
   function setGauge(id, val, max){
     var txt = (val < 10 ? "0" : "") + val;
     var frac = sweep ? 1 : Math.min(1, val / Math.max(1, max));
     var el = $(id);
-    if(el.textContent !== txt) el.textContent = txt;
+    if(!changed(id, txt + "|" + frac)) return;
+    el.textContent = txt;
     $(id + "a").style.strokeDasharray = (frac * 100).toFixed(2) + " 200";
     $(id + "n").style.transform = "rotate(" + (270 * frac - 135).toFixed(1) + "deg)";
   }
@@ -818,7 +912,7 @@ a:focus-visible,button:focus-visible,.circuit-card:focus-visible{outline:2px sol
     var hh = String(ist.getUTCHours()).padStart(2, "0");
     var mm = String(ist.getUTCMinutes()).padStart(2, "0");
     var ss = String(ist.getUTCSeconds()).padStart(2, "0");
-    $("ist-clock").textContent = "IST " + hh + ":" + mm + ":" + ss;
+    if(changed("clock", ss)) $("ist-clock").textContent = "IST " + hh + ":" + mm + ":" + ss;
   }
 
   function tick(){
@@ -839,14 +933,16 @@ a:focus-visible,button:focus-visible,.circuit-card:focus-visible{outline:2px sol
     // 24-hour final-day ignition charge percentage
     var daySpan = 86400000;
     var pct = Math.max(2, Math.min(99.9, (1 - leftMs / daySpan) * 100));
-    $("charge-pct").textContent = pct.toFixed(1) + "%";
-    $("charge-fill").style.width = pct.toFixed(2) + "%";
+    if(changed("charge", pct.toFixed(2))){
+      $("charge-pct").textContent = pct.toFixed(1) + "%";
+      $("charge-fill").style.width = pct.toFixed(2) + "%";
+    }
 
     if(left <= 10 && left !== shownTen){
       shownTen = left;
       B.add("ten");
       q(".finale").innerHTML = "<i>" + left + "</i>";
-      playClick(420 + (10 - left) * 45);
+      playBeep(left);
     }
     setTimeout(tick, 120);
   }
@@ -860,6 +956,7 @@ a:focus-visible,button:focus-visible,.circuit-card:focus-visible{outline:2px sol
     $("when").innerHTML = "<b>Happy New Year 2027!</b> Our new website is officially live.";
     $("ecu-msg").textContent = "All Systems Live · Welcome to Deep Auto Electricals";
     $("live-cta").href = location.href;
+    step = 0; beat = 0;
     playIgnite();
     var wait = 6200 + Math.random() * 2400;
     if(!still) setTimeout(function(){ B.add("drive"); }, wait - 1400);
@@ -967,7 +1064,12 @@ a:focus-visible,button:focus-visible,.circuit-card:focus-visible{outline:2px sol
   }
 
   routeWires();
-  addEventListener("resize", routeWires);
+  var wiredWidth = innerWidth;
+  addEventListener("resize", function(){
+    if(light && innerWidth === wiredWidth) return;
+    wiredWidth = innerWidth;
+    routeWires();
+  });
   addEventListener("load", routeWires);
   if(document.fonts) document.fonts.ready.then(routeWires);
 
@@ -1006,15 +1108,19 @@ a:focus-visible,button:focus-visible,.circuit-card:focus-visible{outline:2px sol
   var palette = ["#ff6a13", "#ffb84d", "#ffe3a8", "#45a6ff", "#ffffff", "#ff8e53"];
 
   function resizeSky(){
-    var dpr = Math.min(devicePixelRatio || 1, 2);
+    var dpr = Math.min(devicePixelRatio || 1, light ? 1.5 : 2);
     W = innerWidth; H = innerHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     if(ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resizeSky();
-  addEventListener("resize", resizeSky);
+  // A phone's address bar sliding away changes only the height a little: ignore that
+  addEventListener("resize", function(){
+    if(light && innerWidth === W && Math.abs(innerHeight - H) < 160) return;
+    resizeSky();
+  });
 
-  for(var e = 0; e < 38; e++){
+  for(var e = 0; e < (light ? 22 : 38); e++){
     embers.push({
       x: Math.random() * W, y: Math.random() * H,
       r: 0.8 + Math.random() * 1.8,
@@ -1040,7 +1146,7 @@ a:focus-visible,button:focus-visible,.circuit-card:focus-visible{outline:2px sol
   }
 
   function burst(r){
-    var count = W < 600 ? 52 : 96;
+    var count = light ? 40 : 96;
     var speed = (W < 600 ? 125 : 220) * (0.75 + Math.random() * 0.45);
     var style = Math.random();
     playPop();
