@@ -1,3 +1,5 @@
+import { LAUNCH_AT } from "@/lib/launch-at";
+
 /*
  * Live visitor counter: people on the site right now, and total visits.
  * The numbers are kept in an Upstash Redis store. Connecting one in
@@ -11,7 +13,10 @@
 export const dynamic = "force-dynamic";
 
 const LIVE = "daepl:live";
-const VISITS = "daepl:visits";
+// Visits made while testing stay under their own name, so the public total starts from 0 at launch.
+// Never rename or delete the launch one: it is the running total.
+const TEST_VISITS = "daepl:visits";
+const LAUNCH_VISITS = "daepl:visits:since-launch";
 const WINDOW = 130_000; // a visitor counts as "here now" for this long after the last signal
 
 const nothing = () => new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
@@ -30,6 +35,7 @@ export async function POST(request: Request) {
   if (typeof id !== "string" || !/^[a-z0-9-]{16,40}$/.test(id)) return new Response(null, { status: 400 });
 
   const now = Date.now();
+  const VISITS = now < LAUNCH_AT ? TEST_VISITS : LAUNCH_VISITS;
   try {
     const response = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
       method: "POST",

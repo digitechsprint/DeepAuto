@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { LAUNCH_AT } from "@/lib/launch-at";
 import { launchPage } from "@/lib/launch-page";
 
-// Until this moment every page shows the New Year countdown; afterwards the site opens by itself.
-const LAUNCH_AT = Date.parse(process.env.LAUNCH_AT ?? "2027-01-01T00:00:00+05:30");
+// Until LAUNCH_AT every page shows the New Year countdown; afterwards the site opens by itself.
 // Opening any page with ?preview=<key> shows the full site early in that browser.
 const PREVIEW_KEY = "daepl2027";
 const PREVIEW_COOKIE = "daepl-preview";
