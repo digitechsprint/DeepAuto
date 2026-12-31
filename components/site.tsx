@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { company } from "@/lib/company";
+import { VisitorCounter } from "@/components/visitor-counter";
 
 const links = [
   { href: "/about", label: "About DAEPL", group: "Company" },
@@ -194,6 +195,13 @@ export function SiteHeader() {
   );
 }
 
+// Pages are built in advance, so the year is read in the browser.
+function CurrentYear() {
+  const [year, setYear] = useState(2027);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+  return <>{year}</>;
+}
+
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -225,8 +233,9 @@ export function SiteFooter() {
           <a href={`mailto:${company.email}`}>{company.email}</a>
         </div>
       </div>
+      <VisitorCounter />
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} {company.name} All rights reserved.</span>
+        <span>© <CurrentYear /> {company.name} All rights reserved.</span>
         <span>{company.tagline} · Made in India.</span>
         <div><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Use</Link><Link href="/rfq">Request a Quote</Link></div>
       </div>
