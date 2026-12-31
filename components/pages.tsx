@@ -40,7 +40,7 @@ function Eyebrow({ children, light = false }: { children: React.ReactNode; light
 export function PageHero({ eyebrow, title, lead, image, compact = false, crumbs }: { eyebrow: string; title: React.ReactNode; lead?: string; image?: string; compact?: boolean; crumbs?: { href?: string; label: string }[] }) {
   const trail = crumbs ?? [{ label: eyebrow.split("·")[0].trim() }];
   return (
-    <section className={`page-hero${compact ? " page-hero-compact" : ""}`} style={image ? { backgroundImage: `linear-gradient(90deg,rgba(6,21,43,.94) 0%,rgba(6,21,43,.78) 50%,rgba(6,21,43,.35) 100%),url("${image}")` } : undefined}>
+    <section className={`page-hero${compact ? " page-hero-compact" : ""}`} style={image ? { backgroundImage: `linear-gradient(90deg,rgba(21,24,28,.94) 0%,rgba(21,24,28,.78) 50%,rgba(21,24,28,.35) 100%),url("${image}")` } : undefined}>
       <div className="container page-hero-inner">
         <Eyebrow light>{eyebrow}</Eyebrow>
         <h1>{title}</h1>
@@ -339,7 +339,7 @@ function PolicySection({ eyebrow, title, intro, pillars }: { eyebrow: string; ti
     <section className="section-space policy-section">
       <div className="container policy-grid">
         <div><Eyebrow>{eyebrow}</Eyebrow><h2><Accent text={title} /></h2><blockquote>{qualityPolicy}</blockquote></div>
-        <div className="policy-pillars"><span className="policy-label">{intro}</span>{pillars.map((p, i) => <ScrollReveal key={p.title} delay={i * 80} className="policy-pillar"><i style={{ background: ["#0A6CF1", "#00A651", "#E52E36"][i] }} /><div><h3>{p.title}</h3><p>{p.text}</p></div></ScrollReveal>)}</div>
+        <div className="policy-pillars"><span className="policy-label">{intro}</span>{pillars.map((p, i) => <ScrollReveal key={p.title} delay={i * 80} className="policy-pillar"><i style={{ background: ["var(--orange)", "var(--deep-lift)", "var(--blue)"][i] }} /><div><h3>{p.title}</h3><p>{p.text}</p></div></ScrollReveal>)}</div>
       </div>
     </section>
   );
@@ -602,7 +602,6 @@ export function CustomersPage() {
         <div className="container">
           <SectionTitle eyebrow={oem.eyebrow} title={<Accent text={oem.title} />} text={oem.intro} light />
           <div className="logo-wall logo-wall-dark">{oemBrands.map((name) => <div key={name} className="logo-tile">{name}</div>)}</div>
-          <p className="partner-disclaimer">{customers.disclaimer}</p>
         </div>
       </section>
       <section className="section-space">
@@ -633,7 +632,7 @@ export function LifePage() {
           <div className="csr-cards">
             {vision.map((item, index) => (
               <ScrollReveal key={item.title} delay={(index % 3) * 90} className="csr-card">
-                <span style={{ background: ["#E52E36", "#00A651", "#0A6CF1"][index % 3] }} />
+                <span style={{ background: ["var(--orange)", "var(--deep-lift)", "var(--blue)"][index % 3] }} />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </ScrollReveal>
@@ -802,7 +801,7 @@ export function RfqPage({ product = "" }: { product?: string }) {
             <Eyebrow>{rfq.include.eyebrow}</Eyebrow>
             <h2><Accent text={rfq.include.title} /></h2>
             <ol className="rfq-steps">{rfq.include.points.map((point) => <li key={point.title}><strong>{point.title}</strong><span>{point.text}</span></li>)}</ol>
-            <div className="form-privacy"><span>✓</span><p>{rfq.privacy}</p></div>
+            <div className="form-privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><p>{rfq.privacy}</p></div>
             <p className="rfq-direct">For assistance: <a href={company.phoneHref}>{company.phone}</a> | <a href={`mailto:${salesContact.email}`}>{salesContact.email}</a></p>
           </div>
           <EnquiryForm key={product} kind="rfq" product={product} />

@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { FloatingActions, SiteFooter, SiteHeader } from "@/components/site";
 import { ScrollEffects } from "@/components/scroll-effects";
 import { content } from "@/lib/content";
-import { PaletteBar, paletteBootScript } from "@/components/palette-bar";
 import { company, plants } from "@/lib/company";
 import "./globals.css";
 
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Deep Auto Electricals", locale: "en_IN", type: "website", images: ["/daepl-logo.svg"] },
 };
 
-export const viewport: Viewport = { themeColor: "#0b1f3a" };
+export const viewport: Viewport = { themeColor: "#1f2329" };
 
 const orgSchema = {
   "@context": "https://schema.org",
@@ -35,10 +34,7 @@ const orgSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: paletteBootScript }} />
-      </head>
+    <html lang="en-IN" data-scroll-behavior="smooth">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
         <SiteHeader />
@@ -46,7 +42,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main>{children}</main>
         <SiteFooter />
         <FloatingActions />
-        <PaletteBar />
       </body>
     </html>
   );

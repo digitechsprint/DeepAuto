@@ -4,7 +4,7 @@ import { CSSProperties, RefObject, useEffect, useRef, useState } from "react";
 
 type Milestone = { year: string; title: string; text: string };
 
-const COLOURS = ["var(--blue)", "var(--orange)", "var(--red)", "var(--green)"];
+const COLOURS = ["var(--orange)", "var(--deep-lift)", "var(--blue)"];
 const AUTOPLAY_MS = 6500;
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -21,8 +21,8 @@ function Car() {
         <path d="M56 11 108 1v17L56 16zM56 24l52-2v17L56 29z" fill="url(#road-beam)" />
         <path d="M12 6h8v3h-8zM40 6h8v3h-8zM12 31h8v3h-8zM40 31h8v3h-8z" fill="#05080d" />
         <rect x="4" y="8" width="54" height="24" rx="9" fill="#fff" />
-        <path d="M38 11c5 2 6 16 0 18l-4-3V14zM15 12l4 3v10l-4 3c-3-3-3-13 0-16z" fill="#1b2b42" />
-        <path d="M20 11h13l-2 2H22zM20 29h13l-2-2H22z" fill="#1b2b42" />
+        <path d="M38 11c5 2 6 16 0 18l-4-3V14zM15 12l4 3v10l-4 3c-3-3-3-13 0-16z" fill="#2b3038" />
+        <path d="M20 11h13l-2 2H22zM20 29h13l-2-2H22z" fill="#2b3038" />
         <path d="M54 11.500h3v4h-3zM54 24.500h3v4h-3z" fill="#ffd45e" />
         <path d="M4 12h2.500v4H4zM4 24h2.500v4H4z" fill="#e52e36" />
       </svg>
@@ -127,7 +127,7 @@ export function MilestoneRoad({ items }: { items: Milestone[] }) {
       <div className="mroad-strip" ref={strip}>
         <div className="mroad-stops">
           {items.map((item, i) => (
-            <button type="button" key={item.year} className={i <= active ? "is-past" : ""} style={{ "--c": COLOURS[i % 4] } as CSSProperties} aria-current={i === active ? "step" : undefined} aria-label={`${item.year}: ${item.title}`} onClick={() => go(i)}>
+            <button type="button" key={item.year} className={i <= active ? "is-past" : ""} style={{ "--c": COLOURS[i % COLOURS.length] } as CSSProperties} aria-current={i === active ? "step" : undefined} aria-label={`${item.year}: ${item.title}`} onClick={() => go(i)}>
               <span>{item.year}</span><i />
             </button>
           ))}
@@ -137,7 +137,7 @@ export function MilestoneRoad({ items }: { items: Milestone[] }) {
       <div className="mroad-panel">
         <div className="mroad-cards" aria-live={playing ? "off" : "polite"}>
           {items.map((item, i) => (
-            <article key={item.year} className={i === active ? "is-active" : ""} aria-hidden={i !== active} style={{ "--c": COLOURS[i % 4] } as CSSProperties}>
+            <article key={item.year} className={i === active ? "is-active" : ""} aria-hidden={i !== active} style={{ "--c": COLOURS[i % COLOURS.length] } as CSSProperties}>
               <span className="mroad-year" aria-label={item.year}>{item.year.split("").map((digit, d) => <b key={d} aria-hidden="true" style={{ "--d": d } as CSSProperties}><span>{digit}</span></b>)}</span>
               <div><h3>{item.title}</h3><p>{item.text}</p></div>
             </article>
@@ -161,7 +161,7 @@ export function MilestoneDrive({ items }: { items: Milestone[] }) {
     <ol className="vroad" ref={root}>
       <li className="road-track" aria-hidden="true"><span className="road-done" /><Car /></li>
       {items.map((item, i) => (
-        <li className="vroad-stop" data-stop key={item.year} style={{ "--c": COLOURS[i % 4] } as CSSProperties}>
+        <li className="vroad-stop" data-stop key={item.year} style={{ "--c": COLOURS[i % COLOURS.length] } as CSSProperties}>
           <span className="vroad-year">{item.year}</span>
           <i className="road-pin" />
           <div className="vroad-card"><h3>{item.title}</h3><p>{item.text}</p></div>
@@ -175,7 +175,7 @@ export function MilestoneDrive({ items }: { items: Milestone[] }) {
 export function RoadAhead({ items }: { items: Milestone[] }) {
   const root = useRef<HTMLOListElement>(null);
   useRoadScroll(root, 1181);
-  const colours = [...COLOURS, "var(--sky)", "#fff"];
+  const colours = ["var(--orange)", "var(--blue)", "#fff"];
   return (
     <ol className="hroad" ref={root}>
       <li className="road-track" aria-hidden="true">
@@ -184,7 +184,7 @@ export function RoadAhead({ items }: { items: Milestone[] }) {
         <span className="road-done" /><Car />
       </li>
       {items.map((item, i) => (
-        <li className="hroad-stop" data-stop key={item.title} style={{ "--c": colours[i], "--i": i } as CSSProperties}>
+        <li className="hroad-stop" data-stop key={item.title} style={{ "--c": colours[i % colours.length], "--i": i } as CSSProperties}>
           <span className="road-pin">{i + 1}</span>
           <div className="hroad-card"><span>{item.year}</span><h3>{item.title}</h3><p>{item.text}</p></div>
         </li>

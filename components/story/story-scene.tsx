@@ -72,26 +72,24 @@ function Lights() {
   );
 }
 
-/** Screen-space radial gradient behind the models (matches the page navy). */
-function Backdrop({ inner = "#1a4176", outer = "#0a1c36" }: { inner?: string; outer?: string }) {
+/** Screen-space radial gradient behind the models (uses the page colour tokens). */
+function Backdrop() {
   const { scene } = useThree();
   useEffect(() => {
     const c = document.createElement("canvas");
     c.width = c.height = 512;
     const g = c.getContext("2d")!;
     const grad = g.createRadialGradient(256, 240, 0, 256, 256, 360);
-    // Colour-option previews (?palette=…) repaint the 3D backdrop from the page tokens.
-    const root = document.documentElement;
-    const css = root.dataset.palette ? getComputedStyle(root) : null;
-    grad.addColorStop(0, css?.getPropertyValue("--deep-lift").trim() || inner);
-    grad.addColorStop(1, css?.getPropertyValue("--deep").trim() || outer);
+    const css = getComputedStyle(document.documentElement);
+    grad.addColorStop(0, css.getPropertyValue("--deep-lift").trim() || "#2e343c");
+    grad.addColorStop(1, css.getPropertyValue("--deep").trim() || "#1f2329");
     g.fillStyle = grad;
     g.fillRect(0, 0, 512, 512);
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     scene.background = tex;
     return () => { scene.background = null; tex.dispose(); };
-  }, [scene, inner, outer]);
+  }, [scene]);
   return null;
 }
 
@@ -337,7 +335,7 @@ function StoryRig({ progress, input, onReady }: { progress: RefObject<number>; i
   return (
     <>
       <primitive object={root} />
-      {size.width >= 700 && <group ref={shadow} position-y={-1.56}><ContactShadows frames={Infinity} opacity={0.55} scale={9} blur={2.6} far={2.4} resolution={512} color="#000a18" /></group>}
+      {size.width >= 700 && <group ref={shadow} position-y={-1.56}><ContactShadows frames={Infinity} opacity={0.55} scale={9} blur={2.6} far={2.4} resolution={512} color="#0b0d10" /></group>}
     </>
   );
 }
@@ -428,11 +426,11 @@ export function HarnessCanvas(props: { hotspots: Hotspot[]; active: number | nul
   const { running, ...rest } = props;
   return (
     <Canvas flat frameloop={running ? "always" : "never"} dpr={[1, 1.6]} camera={{ fov: 30, near: 0.1, far: 60, position: [0, 0.9, 6.2] }} gl={{ antialias: false }}>
-      <Backdrop inner="#1b4378" outer="#0b1f3a" />
+      <Backdrop />
       <Lights />
       <Suspense fallback={null}>
         <HarnessRig {...rest} />
-        <ContactShadows position-y={-1.25} opacity={0.5} scale={8} blur={2.6} far={2.5} resolution={512} color="#000a18" />
+        <ContactShadows position-y={-1.25} opacity={0.5} scale={8} blur={2.6} far={2.5} resolution={512} color="#0b0d10" />
         <Effects />
       </Suspense>
       <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={0.9} maxPolarAngle={2.1} minAzimuthAngle={-1.1} maxAzimuthAngle={1.1} rotateSpeed={0.6} />

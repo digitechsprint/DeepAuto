@@ -20,8 +20,8 @@ const cards: StackCard[] = [
     href: "/products/wire-harnesses",
     image: "/images/site/wire-stripping.webp",
     phoneX: "90%",
-    color: "#0A6CF1",
-    ink: "#0857c4",
+    color: "#ff6a13",
+    ink: "#b8470a",
   },
   {
     title: "Infrastructure",
@@ -29,8 +29,8 @@ const cards: StackCard[] = [
     href: "/infrastructure",
     image: "/images/site/press-die.webp",
     phoneX: "90%",
-    color: "#F37A30",
-    ink: "#b5531a",
+    color: "#2b3038",
+    ink: "#1f2329",
   },
   {
     title: "Quality",
@@ -38,8 +38,8 @@ const cards: StackCard[] = [
     href: "/quality",
     image: "/images/site/projector-terminal.webp",
     phoneX: "85%",
-    color: "#00A651",
-    ink: "#007a3c",
+    color: "#c2470a",
+    ink: "#8f3407",
   },
   {
     title: "CSR & life at DAEPL",
@@ -47,8 +47,8 @@ const cards: StackCard[] = [
     href: "/life-at-daepl",
     image: "/images/site/women-line.webp",
     phoneX: "95%",
-    color: "#E52E36",
-    ink: "#b01e25",
+    color: "#3d444d",
+    ink: "#22272d",
   },
 ];
 
@@ -71,7 +71,7 @@ export function StackCards() {
         <article
           key={card.title}
           className="stack-card"
-          style={{ "--card": `var(--card-${i + 1}, ${card.color})`, "--card-ink": `var(--card-ink-${i + 1}, ${card.ink})`, zIndex: i + 1 } as React.CSSProperties}
+          style={{ "--card": card.color, "--card-ink": card.ink, zIndex: i + 1 } as React.CSSProperties}
         >
           <div className="stack-media" style={{ backgroundImage: `url("${card.image}")`, "--phone-x": card.phoneX } as CSSProperties} role="img" aria-label={card.title} />
           <Chevrons />
