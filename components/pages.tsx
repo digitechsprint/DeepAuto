@@ -520,7 +520,7 @@ export function InfrastructurePage() {
           </div>
         </div>
       </section>
-      <LabSection {...lab} items={labEquipment} photos={[img.labInstruments, img.labTesting, img.wireSectionTester]} />
+      <LabSection {...lab} items={labEquipment} photos={[img.labTesting, img.labInstruments, img.wireSectionTester]} />
       <section className="section-space">
         <div className="container">
           <SectionTitle eyebrow={standards.eyebrow} title={<Accent text={standards.title} />} />
@@ -578,7 +578,7 @@ export function QualityPage() {
           </div>
         </div>
       </section>
-      <LabSection eyebrow="Internal laboratory" title={lab.title} intro={lab.intro} items={qualityLab} photos={[img.labInstruments, img.microscope, img.lab]} />
+      <LabSection eyebrow="Internal laboratory" title={lab.title} intro={lab.intro} items={qualityLab} photos={[img.labTesting, img.microscope, img.lab]} />
       <CtaBand title={cta.title} text={cta.text} href="/contact" label="Contact Quality Team" />
     </>
   );

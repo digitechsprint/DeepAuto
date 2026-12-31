@@ -62,7 +62,7 @@ export const img = {
   women: "/images/site/women-assembly.webp",
   certIatf: "/images/certificates/iatf.jpg",
   certIso: "/images/certificates/iso.jpg",
-  certIqnet: "/images/certificates/iqnet.jpg",
+  certIso14001: "/images/certificates/iso-14001.jpg",
 };
 
 export type Product = { slug: string; name: string; image: string };
@@ -194,7 +194,7 @@ export const qualityAspects = [
 export const certificates = [
   { code: "IATF 16949:2016", title: "Automotive Quality Management System", image: img.certIatf, details: [["Registration No.","T-08040/0"],["IATF Registration No.","0543561"],["Issued","09 September 2024"],["Valid until","08 September 2027"]] },
   { code: "ISO 9001:2015", title: "Quality Management System", image: img.certIso, details: [["Registration No.","Q-20826/0"],["First issued","29 June 2016"],["Issued","09 September 2024"],["Valid until","08 September 2027"]] },
-  { code: "ISO 14001:2015", title: "", image: img.certIqnet, details: [["Certificate No.","1895/DEE14A"],["Issued","24 July 2026"],["Valid until","23 July 2029"]] },
+  { code: "ISO 14001:2015", title: "Environmental Management System", image: img.certIso14001, details: [["Certificate No.", "1895/DEE14A"], ["First issued", "24 July 2026"], ["Issued","24 July 2026"],["Valid until","23 July 2029"]] },
 ];
 
 export const strengths = [
@@ -212,7 +212,7 @@ export const strengths = [
 
 export const directCustomers = [
   "FIEM",
-  "THESL",
+  "NOVUS HI-TECH",
   "NAPINO",
   "NEOLITE",
   "JNS",
